@@ -17,6 +17,7 @@ colors:
   notice-bg: "#F2F5F8"
   notice-border: "#B9C5D0"
   notice-ink: "#27323D"
+  on-dark-muted: "#C3CDD6"
   dot-grey-1: "#9AA6B2"
   dot-grey-2: "#AEB8C2"
   dot-grey-3: "#B5BFC8"
@@ -34,60 +35,60 @@ colors:
   leave-border: "#E8C0BF"
 typography:
   display:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(2.5rem, 4.5vw, 3.625rem)"
-    fontWeight: 700
+    fontFamily: "\"Fraunces\", Georgia, serif"
+    fontSize: "clamp(3.25rem, 7.4vw, 6rem)"
+    fontWeight: 560
     lineHeight: 1.05
     letterSpacing: "-0.032em"
   storyHeading:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.375rem, 2.1vw, 1.75rem)"
-    fontWeight: 700
+    fontFamily: "\"Fraunces\", Georgia, serif"
+    fontSize: "clamp(1.75rem, 3vw, 2.625rem)"
+    fontWeight: 560
     lineHeight: 1.2
     letterSpacing: "-0.024em"
   lead:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "clamp(1.125rem, 1.55vw, 1.3125rem)"
     fontWeight: 400
     lineHeight: 1.45
   title:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
+    fontFamily: "\"Fraunces\", Georgia, serif"
+    fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)"
+    fontWeight: 560
     lineHeight: 1.2
     letterSpacing: "-0.022em"
   kpi:
-    fontFamily: "\"Commit Mono\", \"Cascadia Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 700
     lineHeight: 1.25
   panelHeading:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1.25
   bucket:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 700
+    fontFamily: "\"Fraunces\", Georgia, serif"
+    fontSize: "1.5rem"
+    fontWeight: 560
     lineHeight: 1.25
   body:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.55
   compact:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
   small:
-    fontFamily: "\"Source Sans 3\", \"Atkinson Hyperlegible\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "\"Commit Mono\", \"Cascadia Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    fontFamily: "\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.4
@@ -150,15 +151,15 @@ All four outer edges of the opening video (`hero.mp4`) and the spring scrubbed c
 
 ## Typography
 
-* **Sans Family:** `"Source Sans 3", "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif`
-* **Tabular Mono Family:** `"Commit Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
-* **Hierarchy:** Confident `700` display title (`clamp(2.5rem, 4.5vw, 3.625rem)`), `1.5rem` tool section headings, `1.0625rem` bucket and label titles, `0.9375rem` readable prose, and tabular monospace numerals on all counts, percentages, dates, and rupee figures.
+* **Display Family:** `"Fraunces", Georgia, serif`, self hosted, headings only
+* **Sans Family:** `"Instrument Sans", "Segoe UI", system-ui, sans-serif`, self hosted, everything else including tabular numbers
+* **Hierarchy:** Large serif display title and section headings against quiet sans text. Buy, Stay and Leave column headers use the full strength blue, green and red with white titles. The founder questions close the page on a dark ink panel.
 
 ## Layout & Motion System
 
 One shared timing system governs the entire product: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)` with `--dur-fast: 140ms`, `--dur-base: 240ms`, and `--dur-reveal: 420ms`.
 
 1. **Full Height Opening Screen (`100svh` desktop):** `hero.mp4` plays silently, rests on its final frame for 2.5s, then fades back and replays, with a visible `Pause motion` button. A sticky top bar of tabs links every section and marks the current one, with all four edges feathered into `#E9EEF1`. Left aligned title, lead sentence, and action buttons (`Paste reviews` and `See an example`) arrive sequentially in `640ms` (`< 1s`) over a soft borderless `#E9EEF1` radial paper veil so rolling white spheres never reduce contrast.
-2. **Pinned Spring Canvas Scroll Story (`260svh` desktop):** Extracts `0.5s` to `6.5s` of `sort.mp4` as `120` WebP frames (`public/media/sort-seq/`), loaded lazily via `IntersectionObserver` only when needed and scrubbed forward and backward on `<canvas>` with a critically damped spring playhead (`omega = 8.5`). As the three sphere islands form, `Why they buy`, `Why they stay`, and `Why they leave` labels appear in ball free zones with zero numbers and an always visible `Skip to the tool` link. Native browser scroll speed is never altered or trapped.
+2. **Pinned Spring Canvas Scroll Story (`260svh` desktop):** Extracts `0.5s` to `6.5s` of `sort.mp4` as `144` evenly timed WebP frames (`public/media/sort-seq/`), loaded lazily via `IntersectionObserver` only when needed and scrubbed forward and backward on `<canvas>` with a critically damped spring playhead (`omega = 8.5`). As the three sphere islands form, `Why they buy`, `Why they stay`, and `Why they leave` labels appear in ball free zones with zero numbers and an always visible `Skip to the tool` link. Native browser scroll speed is never altered or trapped.
 3. **Workbench Micro Motion & Direct Deep Links:** Links carrying `?example=` jump straight to `#tool-workbench`. Below fold panels settle gently on arrival (`translate` only, keeping `opacity: 1` so text and numbers are always readable), `<details>` reason drawers slide open smoothly, verbatim `<mark>` highlights sweep across once on first open, and SVG chart bars grow once on first view.
 4. **Phones (`<= 767px`) & Reduced Motion:** Render crisp `.webp` still images (`hero-end.webp` and `sort-end.webp`) with no pinned scroll and zero video or frame sequence downloads.

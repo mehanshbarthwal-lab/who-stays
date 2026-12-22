@@ -1,3 +1,38 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
@@ -40,8 +75,9 @@
   --leave-border: #E8C0BF;
 
   /* Typography */
-  --font-sans: "Source Sans 3", "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "Commit Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-sans);
 
   /* Radii & quiet depth */
   --radius-xs: 4px;
@@ -49,7 +85,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
-  --shadow-card: 0 2px 12px rgba(17, 22, 28, 0.04);
+  --shadow-card: 0 1px 2px rgba(17, 22, 28, 0.05), 0 14px 36px -14px rgba(17, 22, 28, 0.16);
 
   /* One unified timing system across the whole page */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -225,6 +261,16 @@ section[id],
   overflow: hidden;
 }
 
+/* Hides the faint sub pixel line at the media edge */
+.media-bleed-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 3px solid var(--bg-page);
+  z-index: 2;
+  pointer-events: none;
+}
+
 .bleed-still,
 .bleed-video,
 .sort-canvas {
@@ -336,7 +382,7 @@ section[id],
 /* Soft borderless paper halo keeps text >14:1 readable even when white balls roll past mid-video */
 .opening-copy {
   position: relative;
-  max-inline-size: 32rem;
+  max-inline-size: 38rem;
   padding: 24px 24px 24px 0;
 }
 
@@ -367,20 +413,23 @@ section[id],
 }
 
 .opening-title {
-  font-size: clamp(2.5rem, 4.5vw, 3.625rem);
-  font-weight: 700;
-  letter-spacing: -0.032em;
-  line-height: 1.05;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(3.25rem, 7.4vw, 6rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  word-spacing: 0.08em;
+  line-height: 1;
   color: var(--ink-1);
 }
 
 .opening-lead {
-  font-size: clamp(1.125rem, 1.55vw, 1.3125rem);
+  font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
   font-weight: 400;
   line-height: 1.45;
   color: var(--ink-2);
-  max-inline-size: 36ch;
-  margin-block-end: 28px;
+  max-inline-size: 31ch;
+  margin-block-end: 32px;
 }
 
 .opening-actions {
@@ -422,9 +471,11 @@ section[id],
 }
 
 .story-heading {
-  font-size: clamp(1.375rem, 2.1vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.024em;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  font-weight: 560;
+  letter-spacing: -0.025em;
   line-height: 1.2;
   color: var(--ink-1);
 }
@@ -728,10 +779,10 @@ section[id],
 .workbench {
   max-inline-size: 1360px;
   margin: 0 auto;
-  padding: 28px 32px 48px;
+  padding: 32px 32px 64px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 56px;
 }
 
 .source-bar,
@@ -752,11 +803,11 @@ section[id],
 }
 
 .card-surface {
-  padding: 22px;
+  padding: 32px;
 }
 
 .bucket-col {
-  padding: 18px;
+  overflow: clip;
 }
 
 .source-row {
@@ -1039,12 +1090,14 @@ textarea:user-invalid {
 }
 
 .section-title {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 560;
   letter-spacing: -0.022em;
-  line-height: 1.2;
+  line-height: 1.12;
   color: var(--ink-1);
-  margin-block-end: 6px;
+  margin-block-end: 10px;
 }
 
 .section-desc {
@@ -1074,16 +1127,21 @@ textarea:user-invalid {
 
 .bucket-head {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
   flex-wrap: wrap;
-  padding-block-end: 12px;
-  margin-block-end: 14px;
-  border-block-end: 1px solid var(--border);
+  padding: 20px 22px 18px;
+  color: #FFFFFF;
 }
 
+/* Full strength ball colours: the one place each meaning is loudest */
+[data-bucket="pay"] .bucket-head { background-color: var(--buy-ink); }
+[data-bucket="stay"] .bucket-head { background-color: var(--stay-ink); }
+[data-bucket="leave"] .bucket-head { background-color: var(--leave-ink); }
+
 .bucket-tag {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 6px;
   padding: 3px 9px;
@@ -1111,57 +1169,58 @@ textarea:user-invalid {
 }
 
 .bucket-title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.012em;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 1.5rem;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: inherit;
 }
 
 .bucket-count {
-  margin-inline-start: auto;
-  font-size: 0.8125rem;
-  color: var(--ink-3);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: inherit;
 }
 
 .reason-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 /* Native <details> Reason Disclosure */
 .reason-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-well);
+  border-block-end: 1px solid var(--border);
+  background-color: var(--bg-panel);
   overflow: hidden;
   transition:
     border-color var(--dur-fast) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out);
 }
 
-.reason-item:hover {
-  border-color: var(--border-strong);
+.reason-item:last-child {
+  border-block-end: 0;
 }
 
+.reason-item:hover,
 .reason-item[open] {
-  background-color: var(--bg-panel);
-  border-color: var(--ink-1);
+  background-color: var(--bg-well);
 }
 
-.reason-item.is-low-proof {
-  background-color: var(--bg-panel);
-  border-style: dashed;
+.reason-item.is-low-proof .reason-name {
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
 .reason-summary {
   list-style: none;
   cursor: pointer;
-  padding: 12px 14px;
+  padding: 18px 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   touch-action: manipulation;
-  border-radius: var(--radius-md);
 }
 
 .reason-summary:focus-visible {
@@ -1182,7 +1241,8 @@ textarea:user-invalid {
 }
 
 .reason-name {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
   font-weight: 600;
   color: var(--ink-1);
   overflow-wrap: break-word;
@@ -1191,15 +1251,18 @@ textarea:user-invalid {
 
 .reason-count-badge {
   flex-shrink: 0;
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border);
-  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
 }
 
-.reason-count-badge.is-insufficient {
+[data-bucket="pay"] .reason-count-badge { background-color: var(--buy-bg); color: var(--buy-ink); }
+[data-bucket="stay"] .reason-count-badge { background-color: var(--stay-bg); color: var(--stay-ink); }
+[data-bucket="leave"] .reason-count-badge { background-color: var(--leave-bg); color: var(--leave-ink); }
+
+[data-bucket] .reason-count-badge.is-insufficient {
   background-color: var(--notice-bg);
   border-color: var(--notice-border);
   color: var(--notice-ink);
@@ -1210,7 +1273,7 @@ textarea:user-invalid {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-3);
 }
 
@@ -1224,19 +1287,17 @@ textarea:user-invalid {
 }
 
 .quotes-drawer {
-  border-block-start: 1px solid var(--border);
-  padding: 12px 14px;
+  padding: 0 22px 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background-color: var(--bg-panel);
 }
 
 .quote-card {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background-color: var(--bg-well);
+  background-color: var(--bg-panel);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1649,21 +1710,29 @@ input[type="range"]:focus-visible {
   overflow-wrap: break-word;
 }
 
-/* Five Founder Questions */
+/* Five Founder Questions: dark closing panel */
+.questions-panel {
+  background-color: var(--ink-1);
+  border-color: var(--ink-1);
+  padding: 44px 40px;
+}
+
+.questions-panel .section-title { color: #FFFFFF; }
+.questions-panel .section-desc { color: #C3CDD6; }
+.questions-panel :focus-visible { outline-color: #FFFFFF; }
+
 .questions-list {
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0 48px;
 }
 
 .question-item {
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background-color: var(--bg-well);
+  padding: 22px 0;
+  border-block-start: 1px solid #36414C;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1685,21 +1754,22 @@ input[type="range"]:focus-visible {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius-xs);
-  background-color: var(--control-dark);
-  color: var(--bg-panel);
+  background-color: #FFFFFF;
+  color: var(--ink-1);
 }
 
 .q-source-link {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--ink-2);
+  color: #C3CDD6;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .q-text {
-  font-size: 0.875rem;
-  color: var(--ink-1);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  color: #F2F5F7;
   line-height: 1.55;
 }
 
@@ -1960,14 +2030,13 @@ input[type="range"]:focus-visible {
   }
 
   .workbench {
-    padding-block-start: 18px;
-    gap: 20px;
+    padding-block-start: 20px;
+    gap: 40px;
   }
 
   .source-bar,
-  .card-surface,
-  .bucket-col {
-    padding: 16px;
+  .card-surface {
+    padding: 18px;
   }
 
   .price-kpis {
@@ -1983,3 +2052,8 @@ input[type="range"]:focus-visible {
     min-block-size: 44px;
   }
 }
+
+/* Meaning colours inside the opening line */
+.word-buy { color: var(--buy-ink); font-weight: 600; }
+.word-stay { color: var(--stay-ink); font-weight: 600; }
+.word-leave { color: var(--leave-ink); font-weight: 600; }

@@ -7,7 +7,7 @@ import {
 } from "./core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const SORT_FRAME_COUNT = 120;
+const SORT_FRAME_COUNT = 144;
 
 const state = {
   mode: "raji", // 'raji' | 'khyaal' | 'paste'
@@ -1372,7 +1372,9 @@ function initPinnedScrollStory() {
     return new Promise((resolve) => {
       const img = new Image();
       img.decoding = "async";
-      img.onload = () => {
+      img.onload = async () => {
+        // Decode before first use so scrolling never waits on a picture
+        await img.decode().catch(() => {});
         frames[idx] = img;
         if (drawnIndex === -1 || Math.abs(idx - Math.round(spring.value * (SORT_FRAME_COUNT - 1))) <= 3) {
           drawCurrentFrame(true);
