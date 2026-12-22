@@ -7,3 +7,6 @@ tests
 tests/**
 .git
 .impeccable
+
+graphify-out
+graphify-out/**

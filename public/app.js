@@ -11,7 +11,9 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const state = {
   mode: "raji", // 'raji' | 'khyaal' | 'paste'
   currentDataset: null,
-  exampleCache: {}
+  exampleCache: {},
+  dropoffAnimatedOnce: false,
+  dropoffObserver: null
 };
 
 const els = {
@@ -279,6 +281,11 @@ function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) 
 }
 
 function renderWherePlayersStop(wherePlayersStop) {
+  if (state.dropoffObserver) {
+    state.dropoffObserver.disconnect();
+    state.dropoffObserver = null;
+  }
+  els.dropoffChartWrap.classList.remove("is-drawing-bars");
   clearNode(els.dropoffChartWrap);
   clearNode(els.dropoffSourceLine);
   els.dropoffLimitLine.textContent = "";
@@ -297,8 +304,8 @@ function renderWherePlayersStop(wherePlayersStop) {
   const rowHeight = 36;
   const chartTop = 10;
   const svgHeight = chartTop + rows.length * rowHeight + 8;
-  const barX = 216;
-  const maxBarW = 240;
+  const barX = 224;
+  const maxBarW = 224;
 
   const svg = svgEl("svg", {
     class: "price-svg",
@@ -312,6 +319,8 @@ function renderWherePlayersStop(wherePlayersStop) {
     const pct = Math.max(0, Math.min(100, Number(m.percent) || 0));
     const w = Math.max(3, Math.round((pct / 100) * maxBarW));
     const isHighlight = Boolean(m.highlight);
+    const toneClass = m.tone === "warn" ? "bar-dropoff-warn" : isHighlight ? "bar-assumption" : "bar-neutral";
+    const staggerClass = idx > 0 && idx <= 7 ? ` bar-stagger-${idx}` : "";
 
     const lbl = svgEl("text", {
       x: 4,
@@ -336,7 +345,7 @@ function renderWherePlayersStop(wherePlayersStop) {
       width: w,
       height: 18,
       rx: 4,
-      class: m.tone === "warn" ? "bar-dropoff-warn" : isHighlight ? "bar-assumption" : "bar-neutral"
+      class: `${toneClass} bar-draw-once${staggerClass}`
     }));
 
     const valTxt = svgEl("text", {
@@ -349,6 +358,29 @@ function renderWherePlayersStop(wherePlayersStop) {
   });
 
   els.dropoffChartWrap.appendChild(svg);
+
+  const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!state.dropoffAnimatedOnce && !reducedMotion) {
+    if ("IntersectionObserver" in window) {
+      state.dropoffObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            state.dropoffAnimatedOnce = true;
+            els.dropoffChartWrap.classList.add("is-drawing-bars");
+            if (state.dropoffObserver) {
+              state.dropoffObserver.disconnect();
+              state.dropoffObserver = null;
+            }
+          }
+        },
+        { threshold: 0.15 }
+      );
+      state.dropoffObserver.observe(els.sectionDropoff);
+    } else {
+      state.dropoffAnimatedOnce = true;
+      els.dropoffChartWrap.classList.add("is-drawing-bars");
+    }
+  }
 
   els.dropoffSourceLine.appendChild(
     document.createTextNode(`Source (${wherePlayersStop.dateChecked || "22 Dec 2026"}): `)
