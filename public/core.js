@@ -103,8 +103,18 @@ export function normalizeDate(raw) {
   return null;
 }
 
+export function normalizeRecommended(raw) {
+  if (typeof raw === "boolean") return raw;
+  if (raw === null || raw === undefined) return null;
+  const s = String(raw).trim().toLowerCase();
+  if (s === "recommended" || s === "thumbs up") return true;
+  if (s === "not recommended" || s === "unrecommended" || s === "thumbs down") return false;
+  return null;
+}
+
 export function normalizeRating(raw) {
   if (raw === null || raw === undefined || String(raw).trim() === "") return null;
+  if (normalizeRecommended(raw) !== null) return null;
   const s = String(raw).trim().replace(/★|stars?|\/5/gi, "").trim();
   const n = Number(s);
   if (Number.isFinite(n) && n >= 1 && n <= 5) {
@@ -152,7 +162,7 @@ export function parseRfc4180Csv(text) {
 }
 
 const TEXT_HEADERS = new Set(["text", "review", "review_text", "content", "body", "comment", "excerpt"]);
-const RATING_HEADERS = new Set(["rating", "score", "stars", "star", "star_rating"]);
+const RATING_HEADERS = new Set(["rating", "score", "stars", "star", "star_rating", "recommended", "recommendation"]);
 const DATE_HEADERS = new Set(["date", "at", "created_at", "timestamp", "post_date", "review_date"]);
 const SOURCE_HEADERS = new Set(["source", "store", "platform"]);
 
@@ -184,6 +194,7 @@ export function parseReviewsInput(rawInput) {
         parsedItems.push({
           text: txt,
           rating: rCol !== -1 ? normalizeRating(cols[rCol]) : null,
+          recommended: rCol !== -1 ? normalizeRecommended(cols[rCol]) : null,
           date: dCol !== -1 ? normalizeDate(cols[dCol]) : null,
           source: sCol !== -1 && (cols[sCol] || "").trim() ? scrubPii(cols[sCol].trim()).slice(0, 40) : "Pasted CSV"
         });
@@ -195,7 +206,12 @@ export function parseReviewsInput(rawInput) {
       for (const r of multiRows) {
         const last = r[r.length - 1];
         const prev = r.length >= 3 ? r[r.length - 2] : null;
-        if (normalizeDate(last) !== null || normalizeRating(last) !== null || (prev !== null && normalizeRating(prev) !== null)) {
+        if (
+          normalizeDate(last) !== null ||
+          normalizeRating(last) !== null ||
+          normalizeRecommended(last) !== null ||
+          (prev !== null && (normalizeRating(prev) !== null || normalizeRecommended(prev) !== null))
+        ) {
           structuredHits++;
         }
       }
@@ -204,28 +220,33 @@ export function parseReviewsInput(rawInput) {
         for (const cols of csvRows) {
           if (cols.length === 1) {
             const txt = scrubPii(cols[0].replace(/\s+/g, " "));
-            if (txt) parsedItems.push({ text: txt, rating: null, date: null, source: "Pasted CSV" });
+            if (txt) parsedItems.push({ text: txt, rating: null, recommended: null, date: null, source: "Pasted CSV" });
             continue;
           }
           const lastAsDate = normalizeDate(cols[cols.length - 1]);
           const lastAsRating = normalizeRating(cols[cols.length - 1]);
+          const lastAsRec = normalizeRecommended(cols[cols.length - 1]);
           const prevAsRating = cols.length >= 3 ? normalizeRating(cols[cols.length - 2]) : null;
+          const prevAsRec = cols.length >= 3 ? normalizeRecommended(cols[cols.length - 2]) : null;
           let textEnd = cols.length;
           let rating = null;
+          let recommended = null;
           let date = null;
-          if (lastAsDate !== null && prevAsRating !== null) {
+          if (lastAsDate !== null && (prevAsRating !== null || prevAsRec !== null)) {
             date = lastAsDate;
             rating = prevAsRating;
+            recommended = prevAsRec;
             textEnd = cols.length - 2;
           } else if (lastAsDate !== null) {
             date = lastAsDate;
             textEnd = cols.length - 1;
-          } else if (lastAsRating !== null) {
+          } else if (lastAsRating !== null || lastAsRec !== null) {
             rating = lastAsRating;
+            recommended = lastAsRec;
             textEnd = cols.length - 1;
           }
           const txt = scrubPii(cols.slice(0, Math.max(1, textEnd)).join(",").replace(/\s+/g, " "));
-          if (txt) parsedItems.push({ text: txt, rating, date, source: "Pasted CSV" });
+          if (txt) parsedItems.push({ text: txt, rating, recommended, date, source: "Pasted CSV" });
         }
       }
     }
@@ -275,7 +296,8 @@ export function parseReviewsInput(rawInput) {
   const reviews = deduped.map((r, idx) => ({
     id: `R${String(idx + 1).padStart(3, "0")}`,
     text: r.text,
-    rating: r.rating,
+    rating: r.rating ?? null,
+    recommended: typeof r.recommended === "boolean" ? r.recommended : null,
     date: r.date,
     source: r.source || "Pasted"
   }));
@@ -513,17 +535,25 @@ export function detectOddPatterns(reviews, options = {}) {
   const ignoredTitleWords = new Set(
     tokenizeWords(options.title || "").filter((w) => w.length >= 3)
   );
+  const usesSteamRec =
+    options.productKind === "game" ||
+    list.some((r) => typeof r.recommended === "boolean" && (r.rating === null || r.rating === undefined));
+  const positiveLabel = usesSteamRec ? "Recommended" : "five star";
+  const samplingMethodNote =
+    "Our way of picking reviews (for example, combining newest and negative tabs) can also cause date groups.";
+
   const dated = list.filter((r) => Boolean(r.date));
-  const fiveStarByDate = new Map();
+  const posByDate = new Map();
   const totalByDate = new Map();
-  let totalDatedFiveStar = 0;
+  let totalDatedPositive = 0;
 
   for (const r of dated) {
     totalByDate.set(r.date, (totalByDate.get(r.date) || 0) + 1);
-    if (r.rating === 5) {
-      totalDatedFiveStar++;
-      if (!fiveStarByDate.has(r.date)) fiveStarByDate.set(r.date, []);
-      fiveStarByDate.get(r.date).push(r.id);
+    const isPos = usesSteamRec ? r.recommended === true : (r.rating === 5 || r.recommended === true);
+    if (isPos) {
+      totalDatedPositive++;
+      if (!posByDate.has(r.date)) posByDate.set(r.date, []);
+      posByDate.get(r.date).push(r.id);
     }
   }
 
@@ -531,35 +561,38 @@ export function detectOddPatterns(reviews, options = {}) {
   let dateClusterStatus = "checked";
   if (dated.length === 0) {
     dateClusterStatus = "no_dates";
-  } else if (dated.length < 5) {
+  } else if (dated.length < 6) {
     dateClusterStatus = "small_sample";
-  } else if (totalDatedFiveStar > 0) {
+  } else if (totalDatedPositive > 0) {
     const allDates = Array.from(totalByDate.keys()).sort();
     const calendarSpanDays = Math.max(1, daysBetweenIso(allDates[0], allDates[allDates.length - 1]) + 1);
-    const meanPerCalendarDay = totalDatedFiveStar / calendarSpanDays;
+    const meanPerCalendarDay = totalDatedPositive / calendarSpanDays;
 
-    for (const [dt, ids] of fiveStarByDate.entries()) {
+    for (const [dt, ids] of posByDate.entries()) {
       const cnt = ids.length;
-      const shareOfFiveStars = cnt / totalDatedFiveStar;
+      const shareOfPos = cnt / totalDatedPositive;
+      // Do not flag small days (such as 4 or 5 reviews); require at least 6 positive reviews on one date.
       const isSpike =
-        cnt >= 4 &&
+        cnt >= 6 &&
         (calendarSpanDays === 1 ||
-          cnt >= Math.max(4, 3 * meanPerCalendarDay) ||
-          (totalDatedFiveStar >= 8 && shareOfFiveStars >= 0.35));
+          cnt >= Math.max(6, 3 * meanPerCalendarDay) ||
+          (totalDatedPositive >= 12 && shareOfPos >= 0.35));
 
       if (isSpike) {
         dateClusters.push({
           date: dt,
+          positiveLabel,
+          positiveCount: cnt,
           fiveStarCount: cnt,
           totalOnDate: totalByDate.get(dt) || cnt,
-          sharePct: Math.round(shareOfFiveStars * 100),
+          sharePct: Math.round(shareOfPos * 100),
           reviewIds: ids,
           badge: "Worth asking about",
-          note: `${cnt} five star reviews landed on ${dt} (${Math.round(shareOfFiveStars * 100)}% of dated 5 star reviews in this sample). Worth asking whether a live session prompt, release push, or campaign ran that day.`
+          note: `${cnt} ${positiveLabel} reviews landed on ${dt} (${Math.round(shareOfPos * 100)}% of dated ${positiveLabel} reviews in this sample). Worth asking whether a release push, sale, or prompt ran that day, noting that how reviews were picked can also create date groups.`
         });
       }
     }
-    dateClusters.sort((a, b) => b.fiveStarCount - a.fiveStarCount || b.date.localeCompare(a.date));
+    dateClusters.sort((a, b) => b.positiveCount - a.positiveCount || b.date.localeCompare(a.date));
   }
 
   // 2. Near-duplicate wording (Jaccard >= 0.72 across reviews with >= 5 tokens)
@@ -653,8 +686,11 @@ export function detectOddPatterns(reviews, options = {}) {
 
   return {
     dateClusterStatus,
+    positiveLabel,
+    samplingMethodNote,
     datedReviewCount: dated.length,
-    totalDatedFiveStar,
+    totalDatedFiveStar: totalDatedPositive,
+    totalDatedPositive,
     dateClusters,
     duplicatePairs: duplicatePairs.slice(0, 8),
     repeatedPhrases,
@@ -906,7 +942,8 @@ export function buildFounderQuestions({
     const parts = [];
     if (oddPatterns.dateClusters?.length > 0) {
       const c0 = oddPatterns.dateClusters[0];
-      parts.push(`${c0.fiveStarCount} positive reviews on ${c0.date}`);
+      const lbl = c0.positiveLabel || oddPatterns.positiveLabel || (isGame ? "Recommended" : "five star");
+      parts.push(`${c0.positiveCount || c0.fiveStarCount} ${lbl} reviews on ${c0.date}`);
     }
     if (oddPatterns.rewardMentions?.length > 0) {
       parts.push(`${oddPatterns.rewardMentions.length} ${oddPatterns.rewardMentions.length === 1 ? "review mentioning" : "reviews mentioning"} rewards/coins near ratings`);

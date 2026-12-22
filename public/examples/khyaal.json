@@ -1171,8 +1171,11 @@
   },
   "oddPatterns": {
     "dateClusterStatus": "checked",
+    "positiveLabel": "five star",
+    "samplingMethodNote": "Our way of picking reviews (for example, combining newest and negative tabs) can also cause date groups.",
     "datedReviewCount": 80,
     "totalDatedFiveStar": 54,
+    "totalDatedPositive": 54,
     "dateClusters": [],
     "duplicatePairs": [],
     "repeatedPhrases": [],

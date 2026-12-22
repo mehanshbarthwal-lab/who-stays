@@ -42,7 +42,7 @@
       <div class="source-row">
         <div class="source-tabs" role="group" aria-label="Choose example or paste reviews">
           <button type="button" id="btn-example-raji" class="source-btn is-active" aria-pressed="true">
-            Example: Raji: An Ancient Epic
+            Example: Raji: An Ancient Epic, by Nodding Heads Games
           </button>
           <button type="button" id="btn-example-khyaal" class="source-btn" aria-pressed="false">
             Example: Khyaal
@@ -53,6 +53,7 @@
         </div>
         <p id="dataset-descriptor" class="dataset-meta">Loading pre verified public store reviews…</p>
       </div>
+      <p id="overall-rating-note" class="overall-rating-note" hidden></p>
       <p id="selection-method-note" class="selection-note" hidden></p>
 
       <div id="paste-panel" class="paste-drawer" hidden>
@@ -82,7 +83,7 @@
             name="reviewsText"
             rows="6"
             autocomplete="off"
-            placeholder="Paste one review per line, or CSV rows such as:&#10;text,rating,date&#10;&quot;Gorgeous Indian mythology art and music, though combat feels repetitive&quot;,5,2026-12-10&#10;&quot;Auto renewal charged Rs 999 without a clear cancel button&quot;,1,2026-02-19…"
+            placeholder="Paste one review per line, or CSV rows such as:&#10;text,rating,date&#10;&quot;Gorgeous Indian mythology art and music, though combat feels repetitive&quot;,Recommended,2026-12-10&#10;&quot;Auto renewal charged Rs 999 without a clear cancel button&quot;,1,2026-02-19…"
           ></textarea>
           <div class="paste-actions">
             <button type="submit" id="btn-run-analyze" class="primary-btn">Sort &amp; verify reviews</button>
@@ -197,7 +198,7 @@
 
       <section id="section-patterns" class="card-surface patterns-panel" aria-labelledby="heading-patterns">
         <h2 id="heading-patterns" class="section-title">Odd patterns in code</h2>
-        <p class="section-desc">Checks dates with an unusual concentration of top ratings, repeated wording across reviews, and rating reward mentions. Treated strictly as patterns worth asking the founder about (such as launch sales, festival demos, or live session prompts).</p>
+        <p class="section-desc">Checks single day groups of 6 or more top ratings or Recommended reviews, repeated wording (ignoring the product name), and rating reward mentions. Treated strictly as patterns worth asking about; our way of picking reviews (such as combining newest and negative tabs) can also cause date groups.</p>
         <div id="patterns-container" class="patterns-list"></div>
       </section>
     </div>

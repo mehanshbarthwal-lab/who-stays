@@ -52,7 +52,7 @@ flowchart LR
 |---|---|---|
 | **Input & PII Scrubber** | `public/core.js` | Parses plain lines (preserving prose commas) or RFC 4180 CSV (`text,rating,date` with UTF 8 BOM and multiline quotes); scrubs emails, phone numbers, URLs, and handles; enforces max `100` reviews and `30,000` characters. |
 | **Code Proof Check** | `public/core.js` | Maps folded Unicode characters back to exact UTF 16 offsets for XSS free `<mark>` highlighting; drops non matching, 1 word, duplicate ID, and negation stripped quotes; labels `< 3` verified reviews `Not enough proof`. |
-| **Odd Patterns Check** | `public/core.js` | Flags single day 5 star spikes, near duplicate reviews (`Jaccard >= 0.72`), repeated 5 word phrases (`\p{L}\p{M}\p{N}` Devanagari safe), and rating reward mentions as `Worth asking about`. |
+| **Odd Patterns Check** | `public/core.js` | Flags single day groups of 6+ top ratings or `Recommended` reviews (noting how review picking can also cause date groups), near duplicate reviews (`Jaccard >= 0.72`), repeated 5 word phrases (ignoring product names), and rating reward mentions as `Worth asking about`. |
 | **Upfront & Yearly Price Check** | `public/core.js` | Computes exact break even months versus monthly billing, checks optional yearly pricing (`5 x Rs 999 = Rs 4,995` zero savings check), and sums expected monthly revenue at `0%`, `2%`, `5%`, `10%`, and `Your assumption`. |
 | **Serverless AI Proxy** | `api/analyze.js` | Random nonce prompt injection fencing (`<reviews_data_nonce>`), reason title sanitization against injected verdicts or scores, per visitor (`6/hr`) and daily (`35/day`) free quota guards, zero review storage, and strict Content Security Policy headers. |
 
@@ -62,7 +62,7 @@ flowchart LR
 
 ### 1. Prerequisites
 * Node.js `20.x` or newer (zero npm install required; zero external runtime packages).
-* Optional local `.env` (gitignored) with `GROQ_API_KEY` and `OPENROUTER_API_KEY` for live custom review sorting. Pre verified `Raji: An Ancient Epic` and `Khyaal` examples run offline with zero keys.
+* Optional local `.env` (gitignored) with `GROQ_API_KEY` and `OPENROUTER_API_KEY` for live custom review sorting. Pre verified `Raji: An Ancient Epic, by Nodding Heads Games` and `Khyaal` examples run offline with zero keys.
 
 ### 2. Run Automated Verification Suite
 ```powershell

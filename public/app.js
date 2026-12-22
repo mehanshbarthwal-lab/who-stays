@@ -21,6 +21,7 @@ const els = {
   pastePanel: document.getElementById("paste-panel"),
   selectProductKind: document.getElementById("select-product-kind"),
   datasetDesc: document.getElementById("dataset-descriptor"),
+  overallRatingNote: document.getElementById("overall-rating-note"),
   selectionNote: document.getElementById("selection-method-note"),
   statusBanner: document.getElementById("status-banner"),
   analyzeForm: document.getElementById("analyze-form"),
@@ -359,7 +360,7 @@ function renderOddPatterns(oddPatterns, productKind) {
     els.jumpPatterns.textContent = "0";
     return;
   }
-  const posWord = productKind === "game" ? "recommended" : "five star";
+  const posWord = oddPatterns.positiveLabel || (productKind === "game" ? "Recommended" : "five star");
   let totalFlags = 0;
 
   if (oddPatterns.dateClusterStatus === "no_dates") {
@@ -368,21 +369,23 @@ function renderOddPatterns(oddPatterns, productKind) {
     els.patternsContainer.appendChild(card);
   } else if (oddPatterns.dateClusterStatus === "small_sample") {
     const card = el("div", "pattern-card");
-    card.appendChild(el("p", "pattern-body", `Only ${oddPatterns.datedReviewCount} dated reviews in sample; at least 5 dated reviews are needed to check daily clusters.`));
+    card.appendChild(el("p", "pattern-body", `Only ${oddPatterns.datedReviewCount} dated reviews in sample; at least 6 dated reviews are needed to check daily clusters.`));
     els.patternsContainer.appendChild(card);
   } else if (oddPatterns.dateClusters?.length > 0) {
     for (const cl of oddPatterns.dateClusters) {
       totalFlags++;
+      const cnt = cl.positiveCount ?? cl.fiveStarCount;
+      const lbl = cl.positiveLabel || posWord;
       const card = el("div", "pattern-card");
       const head = el("div", "pattern-head");
-      head.appendChild(el("span", "pattern-title mono-num", `${cl.date} · ${cl.fiveStarCount} ${posWord} reviews`));
+      head.appendChild(el("span", "pattern-title mono-num", `${cl.date} · ${cnt} ${lbl} reviews`));
       head.appendChild(el("span", "worth-badge", "Worth asking about"));
       card.appendChild(head);
       card.appendChild(
         el(
           "p",
           "pattern-body",
-          `${cl.fiveStarCount} ${posWord} reviews landed on ${cl.date} (${cl.sharePct}% of dated ${posWord} reviews in this sample). Worth asking whether a discount sale, event prompt, or campaign ran that day. Reviews: ${cl.reviewIds.slice(0, 8).join(", ")}${cl.reviewIds.length > 8 ? "…" : ""}`
+          `${cnt} ${lbl} reviews landed on ${cl.date} (${cl.sharePct}% of dated ${lbl} reviews in this sample). Worth asking whether a discount sale, event prompt, or campaign ran that day, noting that how reviews were picked can also cause date groups. Reviews: ${cl.reviewIds.slice(0, 8).join(", ")}${cl.reviewIds.length > 8 ? "…" : ""}`
         )
       );
       els.patternsContainer.appendChild(card);
@@ -424,7 +427,13 @@ function renderOddPatterns(oddPatterns, productKind) {
 
   if (totalFlags === 0 && oddPatterns.dateClusterStatus === "checked") {
     const card = el("div", "pattern-card");
-    card.appendChild(el("p", "pattern-body", `No single day spikes, repeated 5 word phrases, or rating reward mentions detected across ${oddPatterns.datedReviewCount} dated reviews.`));
+    card.appendChild(
+      el(
+        "p",
+        "pattern-body",
+        `No single day spikes (6+ ${posWord} reviews), repeated 5 word phrases, or rating reward mentions detected across ${oddPatterns.datedReviewCount} dated reviews. Note: our way of picking reviews can also cause smaller date groups.`
+      )
+    );
     els.patternsContainer.appendChild(card);
   }
 
@@ -688,6 +697,21 @@ function applyDatasetToView(dataset) {
   const productKind = dataset.meta?.productKind || "subscription";
   els.datasetDesc.textContent = dataset.meta?.descriptor || `${dataset.reviews?.length || 0} public reviews loaded`;
 
+  clearNode(els.overallRatingNote);
+  if (dataset.meta?.samplingCaveatText) {
+    els.overallRatingNote.appendChild(document.createTextNode(`${dataset.meta.samplingCaveatText} `));
+    if (dataset.meta.overallRatingUrl) {
+      const a = el("a", "", dataset.meta.overallRatingLinkText || dataset.meta.overallRatingUrl);
+      a.href = dataset.meta.overallRatingUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      els.overallRatingNote.appendChild(a);
+    }
+    els.overallRatingNote.hidden = false;
+  } else {
+    els.overallRatingNote.hidden = true;
+  }
+
   if (dataset.meta?.selectionMethod) {
     els.selectionNote.textContent = dataset.meta.selectionMethod;
     els.selectionNote.hidden = false;
@@ -744,7 +768,7 @@ async function handleLiveAnalyze(event) {
 
   const productKind = els.selectProductKind.value === "game" ? "game" : "subscription";
   const hidePriceCheck = productKind === "game";
-  const localPatterns = detectOddPatterns(parsed.reviews);
+  const localPatterns = detectOddPatterns(parsed.reviews, { productKind });
   const localPrice = hidePriceCheck
     ? { available: false, reason: "Hidden for one time purchase games." }
     : computePriceCheck(readCurrentPriceInputs());

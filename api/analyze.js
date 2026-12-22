@@ -4,6 +4,7 @@ import {
   MAX_TOTAL_CHARS,
   scrubPii,
   normalizeRating,
+  normalizeRecommended,
   normalizeDate,
   verifyReasonsProof,
   detectOddPatterns,
@@ -101,7 +102,9 @@ function buildPrompts(sanitizedReviews, productKind) {
   const isGame = productKind === "game";
   const safePayload = sanitizedReviews.map((r) => ({
     id: r.id,
-    rating: r.rating,
+    ...(typeof r.recommended === "boolean"
+      ? { recommendation: r.recommended ? "Recommended" : "Not recommended" }
+      : { rating: r.rating }),
     date: r.date,
     text: r.text.slice(0, 320).replace(/</g, "(").replace(/>/g, ")")
   }));
@@ -260,11 +263,12 @@ export default async function handler(req, res) {
     const txt = scrubPii(String(item.text || "")).slice(0, 1200);
     if (!txt) continue;
     totalChars += txt.length;
+    const recVal = typeof item.recommended === "boolean" ? item.recommended : normalizeRecommended(item.rating);
     sanitizedReviews.push({
       id: `R${String(sanitizedReviews.length + 1).padStart(3, "0")}`,
       text: txt,
-      rating: normalizeRating(item.rating),
-      recommended: typeof item.recommended === "boolean" ? item.recommended : null,
+      rating: recVal !== null ? null : normalizeRating(item.rating),
+      recommended: recVal,
       hoursPlayed: typeof item.hoursPlayed === "number" ? item.hoursPlayed : null,
       language: item.language ? scrubPii(String(item.language)).slice(0, 32) : null,
       date: normalizeDate(item.date),
@@ -283,7 +287,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const oddPatterns = detectOddPatterns(sanitizedReviews);
+  const oddPatterns = detectOddPatterns(sanitizedReviews, { productKind });
   const priceCheck = productKind === "game"
     ? { available: false, reason: "Monthly subscription price check is hidden for one time purchase games." }
     : computePriceCheck(parsedBody.data?.pricing || {});
