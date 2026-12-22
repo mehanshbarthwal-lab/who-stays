@@ -8,10 +8,13 @@ colors:
   night-well-hover: "#20375C"
   night-action: "#132747"
   night-action-hover: "#1C3761"
+  sheen-action: "#16335E"
+  sheen-action-hover: "#1E4278"
   night-link: "#163B73"
   canopy-border: "#56729C"
   canopy-ink: "#F8F3E8"
-  canopy-muted: "#D2C8B6"
+  canopy-muted: "#E0D7C6"
+  hero-night-deep: "#0B1526"
   gold-ornament: "#D6A449"
   gold-border: "#C59338"
   gold-ink: "#7A520B"
@@ -225,20 +228,24 @@ Panels use softly carved `14px` outer corners (`10px` on inner disclosure rows a
 * **Canopy Top Bar:** Deep night blue (`#0F1D33`) bar with custom gold stepwell arch mark, product title, one line subtitle, and dark well jump pills (`#172A47` fill, `#56729C` `3.44:1` border, `#F8F3E8` label, gold tabular count). Unsticks below `760px` so mobile viewports keep full vertical reading room.
 
 ### Signature Proof Disclosure & Purposeful Motion
-* **Native Proof Disclosure (`<details class="reason-item">`):** Expands natively via click, tap, keyboard `<Enter>`, and browser Find in page (`Ctrl+F`).
-* **Three Opt In Motion Moments (`@media (prefers-reduced-motion: no-preference)` only):**
-  1. **Top section entrance:** Single `340ms` `cubic-bezier(0.16, 1, 0.3, 1)` opacity and `translateY(-6px -> 0)` settle on `.top-bar-inner` and `.source-bar` on initial page open.
-  2. **`Where players stop` single draw:** SVG milestone bars scale smoothly from `scaleX(0)` to `scaleX(1)` (`460ms` `cubic-bezier(0.16, 1, 0.3, 1)`, `45ms` CSS class stagger across rows) on the first render only (`state.dropoffAnimatedOnce`), staying instant on later tab switches.
-  3. **Soft quote highlight:** Opening a `<details class="reason-item">` gently fades in the quote cards (`180ms`) and illuminates each `<mark>` from warm limestone to `#F6DF9D` gold wash over `420ms` without flashing.
+* **Native Proof Disclosure (`<details class="reason-item">`):** Expands natively via click, tap, keyboard `<Enter>`, and browser Find in page.
+* **Engine D Soft Edged Media & Liquid Glass Stage:**
+  1. **Compact Stepwell Courtyard Hero (`<= 60%` viewport height):** Pairs edge feathered ambient night stepwell media (`/media/hero-courtyard.webp` poster + desktop `/media/hero-courtyard.mp4` silent loop) with a directional night blue reading scrim (`>= 12.6:1` subtitle contrast, `>= 15.8:1` headline contrast), a zero shift `.ms-sheen-cta` primary action (`See the Raji example`), a specular rimmed `.ms-liquid-glass` secondary action (`Paste reviews`), and a keyboard accessible `Pause motion` toggle button.
+  2. **Architectural Section & Colophon Bands (Zero Media Behind Data):** A compact carved sandstone frieze banner frames only the `Five founder diligence questions` heading while all 5 question cards, review quotes, numbers, and charts sit on solid high contrast limestone and sandstone sheets. A quiet antique gold stepwell inlay band closes the page footer.
+  3. **Zero Byte Mobile & Reduced Motion Guarantee:** Viewports up to `767px` wide and users with `prefers-reduced-motion: reduce` render only the optimized `.webp` still images (`0` video bytes requested). On desktop with motion enabled, lower videos lazy load via `IntersectionObserver` (`220px` margin) and a single winner playback arbiter plays only the one video currently most visible on screen.
+* **Engine E Scroll Entry & Micro Polish (`@media (prefers-reduced-motion: no-preference)` only, `opacity: 1` preserved):**
+  1. **Zero Hidden Text Rule:** Every text node, card, and chart readout keeps `opacity: 1` from initial render onward (`translateY` settle only, never `opacity: 0`), preserving native browser scrolling with zero 3D transforms and zero scroll scrubbed video.
+  2. **`Where players stop` single draw:** SVG milestone bars scale smoothly from `scaleX(0)` to `scaleX(1)` (`460ms` `cubic-bezier(0.16, 1, 0.3, 1)`) on the first render only, while numeric percentage readouts stay permanently visible.
+  3. **Soft quote highlight:** Opening a `<details class="reason-item">` illuminates each `<mark>` from warm limestone to `#F6DF9D` gold wash over `420ms` without hiding quote text.
 
 ## Do's and Don'ts
 
 ### Do:
-* **Do** keep all motion inside `@media (prefers-reduced-motion: no-preference)` so reduced motion users get a calm, instant static interface while keeping color hover and focus feedback.
-* **Do** author all Indian architectural geometry (`baori` arch crest, `jali` lattice frieze, diamond section rule) as original inline SVG with zero borrowed game intellectual property.
-* **Do** preserve strict `Content-Security-Policy` (`style-src 'self'; script-src 'self'; default-src 'none'`) with zero inline `style` attributes and zero external font or script requests.
+* **Do** keep all motion and ambient video strictly inside `@media (prefers-reduced-motion: no-preference)` and desktop viewports (`>= 768px`), serving crisp `.webp` still photography on phones and reduced motion setups.
+* **Do** author all Indian architectural geometry and Google Flow architectural loops as original uninhabited stepwell, sandstone, and gold compositions with zero people, gods, text, logos, or borrowed game artwork.
+* **Do** preserve strict `Content-Security-Policy` (`default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'`) with zero inline `style` attributes and zero external font or script requests.
 
 ### Don't:
 * **Don't** use any artwork, logo, character, or screenshot from *Raji* or any studio.
-* **Don't** add autoplay video, moving backgrounds behind text, scroll hijacking, glass blur decoration, kickers above headings, or one sided colored border bars on cards.
+* **Don't** place video behind review quotes, numeric inputs, charts, or question cards, and never hijack native scrolling, hide text at `opacity: 0`, or add 3D card tilts.
 * **Don't** place dense review paragraphs or form fields on dark backgrounds that slow down daylight reading.

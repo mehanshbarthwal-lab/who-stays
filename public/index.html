@@ -10,11 +10,18 @@
 <body>
   <a class="skip-link" href="#main-workbench">Skip to diligence workbench</a>
 
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-group">
+  <header class="hero-stage">
+    <div class="media-stage hero-media" aria-hidden="true">
+      <img class="media-still" src="/media/hero-courtyard.webp" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
+      <video class="media-video" data-video-slot="hero" data-src="/media/hero-courtyard.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-scrim"></div>
+      <div class="ms-video-feather-top"></div>
+      <div class="ms-video-feather-bottom"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
         <div class="brand-title-row">
-          <svg class="arch-crest" viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+          <svg class="arch-crest" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
             <path d="M3 3h22v22H3z" fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.72"/>
             <path d="M6 25V13.5c0-3.8 3.6-6.2 8-8.5 4.4 2.3 8 4.7 8 8.5V25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M9.5 25v-6.5h9V25" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
@@ -22,8 +29,18 @@
           </svg>
           <h1 class="app-title" translate="no">Who Stays?</h1>
         </div>
-        <p class="app-subtitle">Sort consumer reviews into why people buy or pay, why they stay, and why they stop or leave, with code verified quotes</p>
+        <p class="app-subtitle">Sort consumer reviews into why people buy or pay, why they stay, and why they stop or leave, with code verified quotes.</p>
       </div>
+      <div class="hero-actions">
+        <button type="button" id="btn-hero-raji" class="hero-cta-primary ms-sheen-cta">See the Raji example</button>
+        <button type="button" id="btn-hero-paste" class="hero-cta-glass ms-liquid-glass">Paste reviews</button>
+        <button type="button" id="btn-motion-hero" class="motion-pause-btn ms-liquid-glass" data-motion-toggle aria-pressed="false">Pause motion</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="canopy-nav-bar">
+    <div class="canopy-nav-inner">
       <nav class="section-jumps" aria-label="Workbench sections">
         <a class="jump-pill" href="#section-reasons">Reasons <span id="jump-count-reasons" class="mono-num">0</span></a>
         <a class="jump-pill" id="jump-link-dropoff" href="#section-dropoff" hidden>Where players stop</a>
@@ -43,7 +60,7 @@
         <rect width="100%" height="8" fill="url(#jali-lattice)"/>
       </svg>
     </div>
-  </header>
+  </div>
 
   <aside class="limits-strip" aria-label="Methodological limits">
     <div class="limits-inner">
@@ -125,7 +142,7 @@
       </div>
 
       <div class="reasons-grid">
-        <div class="bucket-col" data-bucket="pay">
+        <div class="bucket-col engine-e-panel" data-bucket="pay">
           <div class="bucket-head">
             <span id="tag-bucket-pay" class="bucket-tag tag-pay">Buy</span>
             <h3 id="title-bucket-pay" class="bucket-title">Why people buy</h3>
@@ -134,7 +151,7 @@
           <div id="list-bucket-pay" class="reason-list"></div>
         </div>
 
-        <div class="bucket-col" data-bucket="stay">
+        <div class="bucket-col engine-e-panel" data-bucket="stay">
           <div class="bucket-head">
             <span id="tag-bucket-stay" class="bucket-tag tag-stay">Stay</span>
             <h3 id="title-bucket-stay" class="bucket-title">Why they stay</h3>
@@ -143,7 +160,7 @@
           <div id="list-bucket-stay" class="reason-list"></div>
         </div>
 
-        <div class="bucket-col" data-bucket="leave">
+        <div class="bucket-col engine-e-panel" data-bucket="leave">
           <div class="bucket-head">
             <span id="tag-bucket-leave" class="bucket-tag tag-leave">Stop playing</span>
             <h3 id="title-bucket-leave" class="bucket-title">Why they stop playing</h3>
@@ -155,7 +172,7 @@
     </section>
 
     <div class="analysis-split">
-      <section id="section-dropoff" class="card-surface dropoff-panel" aria-labelledby="heading-dropoff" hidden>
+      <section id="section-dropoff" class="card-surface dropoff-panel engine-e-panel" aria-labelledby="heading-dropoff" hidden>
         <h2 id="heading-dropoff" class="section-title">Where players stop</h2>
         <p id="dropoff-desc" class="section-desc"></p>
         <div id="dropoff-chart-wrap" class="price-chart-wrap" aria-label="Player progression by Steam achievement"></div>
@@ -163,7 +180,7 @@
         <p id="dropoff-limit-line" class="dropoff-limit"></p>
       </section>
 
-      <section id="section-price" class="card-surface price-panel" aria-labelledby="heading-price">
+      <section id="section-price" class="card-surface price-panel engine-e-panel" aria-labelledby="heading-price">
         <h2 id="heading-price" class="section-title">Upfront versus monthly and yearly price check</h2>
         <p class="section-desc">Runs in deterministic code. Compares upfront multi month plans against monthly billing at different monthly leaving rates, plus optional yearly billing.</p>
 
@@ -215,22 +232,48 @@
         <div id="price-chart-wrap" class="price-chart-wrap" aria-label="Expected amount paid over plan duration"></div>
       </section>
 
-      <section id="section-patterns" class="card-surface patterns-panel" aria-labelledby="heading-patterns">
+      <section id="section-patterns" class="card-surface patterns-panel engine-e-panel" aria-labelledby="heading-patterns">
         <h2 id="heading-patterns" class="section-title">Odd patterns in code</h2>
         <p class="section-desc">Checks single day groups of 6 or more top ratings or Recommended reviews, repeated wording (ignoring the product name), and rating reward mentions. Treated strictly as patterns worth asking about; our way of picking reviews (such as combining newest and negative tabs) can also cause date groups.</p>
         <div id="patterns-container" class="patterns-list"></div>
       </section>
     </div>
 
-    <section id="section-questions" class="card-surface questions-panel" aria-labelledby="heading-questions">
-      <h2 id="heading-questions" class="section-title">Five founder diligence questions</h2>
-      <p class="section-desc">Each question traces to a specific review cluster, player drop off point, date pattern, or pricing gap above.</p>
+    <section id="section-questions" class="card-surface questions-panel engine-e-panel" aria-labelledby="heading-questions">
+      <div class="questions-banner">
+        <div class="media-stage frieze-media" aria-hidden="true">
+          <img class="media-still" src="/media/sandstone-frieze.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video class="media-video" data-video-slot="frieze" data-src="/media/sandstone-frieze.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <div class="frieze-scrim"></div>
+          <div class="ms-video-feather-top"></div>
+          <div class="ms-video-feather-bottom"></div>
+        </div>
+        <div class="questions-banner-inner">
+          <div class="questions-banner-copy">
+            <h2 id="heading-questions" class="section-title section-title-on-dark">Five founder diligence questions</h2>
+            <p class="section-desc section-desc-on-dark">Each question traces to a specific review cluster, player drop off point, date pattern, or pricing gap above.</p>
+          </div>
+          <button type="button" class="motion-pause-btn ms-liquid-glass" data-motion-toggle aria-pressed="false">Pause motion</button>
+        </div>
+      </div>
       <ol id="questions-list" class="questions-list"></ol>
     </section>
   </main>
 
   <footer class="app-footer">
-    <p>Code proof check drops every non matching quote automatically. Pasted reviews are never stored.</p>
+    <div class="colophon-band">
+      <div class="media-stage colophon-media" aria-hidden="true">
+        <img class="media-still" src="/media/gold-colophon.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <video class="media-video" data-video-slot="colophon" data-src="/media/gold-colophon.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="colophon-scrim"></div>
+        <div class="ms-video-feather-top"></div>
+        <div class="ms-video-feather-bottom"></div>
+      </div>
+      <div class="colophon-inner">
+        <p class="colophon-text">Code proof check drops every non matching quote automatically. Pasted reviews are never stored.</p>
+        <button type="button" class="motion-pause-btn ms-liquid-glass" data-motion-toggle aria-pressed="false">Pause motion</button>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="/app.js"></script>

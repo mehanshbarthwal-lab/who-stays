@@ -13,10 +13,13 @@ const state = {
   currentDataset: null,
   exampleCache: {},
   dropoffAnimatedOnce: false,
-  dropoffObserver: null
+  dropoffObserver: null,
+  motionPaused: false
 };
 
 const els = {
+  btnHeroRaji: document.getElementById("btn-hero-raji"),
+  btnHeroPaste: document.getElementById("btn-hero-paste"),
   btnRaji: document.getElementById("btn-example-raji"),
   btnKhyaal: document.getElementById("btn-example-khyaal"),
   btnOpenPaste: document.getElementById("btn-open-paste"),
@@ -908,9 +911,11 @@ function updateCharCounter() {
   els.charCounter.textContent = `${len.toLocaleString("en-IN")} / ${MAX_TOTAL_CHARS.toLocaleString("en-IN")} chars`;
 }
 
-els.btnRaji.addEventListener("click", () => loadReadyExample("raji"));
-els.btnKhyaal.addEventListener("click", () => loadReadyExample("khyaal"));
-els.btnOpenPaste.addEventListener("click", () => {
+function prefersReducedMotion() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function openPasteDrawer({ scrollIntoView = false } = {}) {
   const comingFromExample = state.mode !== "paste";
   setActiveTab("paste");
   if (comingFromExample) {
@@ -928,8 +933,163 @@ els.btnOpenPaste.addEventListener("click", () => {
       els.inputMonths.value = "12";
     }
   }
+  if (scrollIntoView && els.pastePanel) {
+    els.pastePanel.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+  }
   els.reviewsTextarea.focus();
-});
+}
+
+els.btnRaji.addEventListener("click", () => loadReadyExample("raji"));
+els.btnKhyaal.addEventListener("click", () => loadReadyExample("khyaal"));
+els.btnOpenPaste.addEventListener("click", () => openPasteDrawer({ scrollIntoView: false }));
+
+if (els.btnHeroRaji) {
+  els.btnHeroRaji.addEventListener("click", async () => {
+    await loadReadyExample("raji");
+    const target = document.getElementById("section-reasons");
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
+  });
+}
+
+if (els.btnHeroPaste) {
+  els.btnHeroPaste.addEventListener("click", () => openPasteDrawer({ scrollIntoView: true }));
+}
+
+function initAmbientMediaController() {
+  const videos = Array.from(document.querySelectorAll("video.media-video"));
+  const toggleButtons = Array.from(document.querySelectorAll("[data-motion-toggle]"));
+  if (videos.length === 0 || typeof window.matchMedia !== "function") return;
+
+  const phoneMq = window.matchMedia("(max-width: 767px)");
+  const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const ratios = new Map(videos.map((v) => [v, 0]));
+  let lazyObserver = null;
+  let playObserver = null;
+
+  function shouldDisableVideo() {
+    return phoneMq.matches || reducedMq.matches;
+  }
+
+  function syncToggleButtons() {
+    const label = state.motionPaused ? "Play motion" : "Pause motion";
+    const pressed = state.motionPaused ? "true" : "false";
+    document.body.classList.toggle("is-motion-paused", state.motionPaused);
+    for (const btn of toggleButtons) {
+      btn.textContent = label;
+      btn.setAttribute("aria-pressed", pressed);
+    }
+  }
+
+  function hydrateVideo(video) {
+    if (shouldDisableVideo()) return;
+    if (!video.getAttribute("src") && video.dataset.src) {
+      video.setAttribute("src", video.dataset.src);
+      video.load();
+    }
+  }
+
+  function enforceSinglePlayingVideo() {
+    if (shouldDisableVideo() || state.motionPaused || document.hidden) {
+      for (const v of videos) {
+        if (!v.paused) v.pause();
+      }
+      return;
+    }
+
+    let winner = null;
+    let bestRatio = 0.12;
+    for (const v of videos) {
+      const r = ratios.get(v) || 0;
+      if (r >= bestRatio) {
+        bestRatio = r;
+        winner = v;
+      }
+    }
+
+    for (const v of videos) {
+      if (v === winner) {
+        hydrateVideo(v);
+        if (v.paused) {
+          const p = v.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    }
+  }
+
+  function teardownVideoMode() {
+    if (lazyObserver) {
+      lazyObserver.disconnect();
+      lazyObserver = null;
+    }
+    if (playObserver) {
+      playObserver.disconnect();
+      playObserver = null;
+    }
+    for (const v of videos) {
+      ratios.set(v, 0);
+      if (!v.paused) v.pause();
+      if (v.hasAttribute("src")) {
+        v.removeAttribute("src");
+        v.load();
+      }
+    }
+  }
+
+  function setupVideoMode() {
+    if (shouldDisableVideo()) {
+      teardownVideoMode();
+      return;
+    }
+    if (lazyObserver || playObserver || !("IntersectionObserver" in window)) return;
+
+    lazyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            hydrateVideo(entry.target);
+            if (lazyObserver) lazyObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "220px 0px" }
+    );
+
+    playObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        enforceSinglePlayingVideo();
+      },
+      { threshold: [0, 0.12, 0.35, 0.6, 0.85, 1] }
+    );
+
+    for (const v of videos) {
+      if (!v.getAttribute("src")) lazyObserver.observe(v);
+      playObserver.observe(v);
+    }
+  }
+
+  for (const btn of toggleButtons) {
+    btn.addEventListener("click", () => {
+      state.motionPaused = !state.motionPaused;
+      syncToggleButtons();
+      enforceSinglePlayingVideo();
+    });
+  }
+
+  document.addEventListener("visibilitychange", enforceSinglePlayingVideo);
+  phoneMq.addEventListener("change", setupVideoMode);
+  reducedMq.addEventListener("change", setupVideoMode);
+
+  syncToggleButtons();
+  setupVideoMode();
+}
 
 els.selectProductKind.addEventListener("change", () => {
   if (state.mode === "paste") {
@@ -978,7 +1138,9 @@ document.querySelectorAll(".chip-btn").forEach((btn) => {
   });
 });
 
-// Default to Raji, or ?example=khyaal
+// Default to Raji, or ?example=khyaal, then start ambient media observer once initial layout height is settled
 const params = new URLSearchParams(window.location.search);
 const initialSlug = params.get("example") === "khyaal" ? "khyaal" : "raji";
-loadReadyExample(initialSlug);
+loadReadyExample(initialSlug).finally(() => {
+  initAmbientMediaController();
+});
