@@ -1,114 +1,102 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T13:18:00+05:30",
+  "generatedAt": "2026-12-22T16:40:00+05:30",
   "title": "Design System: Who Stays?",
   "extensions": {
     "colorMeta": {
-      "night-canopy": {
-        "role": "primary",
-        "displayName": "Deep Night Canopy",
-        "canonical": "#0F1D33",
-        "tonalRamp": ["#09111F", "#0F1D33", "#172A47", "#233D66", "#39598A", "#6886B2", "#AEC1DD", "#EBF1FA"]
-      },
-      "gold-ornament": {
-        "role": "secondary",
-        "displayName": "Burnished Brass Ornament",
-        "canonical": "#D6A449",
-        "tonalRamp": ["#3B2604", "#5C3D08", "#7A520B", "#A1711D", "#C59338", "#D6A449", "#F6DF9D", "#FBF3DC"]
-      },
-      "sandstone-canvas": {
+      "page-grey": {
         "role": "neutral",
-        "displayName": "Carved Sandstone Canvas",
-        "canonical": "#F3ECE0",
-        "tonalRamp": ["#101B2D", "#334157", "#4B586C", "#73644F", "#C7B89E", "#E7DEC9", "#F3ECE0", "#FCF9F3"]
+        "displayName": "Studio Paper Grey",
+        "canonical": "#E9EEF1",
+        "tonalRamp": ["#11161C", "#242E38", "#36414C", "#515F6C", "#6A7885", "#9AA6B2", "#CFD8DF", "#E9EEF1", "#FFFFFF"]
+      },
+      "stay-dot": {
+        "role": "primary",
+        "displayName": "Staying Sphere Green",
+        "canonical": "#2B6B49",
+        "tonalRamp": ["#1D5A3B", "#2B6B49", "#B9DEC9", "#EDF6F1"]
+      },
+      "buy-dot": {
+        "role": "secondary",
+        "displayName": "Buying Sphere Blue",
+        "canonical": "#29568F",
+        "tonalRamp": ["#1B4478", "#29568F", "#BDD1EA", "#EEF4FB"]
+      },
+      "leave-dot": {
+        "role": "tertiary",
+        "displayName": "Leaving Sphere Red",
+        "canonical": "#9C3533",
+        "tonalRamp": ["#8C2725", "#9C3533", "#E8C0BF", "#FCEFEF"]
       }
     },
     "typographyMeta": {
-      "headline": { "displayName": "Headline", "purpose": "Canopy application title." },
+      "display": { "displayName": "Display", "purpose": "Opening screen product title." },
       "title": { "displayName": "Title", "purpose": "Primary workbench section headings." },
       "body": { "displayName": "Body", "purpose": "Review excerpts, explanations, and diligence questions." },
       "label": { "displayName": "Tabular Label", "purpose": "Counts, rupees, percentages, dates, and review IDs." }
     },
     "shadows": [
-      { "name": "panel-rest", "value": "0 2px 10px rgba(16, 27, 45, 0.05)", "purpose": "Separates limestone reading sheets from sandstone canvas." },
-      { "name": "gold-trim-inset", "value": "inset 0 -2px 0 #D6A449", "purpose": "Highlights active dataset button without shifting geometry." }
+      { "name": "shadow-card", "value": "0 2px 12px rgba(17, 22, 28, 0.04)", "purpose": "Quietly lifts white analytical panels off the #E9EEF1 ground." }
     ],
     "motion": [
-      { "name": "ease-arrival", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Top canopy settle, single Where players stop bar draw, and soft gold quote highlight." },
-      { "name": "duration-feedback", "value": "150ms", "purpose": "Hover and border color feedback." }
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Unified deceleration curve across opening entrance, labels, drawers, quote sweep, and charts." },
+      { "name": "dur-fast", "value": "140ms", "purpose": "Button and control hover and press feedback." },
+      { "name": "dur-base", "value": "240ms", "purpose": "Drawer reveals and scroll story label appearances." },
+      { "name": "dur-reveal", "value": "420ms", "purpose": "Opening stagger, card arrival settle, quote sweep, and chart bar draw." }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "560px" },
-      { "name": "nav", "value": "760px" },
-      { "name": "md", "value": "860px" }
+      { "name": "phone", "value": "767px" },
+      { "name": "tablet", "value": "900px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Action & Active Source Button",
+      "name": "Primary Solid Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Deep night blue action button with subtle burnished gold inset trim when active.",
-      "html": "<button type=\"button\" class=\"ds-btn-primary\">Sort &amp; verify reviews</button>",
-      "css": ".ds-btn-primary { background: #132747; color: #FCF9F3; border: 1px solid #132747; border-radius: 6px; min-height: 40px; padding: 8px 16px; font-weight: 500; box-shadow: inset 0 -2px 0 #D6A449; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #1C3761; } .ds-btn-primary:focus-visible { outline: 2px solid #163B73; outline-offset: 2px; }"
+      "description": "Near black solid action button with crisp press feedback.",
+      "html": "<button type=\"button\" class=\"btn-solid\">Paste reviews</button>",
+      "css": ".btn-solid { background: #11161C; color: #FFFFFF; border: 1px solid #11161C; border-radius: 8px; min-height: 44px; padding: 10px 20px; font-weight: 600; cursor: pointer; } .btn-solid:hover { background: #242E38; }"
     },
     {
-      "name": "Secondary Sandstone Button",
+      "name": "Secondary Outline Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "High contrast limestone button with accessible stone border.",
-      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Example: Khyaal</button>",
-      "css": ".ds-btn-secondary { background: #FCF9F3; color: #101B2D; border: 1px solid #73644F; border-radius: 6px; min-height: 40px; padding: 8px 14px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: #E7DEC9; } .ds-btn-secondary:focus-visible { outline: 2px solid #163B73; outline-offset: 2px; }"
+      "description": "Crisp white action button with accessible cool slate border.",
+      "html": "<button type=\"button\" class=\"btn-outline\">See an example</button>",
+      "css": ".btn-outline { background: #FFFFFF; color: #11161C; border: 1px solid #6A7885; border-radius: 8px; min-height: 44px; padding: 10px 20px; font-weight: 600; cursor: pointer; } .btn-outline:hover { background: #E1E7EC; }"
     },
     {
-      "name": "Canopy Jump Pill",
-      "kind": "nav",
-      "refersTo": "button-primary",
-      "description": "Night well section anchor link inside the deep night blue top canopy.",
-      "html": "<a href=\"#section-reasons\" class=\"ds-jump-pill\">Reasons <span class=\"ds-num\">10</span></a>",
-      "css": ".ds-jump-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; background: #172A47; color: #F8F3E8; border: 1px solid #56729C; text-decoration: none; font-size: 0.8125rem; } .ds-jump-pill:hover { border-color: #D6A449; } .ds-jump-pill:focus-visible { outline: 2px solid #D6A449; outline-offset: 2px; } .ds-num { color: #D6A449; font-family: ui-monospace, monospace; }"
-    },
-    {
-      "name": "Limestone Ledger Card",
+      "name": "White Analytical Panel",
       "kind": "card",
-      "refersTo": "card-ledger",
-      "description": "Primary reading sheet on warm sandstone ground.",
-      "html": "<section class=\"ds-card\"><h3>Where players stop</h3><p>Official Steam achievement completion rates across levels.</p></section>",
-      "css": ".ds-card { background: #FCF9F3; color: #101B2D; border: 1px solid #C7B89E; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(16, 27, 45, 0.05); } .ds-card h3 { margin: 0 0 4px; font-size: 1.25rem; } .ds-card p { margin: 0; color: #334157; font-size: 0.875rem; }"
-    },
-    {
-      "name": "Numeric Field Input",
-      "kind": "input",
-      "refersTo": "card-ledger",
-      "description": "Tabular monospace price input with >= 4.88:1 accessible boundary.",
-      "html": "<input type=\"number\" class=\"ds-input\" value=\"99\" aria-label=\"Monthly price\">",
-      "css": ".ds-input { min-height: 40px; padding: 8px 10px; border: 1px solid #73644F; border-radius: 6px; background: #FCF9F3; color: #101B2D; font-family: ui-monospace, monospace; } .ds-input:focus-visible { outline: 2px solid #163B73; outline-offset: 2px; }"
+      "refersTo": "card-panel",
+      "description": "Primary reading panel on #E9EEF1 cool grey ground.",
+      "html": "<section class=\"card-surface\"><h2>Why people buy, stay, and leave</h2></section>",
+      "css": ".card-surface { background: #FFFFFF; color: #11161C; border: 1px solid #CFD8DF; border-radius: 16px; padding: 22px; box-shadow: 0 2px 12px rgba(17, 22, 28, 0.04); }"
     }
   ],
   "narrative": {
-    "northStar": "The Night Courtyard Ledger",
-    "overview": "Who Stays? pairs a deep night blue architectural canopy with a warm daylight sandstone reading workbench and subtle hand drawn Indian geometric line work. Long review excerpts, pricing inputs, and founder questions sit on high contrast limestone sheets so an investor reaches the first verified result within 10 seconds.",
+    "northStar": "Tactile Signal Studio",
+    "overview": "Domain neutral customer review, retention, and pricing workbench on cool studio grey (#E9EEF1) with crisp white panels (#FFFFFF), near black typography (#11161C), and semantic blue, green, and red sphere signals.",
     "keyCharacteristics": [
-      "Deep night blue top canopy (#0F1D33) paired with warm sandstone (#F3ECE0) and limestone (#FCF9F3) reading sheets.",
-      "Sparse burnished gold (#D6A449 on dark, #7A520B text on light, #F6DF9D verbatim quote wash) reserved strictly for architectural line work, active selection trim, and verified quote highlights.",
-      "Original geometric SVG stepwell arch mark and 8px lattice frieze drawn in code with zero external assets or loosened Content Security Policy headers.",
-      "Three purposeful compositor friendly motion cues gated behind @media (prefers-reduced-motion: no-preference)."
+      "Cool grey #E9EEF1 page ground matched directly to the sphere plates with four side edge feathering and zero visible media boxes.",
+      "Blue, green, and red reserved strictly for Buy, Stay, and Leave meanings, darkened for >= 7.8:1 text contrast on white.",
+      "Spring damped 120 frame WebP canvas scroll story (0.5s to 6.5s of sort.mp4) loaded lazily on desktop only.",
+      "One unified timing system across opening stagger (< 1s), drawer reveals, one time quote sweep, and one time chart growth."
     ],
     "rules": [
-      { "name": "The Sparse Gold Rule", "body": "Burnished gold appears only in the geometric crest, the 8px canopy lattice border, subtle 1px active trim, and verbatim <mark> quote highlights; never fill large cards or buttons with gold.", "section": "colors" },
-      { "name": "The Daylight Proof Rule", "body": "Long review text, numeric inputs, and founder questions always sit on light limestone or sandstone surfaces (>= 9.8:1 body contrast), never on dark night blue backgrounds.", "section": "colors" },
-      { "name": "The Tabular Proof Rule", "body": "Every count, currency figure, percentage, date, and review ID uses font-variant-numeric: tabular-nums so numbers align cleanly across rows.", "section": "typography" },
-      { "name": "The Still Geometry Rule", "body": "Hover and active states change color and border contrast without translating or resizing controls, preventing pointer flicker during rapid review inspection.", "section": "elevation" }
+      { "name": "The Exclusive Signal Color Rule", "body": "Blue, green, and red appear only where they mean Buy, Stay, or Leave. Primary buttons, active tabs, focus rings, and quote highlights use neutral near black and cool slate.", "section": "colors" },
+      { "name": "The Tabular Proof Rule", "body": "Every count, currency figure, percentage, date, and review ID uses font-variant-numeric: tabular-nums so numbers align cleanly.", "section": "typography" }
     ],
     "dos": [
-      "Do keep all motion inside @media (prefers-reduced-motion: no-preference) so reduced motion users get a calm, instant static interface while keeping color hover and focus feedback.",
-      "Do author all Indian architectural geometry (baori arch crest, jali lattice frieze, diamond section rule) as original inline SVG with zero borrowed game intellectual property.",
-      "Do preserve strict Content-Security-Policy (style-src 'self'; script-src 'self'; default-src 'none') with zero inline style attributes and zero external font or script requests."
+      "Do fade all four outer edges of hero.mp4 and the sort canvas into #E9EEF1 while leaving the small AI corner mark untouched.",
+      "Do serve still pictures with no pinned scroll on phones (<= 767px) and prefers-reduced-motion: reduce.",
+      "Do open straight at the tool whenever the URL carries ?example=."
     ],
     "donts": [
-      "Don't use any artwork, logo, character, or screenshot from Raji or any studio.",
-      "Don't add autoplay video, moving backgrounds behind text, scroll hijacking, glass blur decoration, kickers above headings, or one sided colored border bars on cards.",
-      "Don't place dense review paragraphs or form fields on dark backgrounds that slow down daylight reading."
+      "Don't use purple, gradient text, glass blur, shine sweeps, or Indian mythology decoration.",
+      "Don't place numbers on the decorative sphere animation or allow labels to cover any sphere.",
+      "Don't trap native scrolling or alter normal browser scroll speed."
     ]
   }
 }

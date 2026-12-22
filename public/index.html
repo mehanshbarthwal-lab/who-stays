@@ -3,278 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F1D33">
-  <title>Who Stays? · Consumer Review, Completion &amp; Pricing Diligence</title>
+  <meta name="theme-color" content="#E9EEF1">
+  <title>Who Stays? · Customer Review &amp; Retention Tool</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-workbench">Skip to diligence workbench</a>
+  <a class="skip-link" href="#tool-workbench">Skip to the tool</a>
 
-  <header class="hero-stage">
-    <div class="media-stage hero-media" aria-hidden="true">
-      <img class="media-still" src="/media/hero-courtyard.webp" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
-      <video class="media-video" data-video-slot="hero" data-src="/media/hero-courtyard.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="hero-scrim"></div>
-      <div class="ms-video-feather-top"></div>
-      <div class="ms-video-feather-bottom"></div>
-    </div>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="brand-title-row">
-          <svg class="arch-crest" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-            <path d="M3 3h22v22H3z" fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.72"/>
-            <path d="M6 25V13.5c0-3.8 3.6-6.2 8-8.5 4.4 2.3 8 4.7 8 8.5V25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M9.5 25v-6.5h9V25" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
-            <path d="M14 10.2l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor"/>
-          </svg>
-          <h1 class="app-title" translate="no">Who Stays?</h1>
-        </div>
-        <p class="app-subtitle">Sort consumer reviews into why people buy or pay, why they stay, and why they stop or leave, with code verified quotes.</p>
+  <header id="opening-screen" class="opening-screen">
+    <div class="hero-media-wrap" aria-hidden="true">
+      <div class="media-bleed-frame hero-bleed-frame">
+        <img
+          id="hero-still-img"
+          class="bleed-still"
+          src="/media/hero-end.webp"
+          alt=""
+          width="1280"
+          height="720"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <video
+          id="hero-video"
+          class="bleed-video"
+          data-src="/media/hero.mp4"
+          poster="/media/hero-start.webp"
+          muted
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+        <div class="edge-fade edge-fade-top"></div>
+        <div class="edge-fade edge-fade-bottom"></div>
+        <div class="edge-fade edge-fade-left"></div>
+        <div class="edge-fade edge-fade-right"></div>
       </div>
-      <div class="hero-actions">
-        <button type="button" id="btn-hero-raji" class="hero-cta-primary ms-sheen-cta">See the Raji example</button>
-        <button type="button" id="btn-hero-paste" class="hero-cta-glass ms-liquid-glass">Paste reviews</button>
-        <button type="button" id="btn-motion-hero" class="motion-pause-btn ms-liquid-glass" data-motion-toggle aria-pressed="false">Pause motion</button>
+    </div>
+
+    <div class="opening-inner">
+      <div class="opening-copy">
+        <div class="brand-lockup hero-stagger-1">
+          <svg class="brand-dots-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <circle cx="8.5" cy="10" r="3.1" fill="#9AA6B2"/>
+            <circle cx="18.5" cy="8.8" r="2.8" fill="#AEB8C2"/>
+            <circle cx="7.8" cy="20.5" r="2.9" fill="#B5BFC8"/>
+            <circle cx="15.8" cy="22.5" r="2.7" fill="#9AA6B2"/>
+            <circle cx="22.8" cy="18.2" r="4.3" fill="#2B6B49"/>
+          </svg>
+          <h1 class="opening-title" translate="no">Who Stays?</h1>
+        </div>
+        <p class="opening-lead hero-stagger-2">
+          Paste customer reviews. See why people buy, why they stay and why they leave.
+        </p>
+        <div class="opening-actions hero-stagger-3">
+          <button type="button" id="btn-hero-paste" class="btn-solid">Paste reviews</button>
+          <button type="button" id="btn-hero-example" class="btn-outline">See an example</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="canopy-nav-bar">
-    <div class="canopy-nav-inner">
-      <nav class="section-jumps" aria-label="Workbench sections">
-        <a class="jump-pill" href="#section-reasons">Reasons <span id="jump-count-reasons" class="mono-num">0</span></a>
-        <a class="jump-pill" id="jump-link-dropoff" href="#section-dropoff" hidden>Where players stop</a>
-        <a class="jump-pill" id="jump-link-price" href="#section-price">Price check</a>
-        <a class="jump-pill" href="#section-patterns">Odd patterns <span id="jump-count-patterns" class="mono-num">0</span></a>
-        <a class="jump-pill" href="#section-questions">5 Questions</a>
-      </nav>
-    </div>
-    <div class="arch-frieze" aria-hidden="true">
-      <svg class="arch-frieze-svg" width="100%" height="8">
-        <defs>
-          <pattern id="jali-lattice" width="24" height="8" patternUnits="userSpaceOnUse">
-            <path d="M0 4h7l5-3.2L17 4h7M7 4l5 3.2L17 4" fill="none" stroke="currentColor" stroke-width="1"/>
-            <circle cx="12" cy="4" r="1" fill="currentColor"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="8" fill="url(#jali-lattice)"/>
-      </svg>
-    </div>
-  </div>
-
-  <aside class="limits-strip" aria-label="Methodological limits">
-    <div class="limits-inner">
-      <svg class="icon-line" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <line x1="8" y1="5" x2="8" y2="8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="8" cy="11.3" r="0.85" fill="currentColor"/>
-      </svg>
-      <p><strong>Always visible limits:</strong> Public store reviews are not a fair sample of customers (happy or frustrated users post more), and review counts are not market share. Price math is pre tax and omits serving costs.</p>
-    </div>
-  </aside>
-
-  <main id="main-workbench" class="workbench">
-    <section class="source-bar" aria-labelledby="heading-dataset">
-      <div class="source-row">
-        <div class="source-tabs" role="group" aria-label="Choose example or paste reviews">
-          <button type="button" id="btn-example-raji" class="source-btn is-active" aria-pressed="true">
-            Example: Raji: An Ancient Epic, by Nodding Heads Games
-          </button>
-          <button type="button" id="btn-example-khyaal" class="source-btn" aria-pressed="false">
-            Example: Khyaal
-          </button>
-          <button type="button" id="btn-open-paste" class="source-btn" aria-pressed="false">
-            Paste reviews or CSV
-          </button>
-        </div>
-        <p id="dataset-descriptor" class="dataset-meta">Loading pre verified public store reviews…</p>
+  <section id="scroll-story" class="scroll-story" aria-labelledby="heading-scroll-story">
+    <div class="story-sticky">
+      <div class="story-topbar">
+        <h2 id="heading-scroll-story" class="story-heading">From raw feedback to three clear signals</h2>
+        <a class="skip-story-link" href="#tool-workbench">Skip to the tool</a>
       </div>
-      <p id="overall-rating-note" class="overall-rating-note" hidden></p>
-      <p id="selection-method-note" class="selection-note" hidden></p>
 
-      <div id="paste-panel" class="paste-drawer" hidden>
-        <form id="analyze-form" novalidate>
-          <div class="paste-header-row">
-            <h2 id="heading-dataset" class="panel-heading">Paste public reviews or load a CSV file</h2>
-            <div class="paste-controls-right">
-              <label class="kind-select-label" for="select-product-kind">
-                Type:
-                <select id="select-product-kind" name="productKind">
-                  <option value="subscription">Subscription app (pay / stay / leave + price check)</option>
-                  <option value="game">One time purchase game (buy / stay / stop playing)</option>
-                </select>
-              </label>
-              <label class="file-btn" for="csv-file-input">
-                Load CSV file
-                <input type="file" id="csv-file-input" name="csvFile" accept=".csv,.txt,text/csv,text/plain">
-              </label>
+      <div class="story-stage">
+        <div class="sort-stage-anchor">
+          <div class="media-bleed-frame sort-bleed-frame">
+            <img
+              id="sort-still-img"
+              class="bleed-still sort-still"
+              src="/media/sort-end.webp"
+              alt="Mixed customer reviews sorted into three groups: why they buy in blue, why they stay in green, and why they leave in red."
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            >
+            <canvas
+              id="sort-canvas"
+              class="sort-canvas"
+              width="1152"
+              height="648"
+              aria-hidden="true"
+            ></canvas>
+            <div class="edge-fade edge-fade-top"></div>
+            <div class="edge-fade edge-fade-bottom"></div>
+            <div class="edge-fade edge-fade-left"></div>
+            <div class="edge-fade edge-fade-right"></div>
+          </div>
+
+          <div class="story-labels" aria-label="Three review groups">
+            <div id="story-label-buy" class="story-label story-label-buy is-visible">
+              <div class="story-label-head">
+                <span class="signal-dot dot-buy" aria-hidden="true"></span>
+                <h3 class="story-label-title title-buy">Why they buy</h3>
+              </div>
+              <p class="story-label-desc">What first convinces someone to try or pay for the product.</p>
+            </div>
+
+            <div id="story-label-stay" class="story-label story-label-stay is-visible">
+              <div class="story-label-head">
+                <span class="signal-dot dot-stay" aria-hidden="true"></span>
+                <h3 class="story-label-title title-stay">Why they stay</h3>
+              </div>
+              <p class="story-label-desc">What keeps regular customers coming back over time.</p>
+            </div>
+
+            <div id="story-label-leave" class="story-label story-label-leave is-visible">
+              <div class="story-label-head">
+                <span class="signal-dot dot-leave" aria-hidden="true"></span>
+                <h3 class="story-label-title title-leave">Why they leave</h3>
+              </div>
+              <p class="story-label-desc">What frustrates people enough to cancel, refund or quit.</p>
             </div>
           </div>
-          <p class="privacy-notice">
-            Pasted text is sent to our AI provider (Groq or OpenRouter free tier) to sort reasons and is never stored. Do not paste names, emails, phone numbers, or private details. Up to 100 reviews and 30,000 characters per run.
-          </p>
-          <label class="sr-only" for="reviews-textarea">Reviews input (one per line, or CSV with text, rating, date)</label>
-          <textarea
-            id="reviews-textarea"
-            name="reviewsText"
-            rows="6"
-            autocomplete="off"
-            placeholder="Paste one review per line, or CSV rows such as:&#10;text,rating,date&#10;&quot;Gorgeous Indian mythology art and music, though combat feels repetitive&quot;,Recommended,2026-12-10&#10;&quot;Auto renewal charged Rs 999 without a clear cancel button&quot;,1,2026-02-19…"
-          ></textarea>
-          <div class="paste-actions">
-            <button type="submit" id="btn-run-analyze" class="primary-btn">Sort &amp; verify reviews</button>
-            <button type="button" id="btn-clear-paste" class="secondary-btn">Clear text</button>
-            <span id="char-counter" class="char-counter mono-num" aria-live="polite">0 / 30,000 chars</span>
-          </div>
-        </form>
-      </div>
-
-      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <section id="section-reasons" class="ledger-section" aria-labelledby="heading-reasons">
-      <div class="section-head">
-        <div>
-          <h2 id="heading-reasons" class="section-title">Why people buy, stay, and stop playing</h2>
-          <p class="section-desc">Tap any reason to inspect the exact reviews behind it. Every quote is checked character for character in code; non matching AI quotes are dropped, and reasons with fewer than 3 verified reviews show Not enough proof.</p>
         </div>
-        <p id="proof-audit-pill" class="audit-stat mono-num"></p>
-      </div>
-
-      <div class="reasons-grid">
-        <div class="bucket-col engine-e-panel" data-bucket="pay">
-          <div class="bucket-head">
-            <span id="tag-bucket-pay" class="bucket-tag tag-pay">Buy</span>
-            <h3 id="title-bucket-pay" class="bucket-title">Why people buy</h3>
-            <span id="count-bucket-pay" class="bucket-count mono-num">0</span>
-          </div>
-          <div id="list-bucket-pay" class="reason-list"></div>
-        </div>
-
-        <div class="bucket-col engine-e-panel" data-bucket="stay">
-          <div class="bucket-head">
-            <span id="tag-bucket-stay" class="bucket-tag tag-stay">Stay</span>
-            <h3 id="title-bucket-stay" class="bucket-title">Why they stay</h3>
-            <span id="count-bucket-stay" class="bucket-count mono-num">0</span>
-          </div>
-          <div id="list-bucket-stay" class="reason-list"></div>
-        </div>
-
-        <div class="bucket-col engine-e-panel" data-bucket="leave">
-          <div class="bucket-head">
-            <span id="tag-bucket-leave" class="bucket-tag tag-leave">Stop playing</span>
-            <h3 id="title-bucket-leave" class="bucket-title">Why they stop playing</h3>
-            <span id="count-bucket-leave" class="bucket-count mono-num">0</span>
-          </div>
-          <div id="list-bucket-leave" class="reason-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="analysis-split">
-      <section id="section-dropoff" class="card-surface dropoff-panel engine-e-panel" aria-labelledby="heading-dropoff" hidden>
-        <h2 id="heading-dropoff" class="section-title">Where players stop</h2>
-        <p id="dropoff-desc" class="section-desc"></p>
-        <div id="dropoff-chart-wrap" class="price-chart-wrap" aria-label="Player progression by Steam achievement"></div>
-        <p id="dropoff-source-line" class="dropoff-meta"></p>
-        <p id="dropoff-limit-line" class="dropoff-limit"></p>
-      </section>
-
-      <section id="section-price" class="card-surface price-panel engine-e-panel" aria-labelledby="heading-price">
-        <h2 id="heading-price" class="section-title">Upfront versus monthly and yearly price check</h2>
-        <p class="section-desc">Runs in deterministic code. Compares upfront multi month plans against monthly billing at different monthly leaving rates, plus optional yearly billing.</p>
-
-        <div class="price-inputs-grid">
-          <div class="field-box">
-            <label for="input-monthly-price">Monthly price (Rs)</label>
-            <input type="number" id="input-monthly-price" name="monthlyPrice" inputmode="decimal" min="1" step="any" autocomplete="off" value="99">
-          </div>
-          <div class="field-box">
-            <label for="input-yearly-price">Yearly price (Rs, optional)</label>
-            <input type="number" id="input-yearly-price" name="yearlyPrice" inputmode="decimal" min="1" step="any" autocomplete="off" placeholder="Optional…" value="999">
-          </div>
-          <div class="field-box">
-            <label for="input-upfront-price">Upfront price (Rs)</label>
-            <input type="number" id="input-upfront-price" name="upfrontPrice" inputmode="decimal" min="1" step="any" autocomplete="off" value="4995">
-          </div>
-          <div class="field-box">
-            <label for="input-upfront-months">Upfront duration (months)</label>
-            <input type="number" id="input-upfront-months" name="upfrontMonths" inputmode="numeric" min="2" max="120" step="1" autocomplete="off" value="60">
-          </div>
-        </div>
-
-        <div class="slider-block">
-          <div class="slider-label-row">
-            <label for="input-leaving-rate">Monthly leaving rate (<span class="assumption-tag">Your assumption</span>)</label>
-            <output id="output-leaving-rate" for="input-leaving-rate" class="slider-readout mono-num">5.0% / month</output>
-          </div>
-          <input
-            type="range"
-            id="input-leaving-rate"
-            name="leavingRate"
-            min="0"
-            max="15"
-            step="0.5"
-            value="5"
-            aria-valuetext="5.0 percent leaving per month, your assumption"
-          >
-          <div class="preset-chips" role="group" aria-label="Quick leaving rate presets">
-            <span class="preset-caption">Quick check:</span>
-            <button type="button" class="chip-btn" data-rate="0">0%</button>
-            <button type="button" class="chip-btn" data-rate="2">2%</button>
-            <button type="button" class="chip-btn is-selected" data-rate="5">5%</button>
-            <button type="button" class="chip-btn" data-rate="10">10%</button>
-          </div>
-        </div>
-
-        <div id="price-summary-cards" class="price-kpis"></div>
-        <div id="yearly-check-callout" class="yearly-callout" hidden></div>
-        <div id="price-chart-wrap" class="price-chart-wrap" aria-label="Expected amount paid over plan duration"></div>
-      </section>
-
-      <section id="section-patterns" class="card-surface patterns-panel engine-e-panel" aria-labelledby="heading-patterns">
-        <h2 id="heading-patterns" class="section-title">Odd patterns in code</h2>
-        <p class="section-desc">Checks single day groups of 6 or more top ratings or Recommended reviews, repeated wording (ignoring the product name), and rating reward mentions. Treated strictly as patterns worth asking about; our way of picking reviews (such as combining newest and negative tabs) can also cause date groups.</p>
-        <div id="patterns-container" class="patterns-list"></div>
-      </section>
-    </div>
-
-    <section id="section-questions" class="card-surface questions-panel engine-e-panel" aria-labelledby="heading-questions">
-      <div class="questions-banner">
-        <div class="media-stage frieze-media" aria-hidden="true">
-          <img class="media-still" src="/media/sandstone-frieze.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          <video class="media-video" data-video-slot="frieze" data-src="/media/sandstone-frieze.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <div class="frieze-scrim"></div>
-          <div class="ms-video-feather-top"></div>
-          <div class="ms-video-feather-bottom"></div>
-        </div>
-        <div class="questions-banner-inner">
-          <div class="questions-banner-copy">
-            <h2 id="heading-questions" class="section-title section-title-on-dark">Five founder diligence questions</h2>
-            <p class="section-desc section-desc-on-dark">Each question traces to a specific review cluster, player drop off point, date pattern, or pricing gap above.</p>
-          </div>
-          <button type="button" class="motion-pause-btn ms-liquid-glass" data-motion-toggle aria-pressed="false">Pause motion</button>
-        </div>
-      </div>
-      <ol id="questions-list" class="questions-list"></ol>
-    </section>
-  </main>
-
-  <footer class="app-footer">
-    <div class="colophon-band">
-      <div class="media-stage colophon-media" aria-hidden="true">
-        <img class="media-still" src="/media/gold-colophon.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-        <video class="media-video" data-video-slot="colophon" data-src="/media/gold-colophon.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        <div class="colophon-scrim"></div>
-        <div class="ms-video-feather-top"></div>
-        <div class="ms-video-feather-bottom"></div>
-      </div>
-      <div class="colophon-inner">
-        <p class="colophon-text">Code proof check drops every non matching quote automatically. Pasted reviews are never stored.</p>
-        <button type="button" class="motion-pause-btn ms-liquid-glass" data-motion-toggle aria-pressed="false">Pause motion</button>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <div id="tool-workbench" class="tool-shell">
+    <div class="tool-nav-bar">
+      <div class="tool-nav-inner">
+        <a class="tool-brand-mini" href="#opening-screen" translate="no">
+          <svg class="brand-dots-mini" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <circle cx="8.5" cy="10" r="3.2" fill="#9AA6B2"/>
+            <circle cx="18.5" cy="8.8" r="2.9" fill="#AEB8C2"/>
+            <circle cx="7.8" cy="20.5" r="3" fill="#B5BFC8"/>
+            <circle cx="15.8" cy="22.5" r="2.8" fill="#9AA6B2"/>
+            <circle cx="22.8" cy="18.2" r="4.4" fill="#2B6B49"/>
+          </svg>
+          <span>Who Stays?</span>
+        </a>
+        <nav class="section-jumps" aria-label="Tool sections">
+          <a class="jump-pill" href="#section-reasons">Reasons <span id="jump-count-reasons" class="mono-num">0</span></a>
+          <a class="jump-pill" id="jump-link-dropoff" href="#section-dropoff" hidden>Where players stop</a>
+          <a class="jump-pill" id="jump-link-price" href="#section-price">Price check</a>
+          <a class="jump-pill" href="#section-patterns">Odd patterns <span id="jump-count-patterns" class="mono-num">0</span></a>
+          <a class="jump-pill" href="#section-questions">5 Questions</a>
+        </nav>
+      </div>
+    </div>
+
+    <aside class="limits-strip" aria-label="Important limits">
+      <div class="limits-inner">
+        <svg class="icon-line" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="8" y1="5" x2="8" y2="8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="8" cy="11.3" r="0.85" fill="currentColor"/>
+        </svg>
+        <p><strong>Always visible limits:</strong> Public store reviews are not a fair sample of customers (happy or frustrated users post more), and review counts are not market share. Price math is pre tax and omits serving costs.</p>
+      </div>
+    </aside>
+
+    <main id="main-workbench" class="workbench">
+      <section class="source-bar settle-card" aria-labelledby="heading-dataset">
+        <div class="source-row">
+          <div class="source-tabs" role="group" aria-label="Choose example or paste reviews">
+            <button type="button" id="btn-example-raji" class="source-btn is-active" aria-pressed="true">
+              Example: Raji: An Ancient Epic, by Nodding Heads Games
+            </button>
+            <button type="button" id="btn-example-khyaal" class="source-btn" aria-pressed="false">
+              Example: Khyaal
+            </button>
+            <button type="button" id="btn-open-paste" class="source-btn" aria-pressed="false">
+              Paste reviews or CSV
+            </button>
+          </div>
+          <p id="dataset-descriptor" class="dataset-meta">Loading public store reviews…</p>
+        </div>
+
+        <p id="overall-rating-note" class="overall-rating-note" hidden></p>
+
+        <details id="how-this-works" class="how-works-details">
+          <summary class="how-works-summary">
+            <span>How this works</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+          <div class="how-works-body">
+            <p id="how-model-note" class="how-works-line"></p>
+            <p id="selection-method-note" class="how-works-line"></p>
+          </div>
+        </details>
+
+        <div id="paste-panel" class="paste-drawer" hidden>
+          <form id="analyze-form" novalidate>
+            <div class="paste-header-row">
+              <h2 id="heading-dataset" class="panel-heading">Paste public reviews or load a CSV file</h2>
+              <div class="paste-controls-right">
+                <label class="kind-select-label" for="select-product-kind">
+                  Product type:
+                  <select id="select-product-kind" name="productKind">
+                    <option value="subscription">Consumer app, service, or subscription (buy / stay / leave)</option>
+                    <option value="game">Game (buy / stay / stop playing)</option>
+                  </select>
+                </label>
+                <label class="file-btn" for="csv-file-input">
+                  Load CSV file
+                  <input type="file" id="csv-file-input" name="csvFile" accept=".csv,.txt,text/csv,text/plain">
+                </label>
+              </div>
+            </div>
+            <p class="privacy-notice">
+              Pasted text is sent to our AI provider to sort reasons, checked character for character in code, and never stored. Do not paste names, emails, phone numbers, or private details. Up to 100 reviews and 30,000 characters per run.
+            </p>
+            <label class="sr-only" for="reviews-textarea">Reviews input (one per line, or CSV with text, rating, date)</label>
+            <textarea
+              id="reviews-textarea"
+              name="reviewsText"
+              rows="6"
+              autocomplete="off"
+              placeholder="Paste one review per line, or CSV rows such as:&#10;text,rating,date&#10;&quot;Hot meal arrived in 18 minutes and free delivery pass paid for itself&quot;,5,2026-11-12&#10;&quot;Cancelled my pass after late cold orders and automated chat support&quot;,1,2026-11-18…"
+            ></textarea>
+            <div class="paste-actions">
+              <button type="submit" id="btn-run-analyze" class="btn-solid">Sort &amp; check quotes</button>
+              <button type="button" id="btn-clear-paste" class="btn-outline">Clear text</button>
+              <span id="char-counter" class="char-counter mono-num" aria-live="polite">0 / 30,000 chars</span>
+            </div>
+          </form>
+        </div>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="section-reasons" class="ledger-section" aria-labelledby="heading-reasons">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-reasons" class="section-title">Why people buy, stay, and leave</h2>
+            <p class="section-desc">Open any reason to read the exact reviews behind it. Reasons with fewer than 3 matching reviews are marked Not enough proof.</p>
+          </div>
+          <p id="proof-audit-pill" class="audit-stat"></p>
+        </div>
+
+        <div class="reasons-grid">
+          <div class="bucket-col settle-card" data-bucket="pay">
+            <div class="bucket-head">
+              <span id="tag-bucket-pay" class="bucket-tag tag-buy"><span class="signal-dot dot-buy" aria-hidden="true"></span>Buy</span>
+              <h3 id="title-bucket-pay" class="bucket-title title-buy">Why people buy</h3>
+              <span id="count-bucket-pay" class="bucket-count mono-num">0 clear reasons</span>
+            </div>
+            <div id="list-bucket-pay" class="reason-list"></div>
+          </div>
+
+          <div class="bucket-col settle-card" data-bucket="stay">
+            <div class="bucket-head">
+              <span id="tag-bucket-stay" class="bucket-tag tag-stay"><span class="signal-dot dot-stay" aria-hidden="true"></span>Stay</span>
+              <h3 id="title-bucket-stay" class="bucket-title title-stay">Why they stay</h3>
+              <span id="count-bucket-stay" class="bucket-count mono-num">0 clear reasons</span>
+            </div>
+            <div id="list-bucket-stay" class="reason-list"></div>
+          </div>
+
+          <div class="bucket-col settle-card" data-bucket="leave">
+            <div class="bucket-head">
+              <span id="tag-bucket-leave" class="bucket-tag tag-leave"><span class="signal-dot dot-leave" aria-hidden="true"></span>Leave</span>
+              <h3 id="title-bucket-leave" class="bucket-title title-leave">Why they leave</h3>
+              <span id="count-bucket-leave" class="bucket-count mono-num">0 clear reasons</span>
+            </div>
+            <div id="list-bucket-leave" class="reason-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="analysis-split">
+        <section id="section-dropoff" class="card-surface dropoff-panel settle-card" aria-labelledby="heading-dropoff" hidden>
+          <h2 id="heading-dropoff" class="section-title">Where players stop</h2>
+          <p id="dropoff-desc" class="section-desc"></p>
+          <div id="dropoff-chart-wrap" class="price-chart-wrap" aria-label="Player progression by Steam achievement"></div>
+          <p id="dropoff-source-line" class="dropoff-meta"></p>
+          <p id="dropoff-limit-line" class="dropoff-limit"></p>
+        </section>
+
+        <section id="section-price" class="card-surface price-panel settle-card" aria-labelledby="heading-price">
+          <h2 id="heading-price" class="section-title">Upfront versus monthly and yearly price check</h2>
+          <p class="section-desc">Compares upfront multi month plans against monthly billing at different monthly leaving rates, plus optional yearly billing.</p>
+
+          <div class="price-inputs-grid">
+            <div class="field-box">
+              <label for="input-monthly-price">Monthly price (Rs)</label>
+              <input type="number" id="input-monthly-price" name="monthlyPrice" inputmode="decimal" min="1" step="any" autocomplete="off" value="99">
+            </div>
+            <div class="field-box">
+              <label for="input-yearly-price">Yearly price (Rs, optional)</label>
+              <input type="number" id="input-yearly-price" name="yearlyPrice" inputmode="decimal" min="1" step="any" autocomplete="off" placeholder="Optional…" value="999">
+            </div>
+            <div class="field-box">
+              <label for="input-upfront-price">Upfront price (Rs)</label>
+              <input type="number" id="input-upfront-price" name="upfrontPrice" inputmode="decimal" min="1" step="any" autocomplete="off" value="4995">
+            </div>
+            <div class="field-box">
+              <label for="input-upfront-months">Upfront duration (months)</label>
+              <input type="number" id="input-upfront-months" name="upfrontMonths" inputmode="numeric" min="2" max="120" step="1" autocomplete="off" value="60">
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-label-row">
+              <label for="input-leaving-rate">Monthly leaving rate (<span class="assumption-tag">Your assumption</span>)</label>
+              <output id="output-leaving-rate" for="input-leaving-rate" class="slider-readout mono-num">5.0% / month</output>
+            </div>
+            <input
+              type="range"
+              id="input-leaving-rate"
+              name="leavingRate"
+              min="0"
+              max="15"
+              step="0.5"
+              value="5"
+              aria-valuetext="5.0 percent leaving per month, your assumption"
+            >
+            <div class="preset-chips" role="group" aria-label="Quick leaving rate presets">
+              <span class="preset-caption">Quick check:</span>
+              <button type="button" class="chip-btn" data-rate="0">0%</button>
+              <button type="button" class="chip-btn" data-rate="2">2%</button>
+              <button type="button" class="chip-btn is-selected" data-rate="5">5%</button>
+              <button type="button" class="chip-btn" data-rate="10">10%</button>
+            </div>
+          </div>
+
+          <div id="price-summary-cards" class="price-kpis"></div>
+          <div id="yearly-check-callout" class="yearly-callout" hidden></div>
+          <div id="price-chart-wrap" class="price-chart-wrap" aria-label="Expected amount paid over plan duration"></div>
+        </section>
+
+        <section id="section-patterns" class="card-surface patterns-panel settle-card" aria-labelledby="heading-patterns">
+          <h2 id="heading-patterns" class="section-title">Odd patterns in code</h2>
+          <p class="section-desc">Checks single day groups of 6 or more top ratings or Recommended reviews, repeated wording (ignoring the product name), and rating reward mentions. Treated strictly as patterns worth asking about; how reviews were picked can also cause date groups.</p>
+          <div id="patterns-container" class="patterns-list"></div>
+        </section>
+      </div>
+
+      <section id="section-questions" class="card-surface questions-panel settle-card" aria-labelledby="heading-questions">
+        <h2 id="heading-questions" class="section-title">Five founder diligence questions</h2>
+        <p class="section-desc">Each question traces to a specific review group, player drop off point, date pattern, or pricing gap above.</p>
+        <ol id="questions-list" class="questions-list"></ol>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Every quote is checked against the original review text in code. Pasted reviews are never stored.</p>
+    </footer>
+  </div>
 
   <script type="module" src="/app.js"></script>
 </body>

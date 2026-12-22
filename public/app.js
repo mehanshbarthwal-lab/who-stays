@@ -7,6 +7,7 @@ import {
 } from "./core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+const SORT_FRAME_COUNT = 120;
 
 const state = {
   mode: "raji", // 'raji' | 'khyaal' | 'paste'
@@ -14,12 +15,23 @@ const state = {
   exampleCache: {},
   dropoffAnimatedOnce: false,
   dropoffObserver: null,
-  motionPaused: false
+  priceBarsAnimatedOnce: false,
+  priceBarsObserver: null
 };
 
 const els = {
-  btnHeroRaji: document.getElementById("btn-hero-raji"),
+  openingScreen: document.getElementById("opening-screen"),
+  heroStillImg: document.getElementById("hero-still-img"),
+  heroVideo: document.getElementById("hero-video"),
   btnHeroPaste: document.getElementById("btn-hero-paste"),
+  btnHeroExample: document.getElementById("btn-hero-example"),
+  scrollStory: document.getElementById("scroll-story"),
+  sortStillImg: document.getElementById("sort-still-img"),
+  sortCanvas: document.getElementById("sort-canvas"),
+  storyLabelBuy: document.getElementById("story-label-buy"),
+  storyLabelStay: document.getElementById("story-label-stay"),
+  storyLabelLeave: document.getElementById("story-label-leave"),
+  toolWorkbench: document.getElementById("tool-workbench"),
   btnRaji: document.getElementById("btn-example-raji"),
   btnKhyaal: document.getElementById("btn-example-khyaal"),
   btnOpenPaste: document.getElementById("btn-open-paste"),
@@ -27,6 +39,8 @@ const els = {
   selectProductKind: document.getElementById("select-product-kind"),
   datasetDesc: document.getElementById("dataset-descriptor"),
   overallRatingNote: document.getElementById("overall-rating-note"),
+  howThisWorks: document.getElementById("how-this-works"),
+  howModelNote: document.getElementById("how-model-note"),
   selectionNote: document.getElementById("selection-method-note"),
   statusBanner: document.getElementById("status-banner"),
   analyzeForm: document.getElementById("analyze-form"),
@@ -77,6 +91,67 @@ const els = {
   questionsList: document.getElementById("questions-list")
 };
 
+function prefersReducedMotion() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function isPhoneViewport() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(max-width: 767px)").matches;
+}
+
+function clamp(v, lo = 0, hi = 1) {
+  return v < lo ? lo : v > hi ? hi : v;
+}
+
+/* Critically damped spring playhead from motionsites-motion-engine/references/primitives.js */
+function createSpringPlayhead({
+  omega = 8.5,
+  maxVel = 4.5,
+  snapDist = 0.0008,
+  snapVel = 0.006,
+  initial = 0
+} = {}) {
+  let value = initial;
+  let target = initial;
+  let velocity = 0;
+
+  return {
+    get value() {
+      return value;
+    },
+    get target() {
+      return target;
+    },
+    setTarget(next, immediate = false) {
+      target = clamp(next, 0, 1);
+      if (immediate || prefersReducedMotion()) {
+        value = target;
+        velocity = 0;
+      }
+    },
+    step(dtSec) {
+      if (prefersReducedMotion()) {
+        const changed = value !== target;
+        value = target;
+        velocity = 0;
+        return changed;
+      }
+      const dt = Math.min(dtSec, 0.05);
+      const d = target - value;
+      if (Math.abs(d) < snapDist && Math.abs(velocity) < snapVel) {
+        const changed = value !== target;
+        value = target;
+        velocity = 0;
+        return changed;
+      }
+      const accel = omega * omega * d - 2 * omega * velocity;
+      velocity = clamp(velocity + accel * dt, -maxVel, maxVel);
+      value = clamp(value + velocity * dt, 0, 1);
+      return true;
+    }
+  };
+}
+
 function clearNode(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
@@ -104,15 +179,25 @@ function createChevronSvg() {
     height: "14",
     "aria-hidden": "true"
   });
-  svg.appendChild(svgEl("path", {
-    d: "M4 6l4 4 4-4",
-    fill: "none",
-    stroke: "currentColor",
-    "stroke-width": "1.6",
-    "stroke-linecap": "round",
-    "stroke-linejoin": "round"
-  }));
+  svg.appendChild(
+    svgEl("path", {
+      d: "M4 6l4 4 4-4",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "1.6",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    })
+  );
   return svg;
+}
+
+function setTagWithDot(tagNode, dotClass, labelText) {
+  clearNode(tagNode);
+  const dot = el("span", `signal-dot ${dotClass}`);
+  dot.setAttribute("aria-hidden", "true");
+  tagNode.appendChild(dot);
+  tagNode.appendChild(document.createTextNode(labelText));
 }
 
 function showStatus(message, kind = "warn") {
@@ -141,16 +226,17 @@ function setActiveTab(mode) {
   els.pastePanel.hidden = mode !== "paste";
 }
 
+/* Say "stop playing" ONLY for games; say "leave" (and "buy") for everything else */
 function applyBucketWording(productKind) {
   const isGame = productKind === "game";
   els.headingReasons.textContent = isGame
     ? "Why people buy, stay, and stop playing"
-    : "Why people pay, stay, and leave";
-  els.tagPay.textContent = isGame ? "Buy" : "Pay";
-  els.titlePay.textContent = isGame ? "Why people buy" : "Why people pay";
-  els.tagStay.textContent = "Stay";
+    : "Why people buy, stay, and leave";
+  setTagWithDot(els.tagPay, "dot-buy", "Buy");
+  els.titlePay.textContent = "Why people buy";
+  setTagWithDot(els.tagStay, "dot-stay", "Stay");
   els.titleStay.textContent = "Why they stay";
-  els.tagLeave.textContent = isGame ? "Stop playing" : "Leave";
+  setTagWithDot(els.tagLeave, "dot-leave", isGame ? "Stop playing" : "Leave");
   els.titleLeave.textContent = isGame ? "Why they stop playing" : "Why they leave";
 }
 
@@ -177,7 +263,17 @@ function buildHighlightedQuoteDom(fullText, matchStart, matchEnd) {
   return p;
 }
 
-function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) {
+function formatClearReasonsCount(n) {
+  return `${n} clear ${n === 1 ? "reason" : "reasons"}`;
+}
+
+function formatProofLine(vq, dq) {
+  const matchedWord = vq === 1 ? "quote" : "quotes";
+  const removedPhrase = dq === 1 ? "1 did not match and was removed." : `${dq} did not match and were removed.`;
+  return `${vq} ${matchedWord} matched the original reviews. ${removedPhrase}`;
+}
+
+function renderReasonsLedger(verifiedBuckets, stats, productKind) {
   applyBucketWording(productKind);
   let totalVerifiedReasons = 0;
 
@@ -189,19 +285,19 @@ function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) 
     const reasons = Array.isArray(verifiedBuckets?.[bucketKey]) ? verifiedBuckets[bucketKey] : [];
     const strongReasons = reasons.filter((r) => !r.notEnoughProof);
     totalVerifiedReasons += strongReasons.length;
-    countNode.textContent = `${strongReasons.length} with 3+ reviews`;
+    countNode.textContent = formatClearReasonsCount(strongReasons.length);
 
     if (reasons.length === 0) {
       const msg = stats?.insufficientTotalSample
-        ? `Not enough proof (only ${stats.totalReviews} ${stats.totalReviews === 1 ? "review" : "reviews"} loaded; at least 3 verified reviews are required for a proved reason).`
-        : "Not enough proof (fewer than 3 verified reviews in this sample matched a specific reason here).";
+        ? `Not enough proof (only ${stats.totalReviews} ${stats.totalReviews === 1 ? "review" : "reviews"} loaded; at least 3 matching reviews are needed for a clear reason).`
+        : "Not enough proof (fewer than 3 matching reviews in this sample supported a clear reason here).";
       container.appendChild(el("div", "empty-proof-card", msg));
       continue;
     }
 
     if (strongReasons.length === 0) {
       container.appendChild(
-        el("div", "empty-proof-card", "Not enough proof: every candidate reason below has fewer than 3 verified reviews.")
+        el("div", "empty-proof-card", "Not enough proof: every reason below has fewer than 3 matching reviews.")
       );
     }
 
@@ -271,6 +367,18 @@ function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) 
       }
 
       details.appendChild(drawer);
+
+      // Sweep quote highlights once on first open
+      details.addEventListener("toggle", () => {
+        if (details.open && !details.dataset.sweptOnce && !prefersReducedMotion()) {
+          details.dataset.sweptOnce = "1";
+          details.classList.add("is-sweeping-marks");
+          window.setTimeout(() => {
+            details.classList.remove("is-sweeping-marks");
+          }, 560);
+        }
+      });
+
       container.appendChild(details);
     }
   }
@@ -279,8 +387,36 @@ function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) 
 
   const vq = stats?.verifiedQuotesTotal ?? 0;
   const dq = stats?.droppedQuotesTotal ?? 0;
-  const srcNote = providerUsed ? ` · ${providerUsed}` : "";
-  els.proofAuditPill.textContent = `Code proof check: ${vq} quotes verified, ${dq} non matching dropped${srcNote}`;
+  els.proofAuditPill.textContent = formatProofLine(vq, dq);
+}
+
+function observeChartDrawOnce(sectionNode, wrapNode, flagKey, observerKey) {
+  if (state[observerKey]) {
+    state[observerKey].disconnect();
+    state[observerKey] = null;
+  }
+  wrapNode.classList.remove("is-drawing-bars");
+  if (state[flagKey] || prefersReducedMotion()) return;
+
+  if ("IntersectionObserver" in window) {
+    state[observerKey] = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          state[flagKey] = true;
+          wrapNode.classList.add("is-drawing-bars");
+          if (state[observerKey]) {
+            state[observerKey].disconnect();
+            state[observerKey] = null;
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    state[observerKey].observe(sectionNode);
+  } else {
+    state[flagKey] = true;
+    wrapNode.classList.add("is-drawing-bars");
+  }
 }
 
 function renderWherePlayersStop(wherePlayersStop) {
@@ -333,23 +469,27 @@ function renderWherePlayersStop(wherePlayersStop) {
     lbl.textContent = m.label;
     svg.appendChild(lbl);
 
-    svg.appendChild(svgEl("rect", {
-      x: barX,
-      y: y + 5,
-      width: maxBarW,
-      height: 18,
-      rx: 4,
-      class: "bar-track"
-    }));
+    svg.appendChild(
+      svgEl("rect", {
+        x: barX,
+        y: y + 5,
+        width: maxBarW,
+        height: 18,
+        rx: 4,
+        class: "bar-track"
+      })
+    );
 
-    svg.appendChild(svgEl("rect", {
-      x: barX,
-      y: y + 5,
-      width: w,
-      height: 18,
-      rx: 4,
-      class: `${toneClass} bar-draw-once${staggerClass}`
-    }));
+    svg.appendChild(
+      svgEl("rect", {
+        x: barX,
+        y: y + 5,
+        width: w,
+        height: 18,
+        rx: 4,
+        class: `${toneClass} bar-draw-once${staggerClass}`
+      })
+    );
 
     const valTxt = svgEl("text", {
       x: barX + maxBarW + 10,
@@ -361,29 +501,7 @@ function renderWherePlayersStop(wherePlayersStop) {
   });
 
   els.dropoffChartWrap.appendChild(svg);
-
-  const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!state.dropoffAnimatedOnce && !reducedMotion) {
-    if ("IntersectionObserver" in window) {
-      state.dropoffObserver = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            state.dropoffAnimatedOnce = true;
-            els.dropoffChartWrap.classList.add("is-drawing-bars");
-            if (state.dropoffObserver) {
-              state.dropoffObserver.disconnect();
-              state.dropoffObserver = null;
-            }
-          }
-        },
-        { threshold: 0.15 }
-      );
-      state.dropoffObserver.observe(els.sectionDropoff);
-    } else {
-      state.dropoffAnimatedOnce = true;
-      els.dropoffChartWrap.classList.add("is-drawing-bars");
-    }
-  }
+  observeChartDrawOnce(els.sectionDropoff, els.dropoffChartWrap, "dropoffAnimatedOnce", "dropoffObserver");
 
   els.dropoffSourceLine.appendChild(
     document.createTextNode(`Source (${wherePlayersStop.dateChecked || "22 Dec 2026"}): `)
@@ -412,7 +530,9 @@ function renderOddPatterns(oddPatterns, productKind) {
     els.patternsContainer.appendChild(card);
   } else if (oddPatterns.dateClusterStatus === "small_sample") {
     const card = el("div", "pattern-card");
-    card.appendChild(el("p", "pattern-body", `Only ${oddPatterns.datedReviewCount} dated reviews in sample; at least 6 dated reviews are needed to check daily clusters.`));
+    card.appendChild(
+      el("p", "pattern-body", `Only ${oddPatterns.datedReviewCount} dated reviews in sample; at least 6 dated reviews are needed to check daily clusters.`)
+    );
     els.patternsContainer.appendChild(card);
   } else if (oddPatterns.dateClusters?.length > 0) {
     for (const cl of oddPatterns.dateClusters) {
@@ -474,7 +594,7 @@ function renderOddPatterns(oddPatterns, productKind) {
       el(
         "p",
         "pattern-body",
-        `No single day spikes (6+ ${posWord} reviews), repeated 5 word phrases, or rating reward mentions detected across ${oddPatterns.datedReviewCount} dated reviews. Note: our way of picking reviews can also cause smaller date groups.`
+        `No single day spikes (6+ ${posWord} reviews), repeated 5 word phrases, or rating reward mentions detected across ${oddPatterns.datedReviewCount} dated reviews. Note: how reviews were picked can also cause smaller date groups.`
       )
     );
     els.patternsContainer.appendChild(card);
@@ -541,6 +661,7 @@ function renderPriceSvgChart(priceCheck) {
   rows.forEach((r, idx) => {
     const y = chartTop + idx * rowHeight;
     const w = Math.max(3, Math.round((r.val / maxVal) * maxBarW));
+    const staggerClass = idx > 0 && idx <= 5 ? ` bar-stagger-${idx}` : "";
 
     const lbl = svgEl("text", {
       x: 4,
@@ -550,23 +671,27 @@ function renderPriceSvgChart(priceCheck) {
     lbl.textContent = r.label;
     svg.appendChild(lbl);
 
-    svg.appendChild(svgEl("rect", {
-      x: barX,
-      y: y + 4,
-      width: maxBarW,
-      height: 18,
-      rx: 4,
-      class: "bar-track"
-    }));
+    svg.appendChild(
+      svgEl("rect", {
+        x: barX,
+        y: y + 4,
+        width: maxBarW,
+        height: 18,
+        rx: 4,
+        class: "bar-track"
+      })
+    );
 
-    svg.appendChild(svgEl("rect", {
-      x: barX,
-      y: y + 4,
-      width: w,
-      height: 18,
-      rx: 4,
-      class: r.barClass
-    }));
+    svg.appendChild(
+      svgEl("rect", {
+        x: barX,
+        y: y + 4,
+        width: w,
+        height: 18,
+        rx: 4,
+        class: `${r.barClass} bar-draw-once${staggerClass}`
+      })
+    );
 
     const valTxt = svgEl("text", {
       x: barX + maxBarW + 10,
@@ -578,6 +703,7 @@ function renderPriceSvgChart(priceCheck) {
   });
 
   els.priceChartWrap.appendChild(svg);
+  observeChartDrawOnce(els.sectionPrice, els.priceChartWrap, "priceBarsAnimatedOnce", "priceBarsObserver");
 }
 
 function renderPriceCheckSection(priceCheck, hidePriceCheck) {
@@ -735,6 +861,21 @@ function recalculateLivePriceAndQuestions() {
   }
 }
 
+function updateHowThisWorks(dataset) {
+  const modelSource = dataset.providerUsed
+    ? `AI model and quote check: ${dataset.providerUsed}. Every proposed quote is matched character for character against the original review text in code; non matching quotes are removed.`
+    : "Quote check: Every proposed quote is matched character for character against the original review text in code; non matching quotes are removed.";
+  els.howModelNote.textContent = modelSource;
+
+  if (dataset.meta?.selectionMethod) {
+    els.selectionNote.textContent = dataset.meta.selectionMethod;
+    els.selectionNote.hidden = false;
+  } else {
+    els.selectionNote.textContent = "Review source: Pasted directly in this browser session and never stored on the server.";
+    els.selectionNote.hidden = false;
+  }
+}
+
 function applyDatasetToView(dataset) {
   state.currentDataset = dataset;
   const productKind = dataset.meta?.productKind || "subscription";
@@ -755,13 +896,7 @@ function applyDatasetToView(dataset) {
     els.overallRatingNote.hidden = true;
   }
 
-  if (dataset.meta?.selectionMethod) {
-    els.selectionNote.textContent = dataset.meta.selectionMethod;
-    els.selectionNote.hidden = false;
-  } else {
-    els.selectionNote.textContent = "";
-    els.selectionNote.hidden = true;
-  }
+  updateHowThisWorks(dataset);
 
   if (dataset.defaultPricing && !dataset.meta?.hidePriceCheck) {
     els.inputMonthly.value = dataset.defaultPricing.monthlyPrice ?? "";
@@ -773,25 +908,27 @@ function applyDatasetToView(dataset) {
     }
   }
 
-  renderReasonsLedger(dataset.verifiedBuckets, dataset.stats, dataset.providerUsed, productKind);
+  renderReasonsLedger(dataset.verifiedBuckets, dataset.stats, productKind);
   renderWherePlayersStop(dataset.wherePlayersStop || null);
   renderOddPatterns(dataset.oddPatterns, productKind);
   recalculateLivePriceAndQuestions();
 }
 
-async function loadReadyExample(slug) {
+async function loadReadyExample(slug, { syncUrl = true } = {}) {
   setActiveTab(slug);
   showStatus("");
   try {
     if (!state.exampleCache[slug]) {
-      els.datasetDesc.textContent = `Loading ${slug} verified example…`;
+      els.datasetDesc.textContent = `Loading ${slug} example…`;
       const resp = await fetch(`/examples/${slug}.json`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.exampleCache[slug] = await resp.json();
     }
-    const url = new URL(window.location.href);
-    url.searchParams.set("example", slug);
-    window.history.replaceState({}, "", url);
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("example", slug);
+      window.history.replaceState({}, "", url);
+    }
     applyDatasetToView(state.exampleCache[slug]);
   } catch {
     showStatus("Could not load example dataset file. Refresh the page and try again.");
@@ -843,7 +980,7 @@ async function handleLiveAnalyze(event) {
         meta: {
           productKind,
           hidePriceCheck,
-          descriptor: `Pasted sample · ${parsed.reviews.length} de identified ${parsed.reviews.length === 1 ? "review" : "reviews"} (deterministic code checks active)`
+          descriptor: `Pasted sample · ${parsed.reviews.length} de identified ${parsed.reviews.length === 1 ? "review" : "reviews"} (code checks active)`
         },
         providerUsed: "Code checks only (live AI unavailable)",
         reviews: parsed.reviews,
@@ -859,12 +996,12 @@ async function handleLiveAnalyze(event) {
         priceCheck: localPrice
       });
       showStatus(
-        payload?.error || "Live AI sorting is unavailable right now. Deterministic Odd patterns and Price check ran locally below, and ready examples remain open."
+        payload?.error || "Live AI sorting is unavailable right now. Odd patterns and Price check ran locally below, and ready examples remain open."
       );
       return;
     }
 
-    const dupNote = parsed.duplicateRowsDropped > 0 ? ` (${parsed.duplicateRowsDropped} exact duplicate rows skipped)` : "";
+    const dupNote = parsed.duplicateRowsDropped > 0 ? ` (${parsed.duplicateRowsDropped} duplicate rows skipped)` : "";
     applyDatasetToView({
       meta: {
         productKind,
@@ -878,7 +1015,7 @@ async function handleLiveAnalyze(event) {
       oddPatterns: payload.oddPatterns,
       priceCheck: localPrice
     });
-    showStatus(`Verified ${payload.stats.verifiedQuotesTotal} verbatim quotes across ${payload.reviews.length} reviews.`, "info");
+    showStatus(formatProofLine(payload.stats.verifiedQuotesTotal, payload.stats.droppedQuotesTotal), "info");
   } catch {
     applyDatasetToView({
       meta: {
@@ -899,10 +1036,10 @@ async function handleLiveAnalyze(event) {
       oddPatterns: localPatterns,
       priceCheck: localPrice
     });
-    showStatus("Network request failed. Deterministic Odd patterns and Price check ran locally below; ready examples remain available.");
+    showStatus("Network request failed. Odd patterns and Price check ran locally below; ready examples remain available.");
   } finally {
     els.btnRunAnalyze.disabled = false;
-    els.btnRunAnalyze.textContent = "Sort & verify reviews";
+    els.btnRunAnalyze.textContent = "Sort & check quotes";
   }
 }
 
@@ -911,16 +1048,17 @@ function updateCharCounter() {
   els.charCounter.textContent = `${len.toLocaleString("en-IN")} / ${MAX_TOTAL_CHARS.toLocaleString("en-IN")} chars`;
 }
 
-function prefersReducedMotion() {
-  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function jumpToTool({ instant = false } = {}) {
+  if (!els.toolWorkbench) return;
+  const behavior = instant || prefersReducedMotion() ? "auto" : "smooth";
+  els.toolWorkbench.scrollIntoView({ behavior, block: "start" });
 }
 
-function openPasteDrawer({ scrollIntoView = false } = {}) {
+function openPasteDrawer({ scrollToTool = false } = {}) {
   const comingFromExample = state.mode !== "paste";
   setActiveTab("paste");
   if (comingFromExample) {
     els.overallRatingNote.hidden = true;
-    els.selectionNote.hidden = true;
     const url = new URL(window.location.href);
     if (url.searchParams.has("example")) {
       url.searchParams.delete("example");
@@ -933,162 +1071,27 @@ function openPasteDrawer({ scrollIntoView = false } = {}) {
       els.inputMonths.value = "12";
     }
   }
-  if (scrollIntoView && els.pastePanel) {
-    els.pastePanel.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+  if (scrollToTool) {
+    jumpToTool({ instant: false });
   }
-  els.reviewsTextarea.focus();
+  els.reviewsTextarea.focus({ preventScroll: scrollToTool });
 }
 
-els.btnRaji.addEventListener("click", () => loadReadyExample("raji"));
-els.btnKhyaal.addEventListener("click", () => loadReadyExample("khyaal"));
-els.btnOpenPaste.addEventListener("click", () => openPasteDrawer({ scrollIntoView: false }));
-
-if (els.btnHeroRaji) {
-  els.btnHeroRaji.addEventListener("click", async () => {
-    await loadReadyExample("raji");
-    const target = document.getElementById("section-reasons");
-    if (target) {
-      target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-    }
-  });
-}
+els.btnRaji.addEventListener("click", () => loadReadyExample("raji", { syncUrl: true }));
+els.btnKhyaal.addEventListener("click", () => loadReadyExample("khyaal", { syncUrl: true }));
+els.btnOpenPaste.addEventListener("click", () => openPasteDrawer({ scrollToTool: false }));
 
 if (els.btnHeroPaste) {
-  els.btnHeroPaste.addEventListener("click", () => openPasteDrawer({ scrollIntoView: true }));
+  els.btnHeroPaste.addEventListener("click", () => openPasteDrawer({ scrollToTool: true }));
 }
 
-function initAmbientMediaController() {
-  const videos = Array.from(document.querySelectorAll("video.media-video"));
-  const toggleButtons = Array.from(document.querySelectorAll("[data-motion-toggle]"));
-  if (videos.length === 0 || typeof window.matchMedia !== "function") return;
-
-  const phoneMq = window.matchMedia("(max-width: 767px)");
-  const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const ratios = new Map(videos.map((v) => [v, 0]));
-  let lazyObserver = null;
-  let playObserver = null;
-
-  function shouldDisableVideo() {
-    return phoneMq.matches || reducedMq.matches;
-  }
-
-  function syncToggleButtons() {
-    const label = state.motionPaused ? "Play motion" : "Pause motion";
-    const pressed = state.motionPaused ? "true" : "false";
-    document.body.classList.toggle("is-motion-paused", state.motionPaused);
-    for (const btn of toggleButtons) {
-      btn.textContent = label;
-      btn.setAttribute("aria-pressed", pressed);
+if (els.btnHeroExample) {
+  els.btnHeroExample.addEventListener("click", async () => {
+    if (state.mode === "paste") {
+      await loadReadyExample("raji", { syncUrl: true });
     }
-  }
-
-  function hydrateVideo(video) {
-    if (shouldDisableVideo()) return;
-    if (!video.getAttribute("src") && video.dataset.src) {
-      video.setAttribute("src", video.dataset.src);
-      video.load();
-    }
-  }
-
-  function enforceSinglePlayingVideo() {
-    if (shouldDisableVideo() || state.motionPaused || document.hidden) {
-      for (const v of videos) {
-        if (!v.paused) v.pause();
-      }
-      return;
-    }
-
-    let winner = null;
-    let bestRatio = 0.12;
-    for (const v of videos) {
-      const r = ratios.get(v) || 0;
-      if (r >= bestRatio) {
-        bestRatio = r;
-        winner = v;
-      }
-    }
-
-    for (const v of videos) {
-      if (v === winner) {
-        hydrateVideo(v);
-        if (v.paused) {
-          const p = v.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
-        }
-      } else if (!v.paused) {
-        v.pause();
-      }
-    }
-  }
-
-  function teardownVideoMode() {
-    if (lazyObserver) {
-      lazyObserver.disconnect();
-      lazyObserver = null;
-    }
-    if (playObserver) {
-      playObserver.disconnect();
-      playObserver = null;
-    }
-    for (const v of videos) {
-      ratios.set(v, 0);
-      if (!v.paused) v.pause();
-      if (v.hasAttribute("src")) {
-        v.removeAttribute("src");
-        v.load();
-      }
-    }
-  }
-
-  function setupVideoMode() {
-    if (shouldDisableVideo()) {
-      teardownVideoMode();
-      return;
-    }
-    if (lazyObserver || playObserver || !("IntersectionObserver" in window)) return;
-
-    lazyObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            hydrateVideo(entry.target);
-            if (lazyObserver) lazyObserver.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "220px 0px" }
-    );
-
-    playObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
-        }
-        enforceSinglePlayingVideo();
-      },
-      { threshold: [0, 0.12, 0.35, 0.6, 0.85, 1] }
-    );
-
-    for (const v of videos) {
-      if (!v.getAttribute("src")) lazyObserver.observe(v);
-      playObserver.observe(v);
-    }
-  }
-
-  for (const btn of toggleButtons) {
-    btn.addEventListener("click", () => {
-      state.motionPaused = !state.motionPaused;
-      syncToggleButtons();
-      enforceSinglePlayingVideo();
-    });
-  }
-
-  document.addEventListener("visibilitychange", enforceSinglePlayingVideo);
-  phoneMq.addEventListener("change", setupVideoMode);
-  reducedMq.addEventListener("change", setupVideoMode);
-
-  syncToggleButtons();
-  setupVideoMode();
+    jumpToTool({ instant: false });
+  });
 }
 
 els.selectProductKind.addEventListener("change", () => {
@@ -1122,7 +1125,7 @@ els.csvFileInput.addEventListener("change", async (e) => {
   const text = await file.text();
   els.reviewsTextarea.value = text;
   updateCharCounter();
-  showStatus(`Loaded ${file.name}. Press "Sort & verify reviews" to run.`, "info");
+  showStatus(`Loaded ${file.name}. Press "Sort & check quotes" to run.`, "info");
 });
 
 els.analyzeForm.addEventListener("submit", handleLiveAnalyze);
@@ -1138,9 +1141,312 @@ document.querySelectorAll(".chip-btn").forEach((btn) => {
   });
 });
 
-// Default to Raji, or ?example=khyaal, then start ambient media observer once initial layout height is settled
+/* ============================================================================
+ * Step 2 of Motion Order: Opening Hero Video (Plays Once Silently, Rests on End)
+ * ========================================================================== */
+function initOpeningHeroVideo() {
+  const video = els.heroVideo;
+  const still = els.heroStillImg;
+  if (!video || !still || typeof window.matchMedia !== "function") return;
+
+  const phoneMq = window.matchMedia("(max-width: 767px)");
+  const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let playedOnce = false;
+
+  function teardownHeroVideo() {
+    if (!video.paused) video.pause();
+    if (video.hasAttribute("src")) {
+      video.removeAttribute("src");
+      video.load();
+    }
+    still.setAttribute("src", "/media/hero-end.webp");
+  }
+
+  function startHeroVideo() {
+    if (phoneMq.matches || reducedMq.matches) {
+      teardownHeroVideo();
+      return;
+    }
+    if (playedOnce || video.getAttribute("src")) return;
+
+    still.setAttribute("src", "/media/hero-start.webp");
+    video.setAttribute("src", video.dataset.src || "/media/hero.mp4");
+    video.load();
+    const p = video.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        still.setAttribute("src", "/media/hero-end.webp");
+      });
+    }
+  }
+
+  video.addEventListener("ended", () => {
+    playedOnce = true;
+    still.setAttribute("src", "/media/hero-end.webp");
+  });
+
+  phoneMq.addEventListener("change", () => {
+    if (phoneMq.matches) teardownHeroVideo();
+    else startHeroVideo();
+  });
+  reducedMq.addEventListener("change", () => {
+    if (reducedMq.matches) teardownHeroVideo();
+    else startHeroVideo();
+  });
+
+  startHeroVideo();
+}
+
+/* ============================================================================
+ * Step 3 of Motion Order: Pinned Canvas Scroll Story (sort.mp4 0.5s..6.5s)
+ * Loaded lazily only when scrolled near; skipped on phones & reduced motion.
+ * ========================================================================== */
+function initPinnedScrollStory() {
+  const section = els.scrollStory;
+  const canvas = els.sortCanvas;
+  if (!section || !canvas || typeof window.matchMedia !== "function") return;
+
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return;
+
+  const phoneMq = window.matchMedia("(max-width: 767px)");
+  const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const frames = new Array(SORT_FRAME_COUNT).fill(null);
+  const spring = createSpringPlayhead({
+    omega: 8.5,
+    maxVel: 4.5,
+    snapDist: 0.0008,
+    snapVel: 0.006,
+    initial: 0
+  });
+
+  let loadingStarted = false;
+  let lazyObserver = null;
+  let rafId = 0;
+  let lastTick = 0;
+  let drawnIndex = -1;
+
+  function shouldDisablePinnedStory() {
+    return phoneMq.matches || reducedMq.matches;
+  }
+
+  function frameUrl(idx) {
+    return `/media/sort-seq/f${String(idx + 1).padStart(3, "0")}.webp`;
+  }
+
+  function findNearestLoadedFrame(targetIdx) {
+    if (frames[targetIdx]) return targetIdx;
+    for (let d = 1; d < SORT_FRAME_COUNT; d++) {
+      const lo = targetIdx - d;
+      const hi = targetIdx + d;
+      if (lo >= 0 && frames[lo]) return lo;
+      if (hi < SORT_FRAME_COUNT && frames[hi]) return hi;
+    }
+    return -1;
+  }
+
+  function syncLabels(progress) {
+    if (!section.classList.contains("is-interactive")) return;
+    if (els.storyLabelBuy) els.storyLabelBuy.classList.toggle("is-visible", progress >= 0.56);
+    if (els.storyLabelStay) els.storyLabelStay.classList.toggle("is-visible", progress >= 0.63);
+    if (els.storyLabelLeave) els.storyLabelLeave.classList.toggle("is-visible", progress >= 0.70);
+  }
+
+  function drawCurrentFrame(force = false) {
+    const p = spring.value;
+    syncLabels(p);
+    const idealIdx = Math.round(p * (SORT_FRAME_COUNT - 1));
+    const actualIdx = findNearestLoadedFrame(idealIdx);
+    if (actualIdx === -1) return;
+    if (!force && actualIdx === drawnIndex) return;
+    const img = frames[actualIdx];
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    drawnIndex = actualIdx;
+    if (!section.classList.contains("is-canvas-ready")) {
+      section.classList.add("is-canvas-ready");
+    }
+  }
+
+  function measureScrollProgress() {
+    const rect = section.getBoundingClientRect();
+    const scrollable = Math.max(1, rect.height - window.innerHeight);
+    return clamp(-rect.top / scrollable, 0, 1);
+  }
+
+  function tick(now) {
+    if (shouldDisablePinnedStory()) {
+      rafId = 0;
+      return;
+    }
+    const dt = lastTick ? (now - lastTick) / 1000 : 1 / 60;
+    lastTick = now;
+    const moving = spring.step(dt);
+    drawCurrentFrame(false);
+    if (moving) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+      lastTick = 0;
+    }
+  }
+
+  function scheduleSpringUpdate(immediate = false) {
+    if (shouldDisablePinnedStory()) return;
+    spring.setTarget(measureScrollProgress(), immediate);
+    drawCurrentFrame(immediate);
+    if (!immediate && !rafId) {
+      lastTick = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
+  function loadSingleFrame(idx) {
+    if (frames[idx]) return Promise.resolve();
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        frames[idx] = img;
+        if (drawnIndex === -1 || Math.abs(idx - Math.round(spring.value * (SORT_FRAME_COUNT - 1))) <= 3) {
+          drawCurrentFrame(true);
+        }
+        resolve();
+      };
+      img.onerror = () => resolve();
+      img.src = frameUrl(idx);
+    });
+  }
+
+  async function startSequenceDownload() {
+    if (loadingStarted || shouldDisablePinnedStory()) return;
+    loadingStarted = true;
+    section.classList.add("is-interactive");
+    scheduleSpringUpdate(true);
+
+    // Wave 1: keyframe stride 6 (21 frames) for instant smooth scrubbing
+    const keyIndices = [];
+    for (let i = 0; i < SORT_FRAME_COUNT; i += 6) keyIndices.push(i);
+    if (keyIndices[keyIndices.length - 1] !== SORT_FRAME_COUNT - 1) {
+      keyIndices.push(SORT_FRAME_COUNT - 1);
+    }
+    await Promise.all(keyIndices.map(loadSingleFrame));
+    drawCurrentFrame(true);
+
+    // Wave 2: fill intermediate frames in polite batches of 12
+    const rest = [];
+    for (let i = 0; i < SORT_FRAME_COUNT; i++) {
+      if (!frames[i]) rest.push(i);
+    }
+    for (let b = 0; b < rest.length; b += 12) {
+      if (shouldDisablePinnedStory()) break;
+      await Promise.all(rest.slice(b, b + 12).map(loadSingleFrame));
+    }
+    drawCurrentFrame(true);
+  }
+
+  function enableDesktopStory() {
+    if (shouldDisablePinnedStory()) {
+      section.classList.remove("is-interactive", "is-canvas-ready");
+      if (els.storyLabelBuy) els.storyLabelBuy.classList.add("is-visible");
+      if (els.storyLabelStay) els.storyLabelStay.classList.add("is-visible");
+      if (els.storyLabelLeave) els.storyLabelLeave.classList.add("is-visible");
+      if (lazyObserver) {
+        lazyObserver.disconnect();
+        lazyObserver = null;
+      }
+      return;
+    }
+
+    if (loadingStarted) {
+      section.classList.add("is-interactive");
+      if (drawnIndex !== -1) section.classList.add("is-canvas-ready");
+      scheduleSpringUpdate(true);
+      return;
+    }
+
+    if (!lazyObserver && "IntersectionObserver" in window) {
+      lazyObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            if (lazyObserver) {
+              lazyObserver.disconnect();
+              lazyObserver = null;
+            }
+            startSequenceDownload();
+          }
+        },
+        { rootMargin: "-20px 0px 420px 0px" }
+      );
+      lazyObserver.observe(section);
+    } else {
+      startSequenceDownload();
+    }
+  }
+
+  window.addEventListener("scroll", () => scheduleSpringUpdate(false), { passive: true });
+  window.addEventListener("resize", () => scheduleSpringUpdate(true), { passive: true });
+  phoneMq.addEventListener("change", enableDesktopStory);
+  reducedMq.addEventListener("change", enableDesktopStory);
+
+  enableDesktopStory();
+}
+
+/* ============================================================================
+ * Step 4 of Motion Order: Gentle Arrival Settle on Tool Cards (Never Hidden)
+ * ========================================================================== */
+function initToolCardSettle() {
+  if (prefersReducedMotion() || isPhoneViewport() || !("IntersectionObserver" in window)) return;
+  const cards = Array.from(document.querySelectorAll(".settle-card"));
+  if (cards.length === 0) return;
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("will-settle");
+          entry.target.classList.add("is-settled");
+          obs.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.08 }
+  );
+
+  for (const card of cards) {
+    const rect = card.getBoundingClientRect();
+    if (rect.top > window.innerHeight + 24) {
+      card.classList.add("will-settle");
+      obs.observe(card);
+    }
+  }
+}
+
+/* Boot: Load example; if URL has ?example=, open straight at the tool */
 const params = new URLSearchParams(window.location.search);
+const hasExampleParam = params.has("example");
 const initialSlug = params.get("example") === "khyaal" ? "khyaal" : "raji";
-loadReadyExample(initialSlug).finally(() => {
-  initAmbientMediaController();
+
+loadReadyExample(initialSlug, { syncUrl: hasExampleParam }).finally(() => {
+  if (hasExampleParam) {
+    jumpToTool({ instant: true });
+  }
+  window.requestAnimationFrame(() => {
+    if (!hasExampleParam) {
+      initOpeningHeroVideo();
+    } else {
+      // Defer hero video until user actually scrolls up near the opening screen
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            heroObs.disconnect();
+            initOpeningHeroVideo();
+          }
+        },
+        { rootMargin: "-20px 0px 0px 0px" }
+      );
+      if (els.openingScreen) heroObs.observe(els.openingScreen);
+    }
+    initPinnedScrollStory();
+    initToolCardSettle();
+  });
 });
