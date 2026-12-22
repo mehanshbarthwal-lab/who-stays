@@ -508,8 +508,11 @@ function daysBetweenIso(d1, d2) {
   return Math.round(Math.abs(t2 - t1) / 86400000);
 }
 
-export function detectOddPatterns(reviews) {
+export function detectOddPatterns(reviews, options = {}) {
   const list = Array.isArray(reviews) ? reviews : [];
+  const ignoredTitleWords = new Set(
+    tokenizeWords(options.title || "").filter((w) => w.length >= 3)
+  );
   const dated = list.filter((r) => Boolean(r.date));
   const fiveStarByDate = new Map();
   const totalByDate = new Map();
@@ -593,7 +596,9 @@ export function detectOddPatterns(reviews) {
     const seenInThisReview = new Set();
     for (let i = 0; i + 5 <= item.toks.length; i++) {
       const slice = item.toks.slice(i, i + 5);
-      const contentWordCount = slice.filter((w) => w.length >= 3 && !STOPWORDS.has(w)).length;
+      const contentWordCount = slice.filter(
+        (w) => w.length >= 3 && !STOPWORDS.has(w) && !ignoredTitleWords.has(w)
+      ).length;
       if (contentWordCount < 2) continue;
       const phrase = slice.join(" ");
       if (seenInThisReview.has(phrase)) continue;

@@ -2310,43 +2310,7 @@
       }
     ],
     "duplicatePairs": [],
-    "repeatedPhrases": [
-      {
-        "phrase": "raji an ancient epic is",
-        "count": 8,
-        "reviewIds": [
-          "R007",
-          "R038",
-          "R050",
-          "R065",
-          "R066",
-          "R069",
-          "R070",
-          "R075"
-        ],
-        "badge": "Worth asking about"
-      },
-      {
-        "phrase": "an ancient epic is an",
-        "count": 3,
-        "reviewIds": [
-          "R050",
-          "R066",
-          "R070"
-        ],
-        "badge": "Worth asking about"
-      },
-      {
-        "phrase": "an ancient epic is a",
-        "count": 3,
-        "reviewIds": [
-          "R007",
-          "R065",
-          "R075"
-        ],
-        "badge": "Worth asking about"
-      }
-    ],
+    "repeatedPhrases": [],
     "rewardMentions": []
   },
   "priceCheck": {
