@@ -128,7 +128,7 @@ components:
 
 Who Stays? combines a Persuade opening sequence with an Operate customer review workbench built for any consumer product: food delivery apps, subscriptions, services, or games. The visual world matches its physical sphere cinematography directly: a calm, cool studio paper ground (`#E9EEF1`), crisp white analytical panels (`#FFFFFF`), confident near black headings (`#11161C`), and three strictly reserved semantic signal colors matched to the matte ceramic spheres: blue for why people buy, green for why they stay, and red for why they leave.
 
-All four outer edges of the opening video (`hero.mp4`) and the spring scrubbed canvas scroll story (`sort.mp4` frame sequence from `0.5s` to `6.5s`) dissolve seamlessly into `#E9EEF1` with zero visible rectangular boxes while leaving the small AI corner mark untouched.
+All four outer edges of the opening video (`hero.mp4`) and the spring scrubbed canvas scroll story (`sort.mp4` frame sequence from `0.5s` to `6.5s`) dissolve seamlessly into `#E9EEF1` with zero visible rectangular boxes.
 
 ## Colors
 
