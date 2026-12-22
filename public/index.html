@@ -11,6 +11,31 @@
 <body>
   <a class="skip-link" href="#tool-workbench">Skip to the tool</a>
 
+  <div class="tool-nav-bar">
+    <div class="tool-nav-inner">
+      <a class="tool-brand-mini" href="#opening-screen" translate="no">
+        <svg class="brand-dots-mini" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+          <circle cx="8.5" cy="10" r="3.2" fill="#9AA6B2"/>
+          <circle cx="18.5" cy="8.8" r="2.9" fill="#AEB8C2"/>
+          <circle cx="7.8" cy="20.5" r="3" fill="#B5BFC8"/>
+          <circle cx="15.8" cy="22.5" r="2.8" fill="#9AA6B2"/>
+          <circle cx="22.8" cy="18.2" r="4.4" fill="#2B6B49"/>
+        </svg>
+        <span>Who Stays?</span>
+      </a>
+      <nav class="section-jumps" aria-label="Page sections">
+        <a class="jump-pill" href="#scroll-story">The idea</a>
+        <a class="jump-pill" href="#tool-workbench">Examples</a>
+        <a class="jump-pill" href="#section-reasons">Reasons <span id="jump-count-reasons" class="mono-num">0</span></a>
+        <a class="jump-pill" id="jump-link-dropoff" href="#section-dropoff" hidden>Where players stop</a>
+        <a class="jump-pill" id="jump-link-price" href="#section-price">Price check</a>
+        <a class="jump-pill" href="#section-patterns">Odd patterns <span id="jump-count-patterns" class="mono-num">0</span></a>
+        <a class="jump-pill" href="#section-questions">5 Questions</a>
+        <button type="button" id="jump-paste" class="jump-pill jump-paste">Paste reviews</button>
+      </nav>
+    </div>
+  </div>
+
   <header id="opening-screen" class="opening-screen">
     <div class="hero-media-wrap" aria-hidden="true">
       <div class="media-bleed-frame hero-bleed-frame">
@@ -41,6 +66,8 @@
         <div class="edge-fade edge-fade-right"></div>
       </div>
     </div>
+
+    <button type="button" id="btn-hero-motion" class="hero-motion-btn" hidden>Pause motion</button>
 
     <div class="opening-inner">
       <div class="opening-copy">
@@ -129,28 +156,6 @@
   </section>
 
   <div id="tool-workbench" class="tool-shell">
-    <div class="tool-nav-bar">
-      <div class="tool-nav-inner">
-        <a class="tool-brand-mini" href="#opening-screen" translate="no">
-          <svg class="brand-dots-mini" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-            <circle cx="8.5" cy="10" r="3.2" fill="#9AA6B2"/>
-            <circle cx="18.5" cy="8.8" r="2.9" fill="#AEB8C2"/>
-            <circle cx="7.8" cy="20.5" r="3" fill="#B5BFC8"/>
-            <circle cx="15.8" cy="22.5" r="2.8" fill="#9AA6B2"/>
-            <circle cx="22.8" cy="18.2" r="4.4" fill="#2B6B49"/>
-          </svg>
-          <span>Who Stays?</span>
-        </a>
-        <nav class="section-jumps" aria-label="Tool sections">
-          <a class="jump-pill" href="#section-reasons">Reasons <span id="jump-count-reasons" class="mono-num">0</span></a>
-          <a class="jump-pill" id="jump-link-dropoff" href="#section-dropoff" hidden>Where players stop</a>
-          <a class="jump-pill" id="jump-link-price" href="#section-price">Price check</a>
-          <a class="jump-pill" href="#section-patterns">Odd patterns <span id="jump-count-patterns" class="mono-num">0</span></a>
-          <a class="jump-pill" href="#section-questions">5 Questions</a>
-        </nav>
-      </div>
-    </div>
-
     <aside class="limits-strip" aria-label="Important limits">
       <div class="limits-inner">
         <svg class="icon-line" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">

@@ -1142,59 +1142,126 @@ document.querySelectorAll(".chip-btn").forEach((btn) => {
 });
 
 /* ============================================================================
- * Step 2 of Motion Order: Opening Hero Video (Plays Once Silently, Rests on End)
+ * Step 2 of Motion Order: Opening Hero Video (Silent, Rests on End, Then Replays; Pause Button)
  * ========================================================================== */
 function initOpeningHeroVideo() {
   const video = els.heroVideo;
   const still = els.heroStillImg;
-  if (!video || !still || typeof window.matchMedia !== "function") return;
+  const motionBtn = document.getElementById("btn-hero-motion");
+  if (!video || !still || !motionBtn || typeof window.matchMedia !== "function") return;
 
-  const phoneMq = window.matchMedia("(max-width: 767px)");
-  const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let playedOnce = false;
+  const stillMq = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)");
+  const HOLD_MS = 2500;
+  const FADE_MS = 600;
+  let userPaused = false;
+  let inView = true;
+  let replayTimer = 0;
 
-  function teardownHeroVideo() {
-    if (!video.paused) video.pause();
-    if (video.hasAttribute("src")) {
-      video.removeAttribute("src");
-      video.load();
-    }
-    still.setAttribute("src", "/media/hero-end.webp");
+  const canRun = () => !stillMq.matches && !userPaused && inView && !document.hidden;
+
+  function clearReplay() {
+    window.clearTimeout(replayTimer);
+    replayTimer = 0;
+    video.classList.remove("is-resetting");
   }
 
-  function startHeroVideo() {
-    if (phoneMq.matches || reducedMq.matches) {
-      teardownHeroVideo();
+  // Hold the last frame, fade to the first picture, then play again
+  function queueReplay() {
+    clearReplay();
+    replayTimer = window.setTimeout(() => {
+      video.classList.add("is-resetting");
+      replayTimer = window.setTimeout(() => {
+        video.currentTime = 0;
+        clearReplay();
+        sync();
+      }, FADE_MS);
+    }, HOLD_MS);
+  }
+
+  function sync() {
+    motionBtn.hidden = stillMq.matches;
+    if (stillMq.matches) {
+      clearReplay();
+      video.pause();
+      still.setAttribute("src", "/media/hero-end.webp");
       return;
     }
-    if (playedOnce || video.getAttribute("src")) return;
-
-    still.setAttribute("src", "/media/hero-start.webp");
-    video.setAttribute("src", video.dataset.src || "/media/hero.mp4");
-    video.load();
-    const p = video.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        still.setAttribute("src", "/media/hero-end.webp");
-      });
+    if (!canRun()) {
+      clearReplay();
+      video.pause();
+      return;
     }
+    if (!video.getAttribute("src")) {
+      still.setAttribute("src", "/media/hero-start.webp");
+      video.setAttribute("src", video.dataset.src);
+    }
+    if (video.ended) {
+      if (!replayTimer) queueReplay();
+      return;
+    }
+    // If the browser blocks autoplay, the next click or key press starts it
+    video.play().catch((err) => {
+      if (err.name !== "NotAllowedError") return;
+      window.addEventListener("pointerdown", sync, { once: true });
+      window.addEventListener("keydown", sync, { once: true });
+    });
   }
 
-  video.addEventListener("ended", () => {
-    playedOnce = true;
-    still.setAttribute("src", "/media/hero-end.webp");
+  video.addEventListener("ended", sync);
+  document.addEventListener("visibilitychange", sync);
+  stillMq.addEventListener("change", sync);
+  motionBtn.addEventListener("click", () => {
+    userPaused = !userPaused;
+    motionBtn.textContent = userPaused ? "Play motion" : "Pause motion";
+    sync();
   });
+  new IntersectionObserver((entries) => {
+    inView = entries[entries.length - 1].isIntersecting;
+    sync();
+  }).observe(els.openingScreen);
+}
 
-  phoneMq.addEventListener("change", () => {
-    if (phoneMq.matches) teardownHeroVideo();
-    else startHeroVideo();
-  });
-  reducedMq.addEventListener("change", () => {
-    if (reducedMq.matches) teardownHeroVideo();
-    else startHeroVideo();
-  });
-
-  startHeroVideo();
+/* Top tabs: mark the section now on screen */
+function initTopTabs() {
+  document.getElementById("jump-paste").addEventListener("click", () => openPasteDrawer({ scrollToTool: true }));
+  const tabs = Array.from(document.querySelectorAll(".section-jumps a"));
+  const bar = tabs[0].parentElement;
+  const targets = tabs.map((t) => document.querySelector(t.getAttribute("href")));
+  let current = null;
+  let queued = false;
+  let clicked = null;
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    clicked = t;
+    window.requestAnimationFrame(mark);
+  }));
+  function mark() {
+    queued = false;
+    let active = null;
+    let top = -Infinity;
+    targets.forEach((el, i) => {
+      if (tabs[i].hidden || el.hidden) return;
+      const y = el.getBoundingClientRect().top;
+      // Sections side by side share a top: keep the clicked one, else the first
+      if (y <= 140 && (y > top + 2 || (Math.abs(y - top) <= 2 && tabs[i] === clicked))) {
+        top = y;
+        active = tabs[i];
+      }
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = tabs[tabs.length - 1];
+    if (active === current) return;
+    if (current) current.removeAttribute("aria-current");
+    current = active;
+    if (!active) return;
+    active.setAttribute("aria-current", "true");
+    bar.scrollTo({ left: active.offsetLeft - bar.offsetLeft - 24 });
+  }
+  window.addEventListener("scroll", () => {
+    if (!queued) {
+      queued = true;
+      window.requestAnimationFrame(mark);
+    }
+  }, { passive: true });
+  mark();
 }
 
 /* ============================================================================
@@ -1446,6 +1513,7 @@ loadReadyExample(initialSlug, { syncUrl: hasExampleParam }).finally(() => {
       );
       if (els.openingScreen) heroObs.observe(els.openingScreen);
     }
+    initTopTabs();
     initPinnedScrollStory();
     initToolCardSettle();
   });
