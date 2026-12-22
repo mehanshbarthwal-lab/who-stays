@@ -86,7 +86,7 @@ async function readRawJsonBody(req) {
     }
     chunks.push(buf);
   }
-  const rawStr = Buffer.concat(chunks).toString("utf8");
+  const rawStr = Buffer.concat(chunks).toString("utf8").replace(/^\uFEFF/, "");
   if (!rawStr.trim()) {
     return { ok: false, status: 400, error: "Request body is empty." };
   }
@@ -124,9 +124,10 @@ function buildPrompts(sanitizedReviews, productKind) {
       ? '- "leave": why players stop playing, quit early, or leave negative reviews (combat, controls, camera, bugs, pacing).'
       : '- "leave": why users churn, cancel, regret paying, or hit technical/billing friction.',
     "Rules for each reason:",
-    "1. Short plain English title (3 to 8 words). Never output investment verdicts, numerical scores (like 8/10 or 80/100), or the word fake.",
-    "2. Each citation MUST use an exact review id (like R001) and copy an exact verbatim substring (at least 3 words and 12 to 140 characters) character-for-character from that review's text (in its original language if non-English). Never paraphrase quotes.",
-    "3. Omit vague one-word or two-word generic praise that does not explain a specific reason.",
+    "1. CONSOLIDATE SHARED THEMES: Produce ONLY 2 to 4 broad recurring reasons per bucket. Whenever multiple reviews mention a related theme (e.g., delivery delays, auto-renewal friction, daily habit, price value, combat feel), group ALL matching review citations together under one shared reason (aiming for 3 to 10 citations per reason) instead of creating separate 1-review micro-reasons.",
+    "2. Short plain English title (3 to 8 words). Never output investment verdicts, numerical scores (like 8/10 or 80/100), or the word fake.",
+    "3. Each citation MUST use an exact review id (like R001) and copy an exact verbatim substring (at least 3 words and 12 to 140 characters) character-for-character from that review's text (in its original language if non-English). Never paraphrase quotes.",
+    "4. Omit vague one-word or two-word generic praise that does not explain a specific reason.",
     'Return ONLY valid JSON with exact top-level shape: {"pay":[{"title":"...","citations":[{"id":"R001","quote":"..."}]}],"stay":[...],"leave":[...]}'
   ].join("\n");
 

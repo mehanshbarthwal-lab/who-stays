@@ -184,7 +184,7 @@ function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) 
     const reasons = Array.isArray(verifiedBuckets?.[bucketKey]) ? verifiedBuckets[bucketKey] : [];
     const strongReasons = reasons.filter((r) => !r.notEnoughProof);
     totalVerifiedReasons += strongReasons.length;
-    countNode.textContent = `${strongReasons.length} proved`;
+    countNode.textContent = `${strongReasons.length} with 3+ reviews`;
 
     if (reasons.length === 0) {
       const msg = stats?.insufficientTotalSample
@@ -222,7 +222,15 @@ function renderReasonsLedger(verifiedBuckets, stats, providerUsed, productKind) 
       summary.appendChild(topLine);
 
       const cueRow = el("div", "reason-cue-row");
-      cueRow.appendChild(el("span", "", `Show ${reason.count} exact ${reason.count === 1 ? "quote" : "quotes"}`));
+      const cits = reason.citations || [];
+      const hasSteamRec = cits.some((c) => typeof c.recommended === "boolean");
+      let cueLabel = `Show ${reason.count} exact ${reason.count === 1 ? "quote" : "quotes"}`;
+      if (hasSteamRec && bucketKey === "leave") {
+        const negC = cits.filter((c) => c.recommended === false).length;
+        const posC = cits.filter((c) => c.recommended === true).length;
+        cueLabel += ` (${negC} Not recommended, ${posC} Recommended)`;
+      }
+      cueRow.appendChild(el("span", "", cueLabel));
       cueRow.appendChild(createChevronSvg());
       summary.appendChild(cueRow);
 
@@ -441,7 +449,7 @@ function renderOddPatterns(oddPatterns, productKind) {
 }
 
 function formatInr(n) {
-  return `Rs ${Math.round(n).toLocaleString("en-IN")}`;
+  return `Rs\u00A0${Math.round(n).toLocaleString("en-IN")}`;
 }
 
 function renderPriceSvgChart(priceCheck) {
@@ -871,7 +879,23 @@ function updateCharCounter() {
 els.btnRaji.addEventListener("click", () => loadReadyExample("raji"));
 els.btnKhyaal.addEventListener("click", () => loadReadyExample("khyaal"));
 els.btnOpenPaste.addEventListener("click", () => {
+  const comingFromExample = state.mode !== "paste";
   setActiveTab("paste");
+  if (comingFromExample) {
+    els.overallRatingNote.hidden = true;
+    els.selectionNote.hidden = true;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("example")) {
+      url.searchParams.delete("example");
+      window.history.replaceState({}, "", url);
+    }
+    if (state.currentDataset?.meta?.slug) {
+      els.inputMonthly.value = "";
+      els.inputYearly.value = "";
+      els.inputUpfront.value = "";
+      els.inputMonths.value = "12";
+    }
+  }
   els.reviewsTextarea.focus();
 });
 

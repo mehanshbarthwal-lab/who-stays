@@ -646,44 +646,6 @@
         ]
       },
       {
-        "title": "Value For Money Perception",
-        "count": 3,
-        "notEnoughProof": false,
-        "statusLabel": "3 verified reviews",
-        "citations": [
-          {
-            "id": "R010",
-            "rating": 5,
-            "date": "2026-11-02",
-            "source": "Google Play India",
-            "fullText": "it looks every thing you wish to opt is paid. doesn't like this.",
-            "matchStart": 0,
-            "matchEnd": 63,
-            "verifiedQuote": "it looks every thing you wish to opt is paid. doesn't like this"
-          },
-          {
-            "id": "R032",
-            "rating": 2,
-            "date": "2026-08-19",
-            "source": "Google Play India",
-            "fullText": "Taking advantage of old people unawareness. The best name of the app should be Loot. Much higher price compared to these services available online and offline",
-            "matchStart": 85,
-            "matchEnd": 158,
-            "verifiedQuote": "Much higher price compared to these services available online and offline"
-          },
-          {
-            "id": "R066",
-            "rating": 2,
-            "date": "2024-12-15",
-            "source": "Google Play India",
-            "fullText": "Too much money grabing app. All such stuff available free on utube",
-            "matchStart": 0,
-            "matchEnd": 66,
-            "verifiedQuote": "Too much money grabing app. All such stuff available free on utube"
-          }
-        ]
-      },
-      {
         "title": "Contests And Membership Entry",
         "count": 2,
         "notEnoughProof": true,
@@ -1114,6 +1076,44 @@
         ]
       },
       {
+        "title": "Unexpected paywalls and high extra charges",
+        "count": 3,
+        "notEnoughProof": false,
+        "statusLabel": "3 verified reviews",
+        "citations": [
+          {
+            "id": "R010",
+            "rating": 5,
+            "date": "2026-11-02",
+            "source": "Google Play India",
+            "fullText": "it looks every thing you wish to opt is paid. doesn't like this.",
+            "matchStart": 0,
+            "matchEnd": 63,
+            "verifiedQuote": "it looks every thing you wish to opt is paid. doesn't like this"
+          },
+          {
+            "id": "R032",
+            "rating": 2,
+            "date": "2026-08-19",
+            "source": "Google Play India",
+            "fullText": "Taking advantage of old people unawareness. The best name of the app should be Loot. Much higher price compared to these services available online and offline",
+            "matchStart": 85,
+            "matchEnd": 158,
+            "verifiedQuote": "Much higher price compared to these services available online and offline"
+          },
+          {
+            "id": "R066",
+            "rating": 2,
+            "date": "2024-12-15",
+            "source": "Google Play India",
+            "fullText": "Too much money grabing app. All such stuff available free on utube",
+            "matchStart": 0,
+            "matchEnd": 66,
+            "verifiedQuote": "Too much money grabing app. All such stuff available free on utube"
+          }
+        ]
+      },
+      {
         "title": "Unauthorized Auto Renewal Charges",
         "count": 2,
         "notEnoughProof": true,
@@ -1280,7 +1280,7 @@
       "number": 5,
       "tiedTo": "Why they leave: Inflated Ratings And Spam (4 reviews)",
       "anchor": "#section-reasons",
-      "question": "A second friction cluster appears around \"Inflated Ratings And Spam\" (4 verified reviews). Can users cancel auto renewal and delete their account in one tap inside the app without contacting support?"
+      "question": "A second friction cluster appears around \"Inflated Ratings And Spam\" (4 verified reviews). What share of cancellations or support tickets comes from this issue, and what product fix is live?"
     }
   ]
 }

@@ -873,10 +873,11 @@ export function buildFounderQuestions({
   const leaveLabel = isGame ? "Why they stop playing" : "Why they leave";
 
   const questions = [];
-  const topLeave = (verifiedBuckets?.leave || []).find((r) => !r.notEnoughProof) || (verifiedBuckets?.leave || [])[0];
-  const secondLeave = (verifiedBuckets?.leave || []).filter((r) => r !== topLeave)[0];
-  const topStay = (verifiedBuckets?.stay || []).find((r) => !r.notEnoughProof) || (verifiedBuckets?.stay || [])[0];
-  const topPay = (verifiedBuckets?.pay || []).find((r) => !r.notEnoughProof) || (verifiedBuckets?.pay || [])[0];
+  const provedLeave = (verifiedBuckets?.leave || []).filter((r) => !r.notEnoughProof);
+  const topLeave = provedLeave[0] || null;
+  const secondLeave = provedLeave[1] || null;
+  const topStay = (verifiedBuckets?.stay || []).find((r) => !r.notEnoughProof) || null;
+  const topPay = (verifiedBuckets?.pay || []).find((r) => !r.notEnoughProof) || null;
 
   // Q1: Tied to top churn / stop-playing driver
   if (topLeave) {
@@ -923,7 +924,7 @@ export function buildFounderQuestions({
         number: 2,
         tiedTo: `Price check: ${priceCheck.breakEvenMonths} month break even vs ${fmt(priceCheck.monthlyPrice)}/month`,
         anchor: "#section-price",
-        question: `Upfront buyers (${fmt(priceCheck.upfrontPrice)} for ${priceCheck.upfrontMonths} months) only beat monthly billing after ${priceCheck.breakEvenMonths} months, whereas at 5% monthly churn 60 months of monthly billing yields ${fmt(priceCheck.scenarios.find((s) => s.leavingRatePct === 5)?.expectedPaidRounded || 0)}. What is your actual monthly cohort leaving rate at months 3, 6, and 12, counted separately from multi year buyers?`
+        question: `Upfront buyers (${fmt(priceCheck.upfrontPrice)} for ${priceCheck.upfrontMonths} months) only beat monthly billing after ${priceCheck.breakEvenMonths} months, whereas at 5% monthly churn ${priceCheck.upfrontMonths} months of monthly billing yields ${fmt(priceCheck.scenarios.find((s) => s.leavingRatePct === 5)?.expectedPaidRounded || 0)}. What is your actual monthly cohort leaving rate at months 3, 6, and 12, counted separately from multi year buyers?`
       });
     }
   } else {
@@ -990,7 +991,9 @@ export function buildFounderQuestions({
       number: 4,
       tiedTo: "Why they stay: repeat engagement",
       anchor: "#section-reasons",
-      question: "What share of buyers finish the core experience and opt into updates for your next release?"
+      question: isGame
+        ? "What share of buyers finish the core experience and opt into updates for your next release?"
+        : "What share of paid subscribers remain active after 90 days, and which weekly feature best predicts retention?"
     });
   }
 
@@ -1002,7 +1005,7 @@ export function buildFounderQuestions({
       anchor: "#section-reasons",
       question: isGame
         ? `A second friction theme appears around "${secondLeave.title}" (${secondLeave.count} verified ${secondLeave.count === 1 ? "review" : "reviews"}). What is the full production budget and timeline to ship the sequel while self publishing without a third party publisher advance?`
-        : `A second friction cluster appears around "${secondLeave.title}" (${secondLeave.count} verified ${secondLeave.count === 1 ? "review" : "reviews"}). Can users cancel auto renewal and delete their account in one tap inside the app without contacting support?`
+        : `A second friction cluster appears around "${secondLeave.title}" (${secondLeave.count} verified ${secondLeave.count === 1 ? "review" : "reviews"}). What share of cancellations or support tickets comes from this issue, and what product fix is live?`
     });
   } else if (topPay) {
     questions.push({
