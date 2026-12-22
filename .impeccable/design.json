@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "operate",
+  "theme": "light",
+  "tokens": {
+    "colors": {
+      "bgCanvas": "#F6F5F1",
+      "bgPanel": "#FFFFFF",
+      "bgSubtle": "#ECEAE3",
+      "border": "#D6D3C9",
+      "borderStrong": "#9E9A8E",
+      "ink1": "#16181D",
+      "ink2": "#454954",
+      "ink3": "#616673",
+      "accent": "#1E40AF",
+      "payInk": "#1E40AF",
+      "stayInk": "#166534",
+      "leaveInk": "#9A3412",
+      "warnInk": "#78350F",
+      "markBg": "#FEF08A"
+    },
+    "typography": {
+      "sans": "\"Geist\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "mono": "\"JetBrains Mono\", \"Cascadia Mono\", ui-monospace, monospace",
+      "weights": [400, 500, 600]
+    },
+    "radii": {
+      "sm": "6px",
+      "md": "10px",
+      "lg": "14px"
+    }
+  }
+}

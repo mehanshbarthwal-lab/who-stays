@@ -1,0 +1,9 @@
+**[MEHANSH TO REWRITE]**
+
+# Choices and Tradeoffs in Who Stays?
+
+1. **Plain HTML, CSS, and one serverless function over Next.js:** We shipped zero runtime npm packages and one shared deterministic module (`public/core.js`) instead of a React framework. The entire client bundle stays small, pre verified `Raji: An Ancient Epic` (`120` Steam reviews across `4` languages) and `Khyaal` (`80` store reviews) snapshots load immediately at `Rs 0`, and no client build step can inline API secrets. We gave up server rendered dynamic routes and rich chart libraries for pure inline SVG bars.
+2. **Code proof check over trusting AI quotes:** Language models paraphrase or invert negations. Every AI quote is checked in JavaScript as an exact word boundary substring (with CJK and Devanagari matra support); non matching, one word, or negation stripped quotes are dropped automatically, and reasons under `3` verified reviews show `Not enough proof`. On Raji's `120` multilingual reviews, code verified `70` of `73` AI quotes and dropped `3`.
+3. **Groq `qwen/qwen3.8-27b` primary (`max_tokens: 950`) with OpenRouter free backup (no NVIDIA):** We ruled out NVIDIA free endpoints after checking their developer terms (prototyping only, not public apps). On `30` blind labeled reviews (`15` Raji + `15` Khyaal), Groq matched `28` of `30` (`93.3%`, `25` of `25` quotes verbatim, `2.07s`) once capped below Groq's `1,000` output tokens per minute limit, whereas OpenRouter's free Gemma pool hit `HTTP 429` shared rate limits (`0.59s`).
+4. **Product aware checks:** Monthly subscription math (`50.5` month break even and `Rs 0` savings on five year versus annual billing) hides automatically on one time purchase games, where a Steam achievement drop off chart (`49.0%` Level 1 to `18.2%` game completion) replaces it.
+5. **Next step:** Add persistent Redis rate counters across cold serverless instances and automated Steam/Play pagination with user supplied keys.

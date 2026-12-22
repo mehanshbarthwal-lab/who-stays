@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F5F1">
+  <title>Who Stays? · Consumer Review, Completion &amp; Pricing Diligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-workbench">Skip to diligence workbench</a>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <h1 class="app-title" translate="no">Who Stays?</h1>
+        <p class="app-subtitle">Sort consumer reviews into why people buy or pay, why they stay, and why they stop or leave, with code verified quotes</p>
+      </div>
+      <nav class="section-jumps" aria-label="Workbench sections">
+        <a class="jump-pill" href="#section-reasons">Reasons <span id="jump-count-reasons" class="mono-num">0</span></a>
+        <a class="jump-pill" id="jump-link-dropoff" href="#section-dropoff" hidden>Where players stop</a>
+        <a class="jump-pill" id="jump-link-price" href="#section-price">Price check</a>
+        <a class="jump-pill" href="#section-patterns">Odd patterns <span id="jump-count-patterns" class="mono-num">0</span></a>
+        <a class="jump-pill" href="#section-questions">5 Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="limits-strip" aria-label="Methodological limits">
+    <div class="limits-inner">
+      <svg class="icon-line" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="8" y1="5" x2="8" y2="8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="8" cy="11.3" r="0.85" fill="currentColor"/>
+      </svg>
+      <p><strong>Always visible limits:</strong> Public store reviews are not a fair sample of customers (happy or frustrated users post more), and review counts are not market share. Price math is pre tax and omits serving costs.</p>
+    </div>
+  </aside>
+
+  <main id="main-workbench" class="workbench">
+    <section class="source-bar" aria-labelledby="heading-dataset">
+      <div class="source-row">
+        <div class="source-tabs" role="group" aria-label="Choose example or paste reviews">
+          <button type="button" id="btn-example-raji" class="source-btn is-active" aria-pressed="true">
+            Example: Raji: An Ancient Epic
+          </button>
+          <button type="button" id="btn-example-khyaal" class="source-btn" aria-pressed="false">
+            Example: Khyaal
+          </button>
+          <button type="button" id="btn-open-paste" class="source-btn" aria-pressed="false">
+            Paste reviews or CSV
+          </button>
+        </div>
+        <p id="dataset-descriptor" class="dataset-meta">Loading pre verified public store reviews…</p>
+      </div>
+      <p id="selection-method-note" class="selection-note" hidden></p>
+
+      <div id="paste-panel" class="paste-drawer" hidden>
+        <form id="analyze-form" novalidate>
+          <div class="paste-header-row">
+            <h2 id="heading-dataset" class="panel-heading">Paste public reviews or load a CSV file</h2>
+            <div class="paste-controls-right">
+              <label class="kind-select-label" for="select-product-kind">
+                Type:
+                <select id="select-product-kind" name="productKind">
+                  <option value="subscription">Subscription app (pay / stay / leave + price check)</option>
+                  <option value="game">One time purchase game (buy / stay / stop playing)</option>
+                </select>
+              </label>
+              <label class="file-btn" for="csv-file-input">
+                Load CSV file
+                <input type="file" id="csv-file-input" name="csvFile" accept=".csv,.txt,text/csv,text/plain">
+              </label>
+            </div>
+          </div>
+          <p class="privacy-notice">
+            Pasted text is sent to our AI provider (Groq or OpenRouter free tier) to sort reasons and is never stored. Do not paste names, emails, phone numbers, or private details. Up to 100 reviews and 30,000 characters per run.
+          </p>
+          <label class="sr-only" for="reviews-textarea">Reviews input (one per line, or CSV with text, rating, date)</label>
+          <textarea
+            id="reviews-textarea"
+            name="reviewsText"
+            rows="6"
+            autocomplete="off"
+            placeholder="Paste one review per line, or CSV rows such as:&#10;text,rating,date&#10;&quot;Gorgeous Indian mythology art and music, though combat feels repetitive&quot;,5,2026-12-10&#10;&quot;Auto renewal charged Rs 999 without a clear cancel button&quot;,1,2026-02-19…"
+          ></textarea>
+          <div class="paste-actions">
+            <button type="submit" id="btn-run-analyze" class="primary-btn">Sort &amp; verify reviews</button>
+            <button type="button" id="btn-clear-paste" class="secondary-btn">Clear text</button>
+            <span id="char-counter" class="char-counter mono-num" aria-live="polite">0 / 30,000 chars</span>
+          </div>
+        </form>
+      </div>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="section-reasons" class="ledger-section" aria-labelledby="heading-reasons">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-reasons" class="section-title">Why people buy, stay, and stop playing</h2>
+          <p class="section-desc">Tap any reason to inspect the exact reviews behind it. Every quote is checked character for character in code; non matching AI quotes are dropped, and reasons with fewer than 3 verified reviews show Not enough proof.</p>
+        </div>
+        <p id="proof-audit-pill" class="audit-stat mono-num"></p>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="bucket-col" data-bucket="pay">
+          <div class="bucket-head">
+            <span id="tag-bucket-pay" class="bucket-tag tag-pay">Buy</span>
+            <h3 id="title-bucket-pay" class="bucket-title">Why people buy</h3>
+            <span id="count-bucket-pay" class="bucket-count mono-num">0</span>
+          </div>
+          <div id="list-bucket-pay" class="reason-list"></div>
+        </div>
+
+        <div class="bucket-col" data-bucket="stay">
+          <div class="bucket-head">
+            <span id="tag-bucket-stay" class="bucket-tag tag-stay">Stay</span>
+            <h3 id="title-bucket-stay" class="bucket-title">Why they stay</h3>
+            <span id="count-bucket-stay" class="bucket-count mono-num">0</span>
+          </div>
+          <div id="list-bucket-stay" class="reason-list"></div>
+        </div>
+
+        <div class="bucket-col" data-bucket="leave">
+          <div class="bucket-head">
+            <span id="tag-bucket-leave" class="bucket-tag tag-leave">Stop playing</span>
+            <h3 id="title-bucket-leave" class="bucket-title">Why they stop playing</h3>
+            <span id="count-bucket-leave" class="bucket-count mono-num">0</span>
+          </div>
+          <div id="list-bucket-leave" class="reason-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="analysis-split">
+      <section id="section-dropoff" class="card-surface dropoff-panel" aria-labelledby="heading-dropoff" hidden>
+        <h2 id="heading-dropoff" class="section-title">Where players stop</h2>
+        <p id="dropoff-desc" class="section-desc"></p>
+        <div id="dropoff-chart-wrap" class="price-chart-wrap" aria-label="Player progression by Steam achievement"></div>
+        <p id="dropoff-source-line" class="dropoff-meta"></p>
+        <p id="dropoff-limit-line" class="dropoff-limit"></p>
+      </section>
+
+      <section id="section-price" class="card-surface price-panel" aria-labelledby="heading-price">
+        <h2 id="heading-price" class="section-title">Upfront versus monthly and yearly price check</h2>
+        <p class="section-desc">Runs in deterministic code. Compares upfront multi month plans against monthly billing at different monthly leaving rates, plus optional yearly billing.</p>
+
+        <div class="price-inputs-grid">
+          <div class="field-box">
+            <label for="input-monthly-price">Monthly price (Rs)</label>
+            <input type="number" id="input-monthly-price" name="monthlyPrice" inputmode="decimal" min="1" step="any" autocomplete="off" value="99">
+          </div>
+          <div class="field-box">
+            <label for="input-yearly-price">Yearly price (Rs, optional)</label>
+            <input type="number" id="input-yearly-price" name="yearlyPrice" inputmode="decimal" min="1" step="any" autocomplete="off" placeholder="Optional…" value="999">
+          </div>
+          <div class="field-box">
+            <label for="input-upfront-price">Upfront price (Rs)</label>
+            <input type="number" id="input-upfront-price" name="upfrontPrice" inputmode="decimal" min="1" step="any" autocomplete="off" value="4995">
+          </div>
+          <div class="field-box">
+            <label for="input-upfront-months">Upfront duration (months)</label>
+            <input type="number" id="input-upfront-months" name="upfrontMonths" inputmode="numeric" min="2" max="120" step="1" autocomplete="off" value="60">
+          </div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-label-row">
+            <label for="input-leaving-rate">Monthly leaving rate (<span class="assumption-tag">Your assumption</span>)</label>
+            <output id="output-leaving-rate" for="input-leaving-rate" class="slider-readout mono-num">5.0% / month</output>
+          </div>
+          <input
+            type="range"
+            id="input-leaving-rate"
+            name="leavingRate"
+            min="0"
+            max="15"
+            step="0.5"
+            value="5"
+            aria-valuetext="5.0 percent leaving per month, your assumption"
+          >
+          <div class="preset-chips" role="group" aria-label="Quick leaving rate presets">
+            <span class="preset-caption">Quick check:</span>
+            <button type="button" class="chip-btn" data-rate="0">0%</button>
+            <button type="button" class="chip-btn" data-rate="2">2%</button>
+            <button type="button" class="chip-btn is-selected" data-rate="5">5%</button>
+            <button type="button" class="chip-btn" data-rate="10">10%</button>
+          </div>
+        </div>
+
+        <div id="price-summary-cards" class="price-kpis"></div>
+        <div id="yearly-check-callout" class="yearly-callout" hidden></div>
+        <div id="price-chart-wrap" class="price-chart-wrap" aria-label="Expected amount paid over plan duration"></div>
+      </section>
+
+      <section id="section-patterns" class="card-surface patterns-panel" aria-labelledby="heading-patterns">
+        <h2 id="heading-patterns" class="section-title">Odd patterns in code</h2>
+        <p class="section-desc">Checks dates with an unusual concentration of top ratings, repeated wording across reviews, and rating reward mentions. Treated strictly as patterns worth asking the founder about (such as launch sales, festival demos, or live session prompts).</p>
+        <div id="patterns-container" class="patterns-list"></div>
+      </section>
+    </div>
+
+    <section id="section-questions" class="card-surface questions-panel" aria-labelledby="heading-questions">
+      <h2 id="heading-questions" class="section-title">Five founder diligence questions</h2>
+      <p class="section-desc">Each question traces to a specific review cluster, player drop off point, date pattern, or pricing gap above.</p>
+      <ol id="questions-list" class="questions-list"></ol>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Code proof check drops every non matching quote automatically. Pasted reviews are never stored.</p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

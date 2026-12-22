@@ -1,0 +1,370 @@
+{
+  "evaluated_at": "2026-12-22T11:57:00+05:30",
+  "dataset": "15 Raji: An Ancient Epic (Steam multilingual) + 15 Khyaal (Google Play & Apple India)",
+  "primary_selected": "Groq qwen/qwen3.8-27b",
+  "backup_selected": "OpenRouter openrouter/free (NVIDIA excluded)",
+  "blind_reference_30": [
+    {
+      "eval_id": "EVL-01",
+      "primary_bucket": "stay",
+      "reason": "Gorgeous art style and creative animations",
+      "quote": "The art style is gorgeous in both 3D and 2D scenes, and is very faithful to indian architecture."
+    },
+    {
+      "eval_id": "EVL-02",
+      "primary_bucket": "pay",
+      "reason": "Drawn by Indian history game setting",
+      "quote": "Always wanted to play the history inspired game about INDIA"
+    },
+    {
+      "eval_id": "EVL-03",
+      "primary_bucket": "unclear",
+      "reason": "Generic praise with minor boss remark",
+      "quote": ""
+    },
+    {
+      "eval_id": "EVL-04",
+      "primary_bucket": "pay",
+      "reason": "Bought immediately during winter sale discount",
+      "quote": "It got discount during winter sale and it was the first thing I bought."
+    },
+    {
+      "eval_id": "EVL-05",
+      "primary_bucket": "stay",
+      "reason": "Art, folk music, and weapon variety",
+      "quote": "Enjoyed the cultural aspect of it, I like the art style and the game really look pretty at some points."
+    },
+    {
+      "eval_id": "EVL-06",
+      "primary_bucket": "leave",
+      "reason": "Awkward jumping, bad camera, monotonous combat",
+      "quote": "跳跃很别扭，镜头非常非常不舒服，打斗也很单一，敌人种类就那几个还很重复"
+    },
+    {
+      "eval_id": "EVL-07",
+      "primary_bucket": "stay",
+      "reason": "Memorable Indian shadow puppet opening presentation",
+      "quote": "我第一次体验《拉吉：远古传奇（Raji: An Ancient Epic ）》时的那种奇特感受：那由鲜亮的印尼Wayang Kulit一下子过渡到印度皮影戏的开场"
+    },
+    {
+      "eval_id": "EVL-08",
+      "primary_bucket": "leave",
+      "reason": "Game breaking save bug prevented movement",
+      "quote": "Biggest mistake ever, game save was ruined as every time I tried reloading, I couldn't move."
+    },
+    {
+      "eval_id": "EVL-09",
+      "primary_bucket": "unclear",
+      "reason": "Joke review without real gameplay signal",
+      "quote": ""
+    },
+    {
+      "eval_id": "EVL-10",
+      "primary_bucket": "leave",
+      "reason": "Shallow unbalanced combat and buggy platforming",
+      "quote": "It's combat isn't very well balanced nor is it particularly deep. Not to mention the platforming is fairly buggy"
+    },
+    {
+      "eval_id": "EVL-11",
+      "primary_bucket": "leave",
+      "reason": "Janky punishing combat and sluggish movement",
+      "quote": "the voice acting is very bad, combat is janky at best and downright punishing at worst"
+    },
+    {
+      "eval_id": "EVL-12",
+      "primary_bucket": "leave",
+      "reason": "Janky platforming, boring combat, bad voiceover",
+      "quote": "Janky platforming, boring combat, and horrendous voice acting."
+    },
+    {
+      "eval_id": "EVL-13",
+      "primary_bucket": "leave",
+      "reason": "Fundamentally flawed combat and unreliable dodging",
+      "quote": "the main aspect of the game, the combat, ist fundamentaly flawed. Not enough controll who/where you attack"
+    },
+    {
+      "eval_id": "EVL-14",
+      "primary_bucket": "unclear",
+      "reason": "Too brief and generic positive praise",
+      "quote": ""
+    },
+    {
+      "eval_id": "EVL-15",
+      "primary_bucket": "unclear",
+      "reason": "Generic praise without specific game details",
+      "quote": ""
+    },
+    {
+      "eval_id": "EVL-16",
+      "primary_bucket": "stay",
+      "reason": "Fun and informative recurring activities",
+      "quote": "participate in different types of activities both fun and informative. Stress busters."
+    },
+    {
+      "eval_id": "EVL-17",
+      "primary_bucket": "stay",
+      "reason": "Regular activities by committed staff",
+      "quote": "a lot of activities conducted by very committed staff"
+    },
+    {
+      "eval_id": "EVL-18",
+      "primary_bucket": "stay",
+      "reason": "Strong senior community and friendships",
+      "quote": "There are still songs to sing, talents to discover, friendships to celebrate"
+    },
+    {
+      "eval_id": "EVL-19",
+      "primary_bucket": "stay",
+      "reason": "Informative and high quality sessions",
+      "quote": "Very nice and knowledge ble excellent session"
+    },
+    {
+      "eval_id": "EVL-20",
+      "primary_bucket": "stay",
+      "reason": "Socializing and learning new skills",
+      "quote": "seniors to chit chat n learn some new skills as well."
+    },
+    {
+      "eval_id": "EVL-21",
+      "primary_bucket": "stay",
+      "reason": "Ongoing learning and daily pastime",
+      "quote": "it is very helpful for spending time. I can learn various new things from this app."
+    },
+    {
+      "eval_id": "EVL-22",
+      "primary_bucket": "leave",
+      "reason": "Unwanted notifications causing user anger",
+      "quote": "do not send the notifications. i will report against you."
+    },
+    {
+      "eval_id": "EVL-23",
+      "primary_bucket": "leave",
+      "reason": "Perceived overpricing compared to alternatives",
+      "quote": "Much higher price compared to these services available online and offline"
+    },
+    {
+      "eval_id": "EVL-24",
+      "primary_bucket": "leave",
+      "reason": "Cannot delete account in app",
+      "quote": "I want to delete the account but no option in the app"
+    },
+    {
+      "eval_id": "EVL-25",
+      "primary_bucket": "leave",
+      "reason": "Cannot download app after subscribing",
+      "quote": "I subscribed and not able to download the app is it a scam"
+    },
+    {
+      "eval_id": "EVL-26",
+      "primary_bucket": "leave",
+      "reason": "Regrets wasted time and money",
+      "quote": "Totally Useless App. Time and Money is Wasted."
+    },
+    {
+      "eval_id": "EVL-27",
+      "primary_bucket": "leave",
+      "reason": "Incentivized ratings and fake contests",
+      "quote": "They give you 500 Khyaal coins to rate the app with 5 stars."
+    },
+    {
+      "eval_id": "EVL-28",
+      "primary_bucket": "unclear",
+      "reason": "Generic praise without specific reason",
+      "quote": ""
+    },
+    {
+      "eval_id": "EVL-29",
+      "primary_bucket": "unclear",
+      "reason": "Brief generic praise without details",
+      "quote": ""
+    },
+    {
+      "eval_id": "EVL-30",
+      "primary_bucket": "leave",
+      "reason": "Late programme alerts hinder participation",
+      "quote": "To participate in any programme pl, inform early"
+    }
+  ],
+  "groq_score": {
+    "ok": true,
+    "model": "Groq qwen/qwen3.8-27b",
+    "elapsed_ms": 2068,
+    "returned_count": 30,
+    "exact_bucket_matches_of_30": 28,
+    "accuracy_pct": 93.3,
+    "quote_stats": {
+      "proposed": 25,
+      "verified": 25
+    },
+    "disagreements": [
+      {
+        "eval_id": "EVL-03",
+        "blind_ref": "unclear",
+        "model_pred": "leave"
+      },
+      {
+        "eval_id": "EVL-06",
+        "blind_ref": "leave",
+        "model_pred": "stay"
+      }
+    ]
+  },
+  "openrouter_score": {
+    "ok": false,
+    "model": "OpenRouter google/gemma-4-31b-it:free",
+    "elapsed_ms": 585,
+    "error": "HTTP 429 upstream shared-pool rate limit"
+  },
+  "groq_per_review": [
+    {
+      "eval_id": "EVL-01",
+      "primary_bucket": "stay",
+      "quote": "The art style is gorgeous in both 3D and 2D scenes"
+    },
+    {
+      "eval_id": "EVL-02",
+      "primary_bucket": "pay",
+      "quote": "Always wanted to play the history inspired game about INDIA"
+    },
+    {
+      "eval_id": "EVL-03",
+      "primary_bucket": "leave",
+      "quote": "1st boss fight was little bit difficult in this game"
+    },
+    {
+      "eval_id": "EVL-04",
+      "primary_bucket": "pay",
+      "quote": "It got discount during winter sale and it was the first thing I bought"
+    },
+    {
+      "eval_id": "EVL-05",
+      "primary_bucket": "stay",
+      "quote": "Enjoyed the folk music as the bgm, felt connected to it"
+    },
+    {
+      "eval_id": "EVL-06",
+      "primary_bucket": "stay",
+      "quote": "画面和音乐可以给到8分，实际流畅感觉就是三四个小时"
+    },
+    {
+      "eval_id": "EVL-07",
+      "primary_bucket": "stay",
+      "quote": "印度皮影戏并不是“飞入寻常百姓家”的大众娱乐，而是一种与宗教息息相关的严肃表演"
+    },
+    {
+      "eval_id": "EVL-08",
+      "primary_bucket": "leave",
+      "quote": "game save was ruined as every time I"
+    },
+    {
+      "eval_id": "EVL-09",
+      "primary_bucket": "unclear",
+      "quote": "There are no Bollywood dances in the game and thats all u need to know"
+    },
+    {
+      "eval_id": "EVL-10",
+      "primary_bucket": "leave",
+      "quote": "It's combat isn't very well balanced nor is it particularly deep"
+    },
+    {
+      "eval_id": "EVL-11",
+      "primary_bucket": "leave",
+      "quote": "the voice acting is very bad, combat is janky at best and downright punishing at worst"
+    },
+    {
+      "eval_id": "EVL-12",
+      "primary_bucket": "leave",
+      "quote": "Janky platforming, boring combat, and horrendous voice acting"
+    },
+    {
+      "eval_id": "EVL-13",
+      "primary_bucket": "leave",
+      "quote": "the combat, ist fundamentaly flawed. Not enough controll who/where you attack"
+    },
+    {
+      "eval_id": "EVL-14",
+      "primary_bucket": "unclear",
+      "quote": "Cool game with unique original content"
+    },
+    {
+      "eval_id": "EVL-15",
+      "primary_bucket": "unclear",
+      "quote": "as a indian game this is really good"
+    },
+    {
+      "eval_id": "EVL-16",
+      "primary_bucket": "stay",
+      "quote": "participate in different types of activities both fun and informative"
+    },
+    {
+      "eval_id": "EVL-17",
+      "primary_bucket": "stay",
+      "quote": "a lot of activities conducted by very committed staff"
+    },
+    {
+      "eval_id": "EVL-18",
+      "primary_bucket": "stay",
+      "quote": "expresses gratitude, admiration and the beautiful spirit of togetherness"
+    },
+    {
+      "eval_id": "EVL-19",
+      "primary_bucket": "stay",
+      "quote": "Very nice and knowledge ble excellent session"
+    },
+    {
+      "eval_id": "EVL-20",
+      "primary_bucket": "stay",
+      "quote": "app fr seniors to chit chat n learn some new skills as well"
+    },
+    {
+      "eval_id": "EVL-21",
+      "primary_bucket": "stay",
+      "quote": "I can learn various new things from this app. I will get various new information"
+    },
+    {
+      "eval_id": "EVL-22",
+      "primary_bucket": "leave",
+      "quote": "very worst. do not send the notifications. i will report against you."
+    },
+    {
+      "eval_id": "EVL-23",
+      "primary_bucket": "leave",
+      "quote": "Taking advantage of old people unawareness. The best name of the app should be Loot."
+    },
+    {
+      "eval_id": "EVL-24",
+      "primary_bucket": "leave",
+      "quote": "Pathetuc, pathetic app. I want to delete the account but no option in the app"
+    },
+    {
+      "eval_id": "EVL-25",
+      "primary_bucket": "leave",
+      "quote": "I subscribed and not able to download the app is it a scam or are you trying to fleas the old folks."
+    },
+    {
+      "eval_id": "EVL-26",
+      "primary_bucket": "leave",
+      "quote": "Totally Useless App. Time and Money is Wasted."
+    },
+    {
+      "eval_id": "EVL-27",
+      "primary_bucket": "leave",
+      "quote": "This is a fraudulent app. They give you 500 Khyaal coins to rate the app with 5 stars."
+    },
+    {
+      "eval_id": "EVL-28",
+      "primary_bucket": "unclear",
+      "quote": "this is excellent app for seniors"
+    },
+    {
+      "eval_id": "EVL-29",
+      "primary_bucket": "unclear",
+      "quote": "Very good app for senior citizens"
+    },
+    {
+      "eval_id": "EVL-30",
+      "primary_bucket": "leave",
+      "quote": "To participate in any programme pl, inform early"
+    }
+  ]
+}

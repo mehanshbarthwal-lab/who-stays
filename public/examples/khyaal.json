@@ -1,0 +1,1283 @@
+{
+  "meta": {
+    "slug": "khyaal",
+    "descriptor": "Khyaal · Senior community, assistance & tours app · 80 de identified public Google Play & Apple India reviews · Prices: Rs 99/mo, Rs 999/yr, Rs 4,995 for 60 months",
+    "productKind": "subscription",
+    "hidePriceCheck": false
+  },
+  "providerUsed": "Pre verified static snapshot (Groq qwen/qwen3.8-27b + code proof check)",
+  "defaultPricing": {
+    "monthlyPrice": 99,
+    "yearlyPrice": 999,
+    "upfrontPrice": 4995,
+    "upfrontMonths": 60,
+    "leavingRatePct": 5
+  },
+  "reviews": [
+    {
+      "id": "R001",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-12-15",
+      "text": "It's a good experience to participate in different types of activities both fun and informative. Stress busters."
+    },
+    {
+      "id": "R002",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-12-15",
+      "text": "a lot of activities conducted by very committed staff"
+    },
+    {
+      "id": "R003",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-12-08",
+      "text": "Khyaal expresses gratitude, admiration and the beautiful spirit of togetherness.A beautiful community does not simply bring people together; it brings out the best in everyone. Age is a chapter of life, not the conclusion of its story. There are still songs to sing, talents to discover, friendships to celebrate and countless reasons to sm"
+    },
+    {
+      "id": "R004",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-12-01",
+      "text": "Very nice and knowledge ble excellent session"
+    },
+    {
+      "id": "R005",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-11-24",
+      "text": "EXCELLENT app fr seniors to chit chat n learn some new skills as well."
+    },
+    {
+      "id": "R006",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-11-22",
+      "text": "it is very helpful for spending time. I can learn various new things from this app. I will get various new information from this app."
+    },
+    {
+      "id": "R007",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-11-19",
+      "text": "A very good and knowledgable app for seniors. Games I never misi s eg tambola & bingo, singing , quiz, suduku etc. So many other categories I like are travel, stamp collection"
+    },
+    {
+      "id": "R008",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-11-11",
+      "text": "To see the competition advertisement on Facebook, I was curious to takepart in it as soon as I completed its process and paid competition fee I was given its membership. And to my surprise I came to know KHAYAAL CLUB AND ITS DIFFERENT ACTIVITIES. Really its a good platform to keep the seniors busy and active. one thing which I liked of it"
+    },
+    {
+      "id": "R009",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-11-03",
+      "text": "Khyaal review. A very user friendly app. All the sessions are wonderful specially Tambola.and all the host are taking session with lots of patience. Many sessions are very informative getting to learn so much new things at this age"
+    },
+    {
+      "id": "R010",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-11-02",
+      "text": "it looks every thing you wish to opt is paid. doesn't like this."
+    },
+    {
+      "id": "R011",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-10-23",
+      "text": "this is excellent app for seniors"
+    },
+    {
+      "id": "R012",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-10-14",
+      "text": "Very good app for senior citizens"
+    },
+    {
+      "id": "R013",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-10-09",
+      "text": "it's wonderful app. it's like my family .All members are too good in app .i suggest to every one who are above 50 please join Khyaal app ❤️❤️❤️❤️❤️"
+    },
+    {
+      "id": "R014",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-10-08",
+      "text": "App for Seniors. Great place for seniors to hang out. Excellent events like yoga, Antashari, Housie, Bingo, Karaoke etc"
+    },
+    {
+      "id": "R015",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-10-07",
+      "text": "I Am Shilpa Patel. This App Is A Wonderful App For Seniors .All The Team Members Are Very Supportive , Responsive And Kind In Nature. They Included All Types Of Daily Events Such As Sudoku , Tambola , Singing,Yoga And Dance Workout and Even Tours For Seniors Both National And International etc. They Have Also Provided The Option Of The On"
+    },
+    {
+      "id": "R016",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-10-06",
+      "text": "Bahti dhara. I’m loving this app.It’s great to play tambola,bingo and sudoku with this wonderful group and enjoying my afternoons.looking forward to participate in many more events. Thanks"
+    },
+    {
+      "id": "R017",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-10-06",
+      "text": "Raiting to Khyaal app. Khyaal app is wonderful for senior citizens The staff of Khyaal community is very copreative in every field I love Khyaal app too much"
+    },
+    {
+      "id": "R018",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-10-06",
+      "text": "Very useful app for senior citizens. Can be good for communication also"
+    },
+    {
+      "id": "R019",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-10-01",
+      "text": "khayal is such a nice platform where senior citizens can stay active, connected , informed & engaged.We can explore our hobbies, talents & interests.We do physical exercises, meditation by the positive empowering help of the experts. We feel we are not alone,we are valuable by our creations , abilities & experiences."
+    },
+    {
+      "id": "R020",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-30",
+      "text": "I am very happy to join khyaal app. Many activities held here for senior citizens."
+    },
+    {
+      "id": "R021",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-22",
+      "text": "I have joined khyaal app on 23.07.26. Khyaal group is a very very exciting and wonderful group.Khyaal group keeps me totally occupied and makes me extremely happy."
+    },
+    {
+      "id": "R022",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-15",
+      "text": "Entertaining, engazing, educational & learning app for all senior citizens"
+    },
+    {
+      "id": "R023",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-15",
+      "text": "really wonderful exciting engaging and entertaining app for senior citizens"
+    },
+    {
+      "id": "R024",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-11",
+      "text": "What a wonderful way of keeping seniors happy, relaxed and peaceful! It's just a month. It's my 'me' time- Tambola, Bingo, solving Sudokus, cookery tips etc. I look forward to attending the sessions. In spite of my hectic schedule, I try not to miss these sessions. Thanks to the wonderful team with lots of patience to handle the seniors w"
+    },
+    {
+      "id": "R025",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-10",
+      "text": "Nice program 👍👍 I like it, an interesting one.All programs in this app were useful and standard programs"
+    },
+    {
+      "id": "R026",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-10",
+      "text": "It was a fine event in the history of kozhikode townhall,mixed with such variety of cultural programs besides the cookery show....kudos to the Team khyaal❤️."
+    },
+    {
+      "id": "R027",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-08",
+      "text": "Khyaal is an Excellent App for senior people! It has a number of engagements for members starting from learning sessions, activities,games, entertainment, hobbies & travel etc for the physical & mental well being of members. Khyaal team is very courteous & try to guide & support promptly & in the best possible way."
+    },
+    {
+      "id": "R028",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-08",
+      "text": "A fantastic platform for people over 50! Khyaal is a really innovative and well-thought-out app. It provides a fantastic combination of entertaining games, captivating activities, shopping, and fascinating tours. Its really awesome how it inspires individuals to continue being engaged, entertained, and active while exploring new things. T"
+    },
+    {
+      "id": "R029",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2026-09-02",
+      "text": "very worst. do not send the notifications. i will report against you."
+    },
+    {
+      "id": "R030",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-09-01",
+      "text": "it is too good for seniors.we can learn everything like singing cooking yoga etc."
+    },
+    {
+      "id": "R031",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-22",
+      "text": "I have been using this app for a month now , and I am really enjoying it because it keeps us senior citizens engaged throughout the day through games, entertainment and learning new skills. The staff members are also very polite and courteous in their interactions."
+    },
+    {
+      "id": "R032",
+      "source": "Google Play India",
+      "rating": 2,
+      "date": "2026-08-19",
+      "text": "Taking advantage of old people unawareness. The best name of the app should be Loot. Much higher price compared to these services available online and offline"
+    },
+    {
+      "id": "R033",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-12",
+      "text": "really very good and wonderful platform to keep us engaged. very nice experience it keep us engaged in all types of activities like Tambola bingo, singing, yoga ,cooking etc. Get variety of information through this app thnku very much khayal app."
+    },
+    {
+      "id": "R034",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-05",
+      "text": "Really impressed with this excellent app for senior citizens! It brings learning, entertainment, health, and community together on one easy-to-use platform. I enjoy Tambola, Bingo, Sudoku, and the Yoga and Zumba sessions. The hosts are patient, soft-spoken, and manage every session wonderfully. I also love the Thursday cooking activity an"
+    },
+    {
+      "id": "R035",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-05",
+      "text": "At this stage of my life I needed something to keep me happy and engaged. Khyaal has done it by giving us opportunities to express our hidden talents. We have a lot of fun solving Sudoku and playing Tambola and Bingo. Physical exercises, food stories and other entertainments are also very enjoyable. Weekdays with Khyaal are looked forward"
+    },
+    {
+      "id": "R036",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-05",
+      "text": "A good knowledgeable platform for seniors looking for building a learning and interactive community."
+    },
+    {
+      "id": "R037",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-04",
+      "text": "I'm enjoying a lot in the khyaal community where we do singing, dancing ,yoga painting,meditation and much more fun ."
+    },
+    {
+      "id": "R038",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-08-04",
+      "text": "Excellent for elderly people. Every event is having full of knowledge, excitement, user friendly features & energetic. The hosts & experts get deep respect from the subscribers. That's the uniqueness of this app."
+    },
+    {
+      "id": "R039",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-31",
+      "text": "Very nice experience. From past 2 years I have joined this app, it keeps us engaged in all sort of activities like tambola, bingo, singing, yoga etc. Get variety of information through this app. Please start some activities in Marathi language too. Thanku from pooja natu"
+    },
+    {
+      "id": "R040",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-28",
+      "text": "It's a very good experience joining Khyaal group, We can improve our fitness , learning many skills and improve our memory power. get to meet friends. Hi, Nice playing tambola, waiting for number. I have not win once also till now but still every day will be waiting for the tambola. sudoku is again onther fun to solve. and little brain wo"
+    },
+    {
+      "id": "R041",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-28",
+      "text": "A very good App for Senior citizens. The events like daily fitness events and other recreational activities are very well designed."
+    },
+    {
+      "id": "R042",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-28",
+      "text": "it's very useful for senior citizens.it keeps busy senior citizens all the time we can play tambola and learn many things"
+    },
+    {
+      "id": "R043",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-13",
+      "text": "wonderful experience with khyaal club.l very much enjoyed soudoku tambol bingo and art n cooking session.khyaal team is very good and supportive."
+    },
+    {
+      "id": "R044",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-06",
+      "text": "Khayal offers a variety of engaging activities for senior citizens, including tambola, physical fitness sessions, sudoku, cultural activities, bingo, signing.These activities provide a fun, active, and enjoyable experience in a welcoming environment."
+    },
+    {
+      "id": "R045",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-07-05",
+      "text": "A Unique University. I'm so glad and grateful that such amazing sessions come my way , every day through Khayaal University, if I may say so. A platform where I spend hours leisurely and learn so much from in the bargain. It's simply commendable! Blessings to all those who conceptualised and started this journey for all of us"
+    },
+    {
+      "id": "R046",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-04",
+      "text": "I am the member of KHYAAL APP/CLUB. It has made my life busy with joyful and healthy interactive sessions. The meditation sessions and brain games/puzzels and other activities have become very helpful for my emotional needs and my brain! The program hosted by KHYAAL was full of exciting performances, I had the opportunity to attend it in "
+    },
+    {
+      "id": "R047",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-07-02",
+      "text": "KHYALL APNA APNA. I HV BN A KHYALL MEMBER SINCE LAST THREE DAYS. I HV PARTICIPATED IN TAMBOLA , BINGO & QUIZ QUEST PROGRAMS THAT R FOUND TO B VERY ENTERTAINING. BESIDES THE HOSTS R VERY COURTEOUS IN EXPLAINING THE DETAILS OF EVERY EVENT PRIOR TO THE SHOW.THERE R ALSO SEVERAL OTHER EVENTS IN WHICH ONE CAN PARTICIPATE. I HV SEEN A GOOD NUMB"
+    },
+    {
+      "id": "R048",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-07-02",
+      "text": "Khyaal is a wonderful initiative for senior citizens. The fun activities like Housie, interactive sessions, and outings to different events and places make life more active and enjoyable. The team is caring, well-organized, and always ensures everyone feels included. Highly recommended 😊"
+    },
+    {
+      "id": "R049",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-07-01",
+      "text": "Khyaal Review. I Minoo sharma joined Khyaal a month back I am very happy and glad that I joined this team of lively positive people where you learn a lot of new food receipts yoga kriyas and play a lot of mind games and also learn art of true lively in your last innings One of favourite game is Tambola and o don’t miss a single day playin"
+    },
+    {
+      "id": "R050",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-06-27",
+      "text": "My review of Khayaal. I joined this wonderful group about two weeks ago. Enjoyed Tambola almost everyday thereafter and enjoyed despite having no luck so far! Also enjoyed Khyaal’s Antakshari and Karaoke groups. This is indeed a boon for the Seniors. All the very best to Khyaal and its entire team"
+    },
+    {
+      "id": "R051",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-06-18",
+      "text": "I joined this group recently. I enjoyed very much I am food blogger and passion for cooking so food group is attractive to me here we learn and share many new and innovative recipes thanks to the group organisation. it is good for senior citizens to pass their time with many activities."
+    },
+    {
+      "id": "R052",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-06-16",
+      "text": "Very fun and interactive. Helps learn so many new things. 100% recommended."
+    },
+    {
+      "id": "R053",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-06-12",
+      "text": "I recently participated in the Khyaal 50 Above 50 talent hunt, and it has been an unforgettable experience. It is so rare to find a platform that recognizes the talent and life stories of our generation. The process was encouraging, and it truly makes you feel like a superstar. Thank you, Khyaal, for reminding us that age is just a number"
+    },
+    {
+      "id": "R054",
+      "source": "Google Play India",
+      "rating": 5,
+      "date": "2026-06-05",
+      "text": "very nice experience. enjoyment and information full on. very nice n cooperative team. I am playing tambola, bingo and antakshari Thank you khyaal for taking khayal of seniors..."
+    },
+    {
+      "id": "R055",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-06-04",
+      "text": "वाह ख़्याल. ख़्याल एक ऐसा स्थान है जिसने बुज़ुर्गो को नई एवं ख़ुशनुमा ज़िंदगी दी है।मैंने तो तम्बोला के लिए ख़्याल app download किया था, पर उसके बाद बिंगो खेलने में भी मज़ा आने लगा।"
+    },
+    {
+      "id": "R056",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2026-06-01",
+      "text": "Pathetuc, pathetic app. I want to delete the account but no option in the app"
+    },
+    {
+      "id": "R057",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2026-04-11",
+      "text": "I subscribed and not able to download the app is it a scam or are you trying to fleas the old folks."
+    },
+    {
+      "id": "R058",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2026-04-10",
+      "text": "Totally Useless App. Time and Money is Wasted."
+    },
+    {
+      "id": "R059",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2025-12-17",
+      "text": "This is a fraudulent app. They give you 500 Khyaal coins to rate the app with 5 stars. The rating of the app is highly inflated with fake users. Stay away from this app, every contest they organise is fake."
+    },
+    {
+      "id": "R060",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2025-11-03",
+      "text": "very bad experience...after taking money..app stopped working...song was no submitted tried many times..but nothing happened...only they are asking to join more options and deposit money .money..all fakes.. l wasted my money ..VERY BAD."
+    },
+    {
+      "id": "R061",
+      "source": "Google Play India",
+      "rating": 3,
+      "date": "2025-10-28",
+      "text": "To participate in any programme pl, inform early"
+    },
+    {
+      "id": "R062",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2025-09-27",
+      "text": "It's a great initiative, I am thankful to all at Khyaal50, Great experience."
+    },
+    {
+      "id": "R063",
+      "source": "Google Play India",
+      "rating": 2,
+      "date": "2025-04-02",
+      "text": "In 1 hour it asked me twice to update the app.My mobiles become slow after downloading this app."
+    },
+    {
+      "id": "R064",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2025-02-12",
+      "text": "Fraud app. They came for grandparents day at Caterpillarz pre school Kakkanad and the lady named varada installed this app on all grandparents phone with autopay option without consent. Now 999 is being debited from registered grandparents number. I am definitely going forward with this cyber crime"
+    },
+    {
+      "id": "R065",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2025-01-26",
+      "text": "They are fraud! They have created upi mandate to transfer 999 by at regular intervals by fooling me. Be very careful. Dobt share any OTP, they will say this is for registration or lottery!"
+    },
+    {
+      "id": "R066",
+      "source": "Google Play India",
+      "rating": 2,
+      "date": "2024-12-15",
+      "text": "Too much money grabing app. All such stuff available free on utube"
+    },
+    {
+      "id": "R067",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2024-11-15",
+      "text": "OTP not received while selling gold"
+    },
+    {
+      "id": "R068",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2024-03-24",
+      "text": "Very bad They even not allowing pre exploring for few days and asking money on installation opening itself without knowing and experiencing app facilities and services very to way to treat senior citizens.... also app asking pan name instead of aadhar name not fair thing"
+    },
+    {
+      "id": "R069",
+      "source": "Google Play India",
+      "rating": 3,
+      "date": "2024-01-15",
+      "text": "Review is for app only, it's a huge app, mine showed around 110 mb! Also data transferred through app isn't secure or encrypted, which means either company is or will be selling the user data..."
+    },
+    {
+      "id": "R070",
+      "source": "Google Play India",
+      "rating": 3,
+      "date": "2023-11-15",
+      "text": "Just an entrant. Experiencing. Whatever is felt 'll b clear, opiniated n informed..."
+    },
+    {
+      "id": "R071",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2023-08-14",
+      "text": "It seems professionally gud but sorry m not intetested. Thnku sr citizen 74🙏"
+    },
+    {
+      "id": "R072",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2023-08-08",
+      "text": "Wonderful to say the least ..."
+    },
+    {
+      "id": "R073",
+      "source": "Google Play India",
+      "rating": 2,
+      "date": "2023-07-25",
+      "text": "Not good as needed so many advertising 😞😭"
+    },
+    {
+      "id": "R074",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2023-07-03",
+      "text": "It's not aprove the app so easily..always wants feedback"
+    },
+    {
+      "id": "R075",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2023-06-28",
+      "text": "Sanskrit launguage mantras of puja make"
+    },
+    {
+      "id": "R076",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2023-05-03",
+      "text": "Not good experience installed 2 times but every time result is 0"
+    },
+    {
+      "id": "R077",
+      "source": "Google Play India",
+      "rating": 3,
+      "date": "2023-05-02",
+      "text": "Dear sir I am not able to upgrade Kyc details and i am not able to use card from ATM withdrawal plz assist"
+    },
+    {
+      "id": "R078",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2023-04-03",
+      "text": "I installed the app and had to verify my mobile phone number, however even though trying numerous times, was not successful, what could be the problem? 15.41pm Tried again. Still not getting the OTP to my mobile number."
+    },
+    {
+      "id": "R079",
+      "source": "Google Play India",
+      "rating": 1,
+      "date": "2022-06-23",
+      "text": "No experiance because it is not login. Sorry till now Idid not get login"
+    },
+    {
+      "id": "R080",
+      "source": "Apple App Store India",
+      "rating": 5,
+      "date": "2026-06-01",
+      "text": "Excellent efforts. I joined khyaal app just some days before, i am enjoying each and every day . Mera toh din ban gya hai Kya aap bhi khud ko active rakhna chahte hai Join khyaal ASAP"
+    }
+  ],
+  "verifiedBuckets": {
+    "pay": [
+      {
+        "title": "Comprehensive Senior Engagement Platform",
+        "count": 6,
+        "notEnoughProof": false,
+        "statusLabel": "6 verified reviews",
+        "citations": [
+          {
+            "id": "R005",
+            "rating": 5,
+            "date": "2026-11-24",
+            "source": "Google Play India",
+            "fullText": "EXCELLENT app fr seniors to chit chat n learn some new skills as well.",
+            "matchStart": 0,
+            "matchEnd": 69,
+            "verifiedQuote": "EXCELLENT app fr seniors to chit chat n learn some new skills as well"
+          },
+          {
+            "id": "R007",
+            "rating": 5,
+            "date": "2026-11-19",
+            "source": "Apple App Store India",
+            "fullText": "A very good and knowledgable app for seniors. Games I never misi s eg tambola & bingo, singing , quiz, suduku etc. So many other categories I like are travel, stamp collection",
+            "matchStart": 0,
+            "matchEnd": 113,
+            "verifiedQuote": "A very good and knowledgable app for seniors. Games I never misi s eg tambola & bingo, singing , quiz, suduku etc"
+          },
+          {
+            "id": "R014",
+            "rating": 5,
+            "date": "2026-10-08",
+            "source": "Apple App Store India",
+            "fullText": "App for Seniors. Great place for seniors to hang out. Excellent events like yoga, Antashari, Housie, Bingo, Karaoke etc",
+            "matchStart": 17,
+            "matchEnd": 119,
+            "verifiedQuote": "Great place for seniors to hang out. Excellent events like yoga, Antashari, Housie, Bingo, Karaoke etc"
+          },
+          {
+            "id": "R028",
+            "rating": 5,
+            "date": "2026-09-08",
+            "source": "Google Play India",
+            "fullText": "A fantastic platform for people over 50! Khyaal is a really innovative and well-thought-out app. It provides a fantastic combination of entertaining games, captivating activities, shopping, and fascinating tours. Its really awesome how it inspires individuals to continue being engaged, entertained, and active while exploring new things. T",
+            "matchStart": 97,
+            "matchEnd": 211,
+            "verifiedQuote": "It provides a fantastic combination of entertaining games, captivating activities, shopping, and fascinating tours"
+          },
+          {
+            "id": "R034",
+            "rating": 5,
+            "date": "2026-08-05",
+            "source": "Google Play India",
+            "fullText": "Really impressed with this excellent app for senior citizens! It brings learning, entertainment, health, and community together on one easy-to-use platform. I enjoy Tambola, Bingo, Sudoku, and the Yoga and Zumba sessions. The hosts are patient, soft-spoken, and manage every session wonderfully. I also love the Thursday cooking activity an",
+            "matchStart": 62,
+            "matchEnd": 155,
+            "verifiedQuote": "It brings learning, entertainment, health, and community together on one easy-to-use platform"
+          },
+          {
+            "id": "R044",
+            "rating": 5,
+            "date": "2026-07-06",
+            "source": "Google Play India",
+            "fullText": "Khayal offers a variety of engaging activities for senior citizens, including tambola, physical fitness sessions, sudoku, cultural activities, bingo, signing.These activities provide a fun, active, and enjoyable experience in a welcoming environment.",
+            "matchStart": 0,
+            "matchEnd": 157,
+            "verifiedQuote": "Khayal offers a variety of engaging activities for senior citizens, including tambola, physical fitness sessions, sudoku, cultural activities, bingo, signing"
+          }
+        ]
+      },
+      {
+        "title": "Value For Money Perception",
+        "count": 3,
+        "notEnoughProof": false,
+        "statusLabel": "3 verified reviews",
+        "citations": [
+          {
+            "id": "R010",
+            "rating": 5,
+            "date": "2026-11-02",
+            "source": "Google Play India",
+            "fullText": "it looks every thing you wish to opt is paid. doesn't like this.",
+            "matchStart": 0,
+            "matchEnd": 63,
+            "verifiedQuote": "it looks every thing you wish to opt is paid. doesn't like this"
+          },
+          {
+            "id": "R032",
+            "rating": 2,
+            "date": "2026-08-19",
+            "source": "Google Play India",
+            "fullText": "Taking advantage of old people unawareness. The best name of the app should be Loot. Much higher price compared to these services available online and offline",
+            "matchStart": 85,
+            "matchEnd": 158,
+            "verifiedQuote": "Much higher price compared to these services available online and offline"
+          },
+          {
+            "id": "R066",
+            "rating": 2,
+            "date": "2024-12-15",
+            "source": "Google Play India",
+            "fullText": "Too much money grabing app. All such stuff available free on utube",
+            "matchStart": 0,
+            "matchEnd": 66,
+            "verifiedQuote": "Too much money grabing app. All such stuff available free on utube"
+          }
+        ]
+      },
+      {
+        "title": "Contests And Membership Entry",
+        "count": 2,
+        "notEnoughProof": true,
+        "statusLabel": "Not enough proof",
+        "citations": [
+          {
+            "id": "R008",
+            "rating": 5,
+            "date": "2026-11-11",
+            "source": "Google Play India",
+            "fullText": "To see the competition advertisement on Facebook, I was curious to takepart in it as soon as I completed its process and paid competition fee I was given its membership. And to my surprise I came to know KHAYAAL CLUB AND ITS DIFFERENT ACTIVITIES. Really its a good platform to keep the seniors busy and active. one thing which I liked of it",
+            "matchStart": 0,
+            "matchEnd": 168,
+            "verifiedQuote": "To see the competition advertisement on Facebook, I was curious to takepart in it as soon as I completed its process and paid competition fee I was given its membership"
+          },
+          {
+            "id": "R053",
+            "rating": 5,
+            "date": "2026-06-12",
+            "source": "Google Play India",
+            "fullText": "I recently participated in the Khyaal 50 Above 50 talent hunt, and it has been an unforgettable experience. It is so rare to find a platform that recognizes the talent and life stories of our generation. The process was encouraging, and it truly makes you feel like a superstar. Thank you, Khyaal, for reminding us that age is just a number",
+            "matchStart": 0,
+            "matchEnd": 106,
+            "verifiedQuote": "I recently participated in the Khyaal 50 Above 50 talent hunt, and it has been an unforgettable experience"
+          }
+        ]
+      }
+    ],
+    "stay": [
+      {
+        "title": "Supportive Community And Hosts",
+        "count": 9,
+        "notEnoughProof": false,
+        "statusLabel": "9 verified reviews",
+        "citations": [
+          {
+            "id": "R003",
+            "rating": 5,
+            "date": "2026-12-08",
+            "source": "Google Play India",
+            "fullText": "Khyaal expresses gratitude, admiration and the beautiful spirit of togetherness.A beautiful community does not simply bring people together; it brings out the best in everyone. Age is a chapter of life, not the conclusion of its story. There are still songs to sing, talents to discover, friendships to celebrate and countless reasons to sm",
+            "matchStart": 80,
+            "matchEnd": 175,
+            "verifiedQuote": "A beautiful community does not simply bring people together; it brings out the best in everyone"
+          },
+          {
+            "id": "R009",
+            "rating": 5,
+            "date": "2026-11-03",
+            "source": "Apple App Store India",
+            "fullText": "Khyaal review. A very user friendly app. All the sessions are wonderful specially Tambola.and all the host are taking session with lots of patience. Many sessions are very informative getting to learn so much new things at this age",
+            "matchStart": 94,
+            "matchEnd": 231,
+            "verifiedQuote": "all the host are taking session with lots of patience. Many sessions are very informative getting to learn so much new things at this age"
+          },
+          {
+            "id": "R013",
+            "rating": 5,
+            "date": "2026-10-09",
+            "source": "Google Play India",
+            "fullText": "it's wonderful app. it's like my family .All members are too good in app .i suggest to every one who are above 50 please join Khyaal app ❤️❤️❤️❤️❤️",
+            "matchStart": 20,
+            "matchEnd": 136,
+            "verifiedQuote": "it's like my family .All members are too good in app .i suggest to every one who are above 50 please join Khyaal app"
+          },
+          {
+            "id": "R015",
+            "rating": 5,
+            "date": "2026-10-07",
+            "source": "Google Play India",
+            "fullText": "I Am Shilpa Patel. This App Is A Wonderful App For Seniors .All The Team Members Are Very Supportive , Responsive And Kind In Nature. They Included All Types Of Daily Events Such As Sudoku , Tambola , Singing,Yoga And Dance Workout and Even Tours For Seniors Both National And International etc. They Have Also Provided The Option Of The On",
+            "matchStart": 60,
+            "matchEnd": 132,
+            "verifiedQuote": "All The Team Members Are Very Supportive , Responsive And Kind In Nature"
+          },
+          {
+            "id": "R027",
+            "rating": 5,
+            "date": "2026-09-08",
+            "source": "Google Play India",
+            "fullText": "Khyaal is an Excellent App for senior people! It has a number of engagements for members starting from learning sessions, activities,games, entertainment, hobbies & travel etc for the physical & mental well being of members. Khyaal team is very courteous & try to guide & support promptly & in the best possible way.",
+            "matchStart": 225,
+            "matchEnd": 315,
+            "verifiedQuote": "Khyaal team is very courteous & try to guide & support promptly & in the best possible way"
+          },
+          {
+            "id": "R034",
+            "rating": 5,
+            "date": "2026-08-05",
+            "source": "Google Play India",
+            "fullText": "Really impressed with this excellent app for senior citizens! It brings learning, entertainment, health, and community together on one easy-to-use platform. I enjoy Tambola, Bingo, Sudoku, and the Yoga and Zumba sessions. The hosts are patient, soft-spoken, and manage every session wonderfully. I also love the Thursday cooking activity an",
+            "matchStart": 222,
+            "matchEnd": 294,
+            "verifiedQuote": "The hosts are patient, soft-spoken, and manage every session wonderfully"
+          },
+          {
+            "id": "R038",
+            "rating": 5,
+            "date": "2026-08-04",
+            "source": "Google Play India",
+            "fullText": "Excellent for elderly people. Every event is having full of knowledge, excitement, user friendly features & energetic. The hosts & experts get deep respect from the subscribers. That's the uniqueness of this app.",
+            "matchStart": 119,
+            "matchEnd": 211,
+            "verifiedQuote": "The hosts & experts get deep respect from the subscribers. That's the uniqueness of this app"
+          },
+          {
+            "id": "R047",
+            "rating": 5,
+            "date": "2026-07-02",
+            "source": "Apple App Store India",
+            "fullText": "KHYALL APNA APNA. I HV BN A KHYALL MEMBER SINCE LAST THREE DAYS. I HV PARTICIPATED IN TAMBOLA , BINGO & QUIZ QUEST PROGRAMS THAT R FOUND TO B VERY ENTERTAINING. BESIDES THE HOSTS R VERY COURTEOUS IN EXPLAINING THE DETAILS OF EVERY EVENT PRIOR TO THE SHOW.THERE R ALSO SEVERAL OTHER EVENTS IN WHICH ONE CAN PARTICIPATE. I HV SEEN A GOOD NUMB",
+            "matchStart": 161,
+            "matchEnd": 254,
+            "verifiedQuote": "BESIDES THE HOSTS R VERY COURTEOUS IN EXPLAINING THE DETAILS OF EVERY EVENT PRIOR TO THE SHOW"
+          },
+          {
+            "id": "R048",
+            "rating": 5,
+            "date": "2026-07-02",
+            "source": "Google Play India",
+            "fullText": "Khyaal is a wonderful initiative for senior citizens. The fun activities like Housie, interactive sessions, and outings to different events and places make life more active and enjoyable. The team is caring, well-organized, and always ensures everyone feels included. Highly recommended 😊",
+            "matchStart": 188,
+            "matchEnd": 266,
+            "verifiedQuote": "The team is caring, well-organized, and always ensures everyone feels included"
+          }
+        ]
+      },
+      {
+        "title": "Daily Routine And Habit Formation",
+        "count": 8,
+        "notEnoughProof": false,
+        "statusLabel": "8 verified reviews",
+        "citations": [
+          {
+            "id": "R016",
+            "rating": 5,
+            "date": "2026-10-06",
+            "source": "Apple App Store India",
+            "fullText": "Bahti dhara. I’m loving this app.It’s great to play tambola,bingo and sudoku with this wonderful group and enjoying my afternoons.looking forward to participate in many more events. Thanks",
+            "matchStart": 33,
+            "matchEnd": 129,
+            "verifiedQuote": "It’s great to play tambola,bingo and sudoku with this wonderful group and enjoying my afternoons"
+          },
+          {
+            "id": "R024",
+            "rating": 5,
+            "date": "2026-09-11",
+            "source": "Google Play India",
+            "fullText": "What a wonderful way of keeping seniors happy, relaxed and peaceful! It's just a month. It's my 'me' time- Tambola, Bingo, solving Sudokus, cookery tips etc. I look forward to attending the sessions. In spite of my hectic schedule, I try not to miss these sessions. Thanks to the wonderful team with lots of patience to handle the seniors w",
+            "matchStart": 200,
+            "matchEnd": 264,
+            "verifiedQuote": "In spite of my hectic schedule, I try not to miss these sessions"
+          },
+          {
+            "id": "R031",
+            "rating": 5,
+            "date": "2026-08-22",
+            "source": "Google Play India",
+            "fullText": "I have been using this app for a month now , and I am really enjoying it because it keeps us senior citizens engaged throughout the day through games, entertainment and learning new skills. The staff members are also very polite and courteous in their interactions.",
+            "matchStart": 81,
+            "matchEnd": 188,
+            "verifiedQuote": "it keeps us senior citizens engaged throughout the day through games, entertainment and learning new skills"
+          },
+          {
+            "id": "R035",
+            "rating": 5,
+            "date": "2026-08-05",
+            "source": "Google Play India",
+            "fullText": "At this stage of my life I needed something to keep me happy and engaged. Khyaal has done it by giving us opportunities to express our hidden talents. We have a lot of fun solving Sudoku and playing Tambola and Bingo. Physical exercises, food stories and other entertainments are also very enjoyable. Weekdays with Khyaal are looked forward",
+            "matchStart": 301,
+            "matchEnd": 340,
+            "verifiedQuote": "Weekdays with Khyaal are looked forward"
+          },
+          {
+            "id": "R040",
+            "rating": 5,
+            "date": "2026-07-28",
+            "source": "Google Play India",
+            "fullText": "It's a very good experience joining Khyaal group, We can improve our fitness , learning many skills and improve our memory power. get to meet friends. Hi, Nice playing tambola, waiting for number. I have not win once also till now but still every day will be waiting for the tambola. sudoku is again onther fun to solve. and little brain wo",
+            "matchStart": 197,
+            "matchEnd": 282,
+            "verifiedQuote": "I have not win once also till now but still every day will be waiting for the tambola"
+          },
+          {
+            "id": "R049",
+            "rating": 5,
+            "date": "2026-07-01",
+            "source": "Apple App Store India",
+            "fullText": "Khyaal Review. I Minoo sharma joined Khyaal a month back I am very happy and glad that I joined this team of lively positive people where you learn a lot of new food receipts yoga kriyas and play a lot of mind games and also learn art of true lively in your last innings One of favourite game is Tambola and o don’t miss a single day playin",
+            "matchStart": 271,
+            "matchEnd": 340,
+            "verifiedQuote": "One of favourite game is Tambola and o don’t miss a single day playin"
+          },
+          {
+            "id": "R050",
+            "rating": 5,
+            "date": "2026-06-27",
+            "source": "Apple App Store India",
+            "fullText": "My review of Khayaal. I joined this wonderful group about two weeks ago. Enjoyed Tambola almost everyday thereafter and enjoyed despite having no luck so far! Also enjoyed Khyaal’s Antakshari and Karaoke groups. This is indeed a boon for the Seniors. All the very best to Khyaal and its entire team",
+            "matchStart": 73,
+            "matchEnd": 158,
+            "verifiedQuote": "Enjoyed Tambola almost everyday thereafter and enjoyed despite having no luck so far!"
+          },
+          {
+            "id": "R080",
+            "rating": 5,
+            "date": "2026-06-01",
+            "source": "Apple App Store India",
+            "fullText": "Excellent efforts. I joined khyaal app just some days before, i am enjoying each and every day . Mera toh din ban gya hai Kya aap bhi khud ko active rakhna chahte hai Join khyaal ASAP",
+            "matchStart": 62,
+            "matchEnd": 121,
+            "verifiedQuote": "i am enjoying each and every day . Mera toh din ban gya hai"
+          }
+        ]
+      },
+      {
+        "title": "Learning And Skill Development",
+        "count": 6,
+        "notEnoughProof": false,
+        "statusLabel": "6 verified reviews",
+        "citations": [
+          {
+            "id": "R006",
+            "rating": 5,
+            "date": "2026-11-22",
+            "source": "Google Play India",
+            "fullText": "it is very helpful for spending time. I can learn various new things from this app. I will get various new information from this app.",
+            "matchStart": 38,
+            "matchEnd": 132,
+            "verifiedQuote": "I can learn various new things from this app. I will get various new information from this app"
+          },
+          {
+            "id": "R030",
+            "rating": 5,
+            "date": "2026-09-01",
+            "source": "Google Play India",
+            "fullText": "it is too good for seniors.we can learn everything like singing cooking yoga etc.",
+            "matchStart": 27,
+            "matchEnd": 80,
+            "verifiedQuote": "we can learn everything like singing cooking yoga etc"
+          },
+          {
+            "id": "R040",
+            "rating": 5,
+            "date": "2026-07-28",
+            "source": "Google Play India",
+            "fullText": "It's a very good experience joining Khyaal group, We can improve our fitness , learning many skills and improve our memory power. get to meet friends. Hi, Nice playing tambola, waiting for number. I have not win once also till now but still every day will be waiting for the tambola. sudoku is again onther fun to solve. and little brain wo",
+            "matchStart": 50,
+            "matchEnd": 128,
+            "verifiedQuote": "We can improve our fitness , learning many skills and improve our memory power"
+          },
+          {
+            "id": "R045",
+            "rating": 5,
+            "date": "2026-07-05",
+            "source": "Apple App Store India",
+            "fullText": "A Unique University. I'm so glad and grateful that such amazing sessions come my way , every day through Khayaal University, if I may say so. A platform where I spend hours leisurely and learn so much from in the bargain. It's simply commendable! Blessings to all those who conceptualised and started this journey for all of us",
+            "matchStart": 142,
+            "matchEnd": 220,
+            "verifiedQuote": "A platform where I spend hours leisurely and learn so much from in the bargain"
+          },
+          {
+            "id": "R051",
+            "rating": 5,
+            "date": "2026-06-18",
+            "source": "Google Play India",
+            "fullText": "I joined this group recently. I enjoyed very much I am food blogger and passion for cooking so food group is attractive to me here we learn and share many new and innovative recipes thanks to the group organisation. it is good for senior citizens to pass their time with many activities.",
+            "matchStart": 131,
+            "matchEnd": 214,
+            "verifiedQuote": "we learn and share many new and innovative recipes thanks to the group organisation"
+          },
+          {
+            "id": "R052",
+            "rating": 5,
+            "date": "2026-06-16",
+            "source": "Google Play India",
+            "fullText": "Very fun and interactive. Helps learn so many new things. 100% recommended.",
+            "matchStart": 26,
+            "matchEnd": 74,
+            "verifiedQuote": "Helps learn so many new things. 100% recommended"
+          }
+        ]
+      }
+    ],
+    "leave": [
+      {
+        "title": "Technical Glitches And Performance",
+        "count": 5,
+        "notEnoughProof": false,
+        "statusLabel": "5 verified reviews",
+        "citations": [
+          {
+            "id": "R057",
+            "rating": 1,
+            "date": "2026-04-11",
+            "source": "Google Play India",
+            "fullText": "I subscribed and not able to download the app is it a scam or are you trying to fleas the old folks.",
+            "matchStart": 0,
+            "matchEnd": 99,
+            "verifiedQuote": "I subscribed and not able to download the app is it a scam or are you trying to fleas the old folks"
+          },
+          {
+            "id": "R060",
+            "rating": 1,
+            "date": "2025-11-03",
+            "source": "Google Play India",
+            "fullText": "very bad experience...after taking money..app stopped working...song was no submitted tried many times..but nothing happened...only they are asking to join more options and deposit money .money..all fakes.. l wasted my money ..VERY BAD.",
+            "matchStart": 22,
+            "matchEnd": 124,
+            "verifiedQuote": "after taking money..app stopped working...song was no submitted tried many times..but nothing happened"
+          },
+          {
+            "id": "R063",
+            "rating": 2,
+            "date": "2025-04-02",
+            "source": "Google Play India",
+            "fullText": "In 1 hour it asked me twice to update the app.My mobiles become slow after downloading this app.",
+            "matchStart": 0,
+            "matchEnd": 95,
+            "verifiedQuote": "In 1 hour it asked me twice to update the app.My mobiles become slow after downloading this app"
+          },
+          {
+            "id": "R076",
+            "rating": 1,
+            "date": "2023-05-03",
+            "source": "Google Play India",
+            "fullText": "Not good experience installed 2 times but every time result is 0",
+            "matchStart": 0,
+            "matchEnd": 64,
+            "verifiedQuote": "Not good experience installed 2 times but every time result is 0"
+          },
+          {
+            "id": "R077",
+            "rating": 3,
+            "date": "2023-05-02",
+            "source": "Google Play India",
+            "fullText": "Dear sir I am not able to upgrade Kyc details and i am not able to use card from ATM withdrawal plz assist",
+            "matchStart": 9,
+            "matchEnd": 106,
+            "verifiedQuote": "I am not able to upgrade Kyc details and i am not able to use card from ATM withdrawal plz assist"
+          }
+        ]
+      },
+      {
+        "title": "Inflated Ratings And Spam",
+        "count": 4,
+        "notEnoughProof": false,
+        "statusLabel": "4 verified reviews",
+        "citations": [
+          {
+            "id": "R029",
+            "rating": 1,
+            "date": "2026-09-02",
+            "source": "Google Play India",
+            "fullText": "very worst. do not send the notifications. i will report against you.",
+            "matchStart": 0,
+            "matchEnd": 68,
+            "verifiedQuote": "very worst. do not send the notifications. i will report against you"
+          },
+          {
+            "id": "R059",
+            "rating": 1,
+            "date": "2025-12-17",
+            "source": "Google Play India",
+            "fullText": "This is a fraudulent app. They give you 500 Khyaal coins to rate the app with 5 stars. The rating of the app is highly inflated with fake users. Stay away from this app, every contest they organise is fake.",
+            "matchStart": 26,
+            "matchEnd": 143,
+            "verifiedQuote": "They give you 500 Khyaal coins to rate the app with 5 stars. The rating of the app is highly inflated with fake users"
+          },
+          {
+            "id": "R073",
+            "rating": 2,
+            "date": "2023-07-25",
+            "source": "Google Play India",
+            "fullText": "Not good as needed so many advertising 😞😭",
+            "matchStart": 0,
+            "matchEnd": 38,
+            "verifiedQuote": "Not good as needed so many advertising"
+          },
+          {
+            "id": "R074",
+            "rating": 1,
+            "date": "2023-07-03",
+            "source": "Google Play India",
+            "fullText": "It's not aprove the app so easily..always wants feedback",
+            "matchStart": 0,
+            "matchEnd": 56,
+            "verifiedQuote": "It's not aprove the app so easily..always wants feedback"
+          }
+        ]
+      },
+      {
+        "title": "OTP And Login Failures",
+        "count": 3,
+        "notEnoughProof": false,
+        "statusLabel": "3 verified reviews",
+        "citations": [
+          {
+            "id": "R067",
+            "rating": 1,
+            "date": "2024-11-15",
+            "source": "Google Play India",
+            "fullText": "OTP not received while selling gold",
+            "matchStart": 0,
+            "matchEnd": 35,
+            "verifiedQuote": "OTP not received while selling gold"
+          },
+          {
+            "id": "R078",
+            "rating": 1,
+            "date": "2023-04-03",
+            "source": "Google Play India",
+            "fullText": "I installed the app and had to verify my mobile phone number, however even though trying numerous times, was not successful, what could be the problem? 15.41pm Tried again. Still not getting the OTP to my mobile number.",
+            "matchStart": 105,
+            "matchEnd": 218,
+            "verifiedQuote": "was not successful, what could be the problem? 15.41pm Tried again. Still not getting the OTP to my mobile number"
+          },
+          {
+            "id": "R079",
+            "rating": 1,
+            "date": "2022-06-23",
+            "source": "Google Play India",
+            "fullText": "No experiance because it is not login. Sorry till now Idid not get login",
+            "matchStart": 0,
+            "matchEnd": 72,
+            "verifiedQuote": "No experiance because it is not login. Sorry till now Idid not get login"
+          }
+        ]
+      },
+      {
+        "title": "Unauthorized Auto Renewal Charges",
+        "count": 2,
+        "notEnoughProof": true,
+        "statusLabel": "Not enough proof",
+        "citations": [
+          {
+            "id": "R064",
+            "rating": 1,
+            "date": "2025-02-12",
+            "source": "Google Play India",
+            "fullText": "Fraud app. They came for grandparents day at Caterpillarz pre school Kakkanad and the lady named varada installed this app on all grandparents phone with autopay option without consent. Now 999 is being debited from registered grandparents number. I am definitely going forward with this cyber crime",
+            "matchStart": 104,
+            "matchEnd": 246,
+            "verifiedQuote": "installed this app on all grandparents phone with autopay option without consent. Now 999 is being debited from registered grandparents number"
+          },
+          {
+            "id": "R065",
+            "rating": 1,
+            "date": "2025-01-26",
+            "source": "Google Play India",
+            "fullText": "They are fraud! They have created upi mandate to transfer 999 by at regular intervals by fooling me. Be very careful. Dobt share any OTP, they will say this is for registration or lottery!",
+            "matchStart": 16,
+            "matchEnd": 99,
+            "verifiedQuote": "They have created upi mandate to transfer 999 by at regular intervals by fooling me"
+          }
+        ]
+      },
+      {
+        "title": "Missing Account Deletion Option",
+        "count": 1,
+        "notEnoughProof": true,
+        "statusLabel": "Not enough proof",
+        "citations": [
+          {
+            "id": "R056",
+            "rating": 1,
+            "date": "2026-06-01",
+            "source": "Google Play India",
+            "fullText": "Pathetuc, pathetic app. I want to delete the account but no option in the app",
+            "matchStart": 24,
+            "matchEnd": 77,
+            "verifiedQuote": "I want to delete the account but no option in the app"
+          }
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "totalReviews": 80,
+    "proposedQuotesTotal": 49,
+    "verifiedQuotesTotal": 49,
+    "droppedQuotesTotal": 0,
+    "droppedZeroProofReasons": 0,
+    "insufficientTotalSample": false
+  },
+  "oddPatterns": {
+    "dateClusterStatus": "checked",
+    "datedReviewCount": 80,
+    "totalDatedFiveStar": 54,
+    "dateClusters": [],
+    "duplicatePairs": [],
+    "repeatedPhrases": [],
+    "rewardMentions": [
+      {
+        "id": "R059",
+        "date": "2025-12-17",
+        "rating": 1,
+        "excerpt": "This is a fraudulent app. They give you 500 Khyaal coins to rate the app with 5 stars. The rating of the app is highly inflated with fake users. Stay away from ",
+        "badge": "Worth asking about"
+      }
+    ]
+  },
+  "priceCheck": {
+    "available": true,
+    "monthlyPrice": 99,
+    "yearlyPrice": 999,
+    "upfrontPrice": 4995,
+    "upfrontMonths": 60,
+    "leavingRatePct": 5,
+    "breakEvenMonths": 50.5,
+    "mustStayMonthNumber": 51,
+    "neverBreaksEven": false,
+    "tippingPointLeavingPct": 0.6,
+    "scenarios": [
+      {
+        "leavingRatePct": 0,
+        "label": "0% monthly leaving",
+        "expectedPaidExact": 5940,
+        "expectedPaidRounded": 5940,
+        "upfrontMultiple": 0.84
+      },
+      {
+        "leavingRatePct": 2,
+        "label": "2% monthly leaving",
+        "expectedPaidExact": 3477.11,
+        "expectedPaidRounded": 3477,
+        "upfrontMultiple": 1.44
+      },
+      {
+        "leavingRatePct": 5,
+        "label": "5% monthly leaving",
+        "expectedPaidExact": 1888.78,
+        "expectedPaidRounded": 1889,
+        "upfrontMultiple": 2.64
+      },
+      {
+        "leavingRatePct": 10,
+        "label": "10% monthly leaving",
+        "expectedPaidExact": 988.22,
+        "expectedPaidRounded": 988,
+        "upfrontMultiple": 5.05
+      }
+    ],
+    "userScenario": {
+      "leavingRatePct": 5,
+      "label": "5% monthly leaving (Your assumption)",
+      "expectedPaidExact": 1888.78,
+      "expectedPaidRounded": 1889,
+      "upfrontMultiple": 2.64
+    },
+    "yearlyCheck": {
+      "valid": true,
+      "yearlyPrice": 999,
+      "yearlyBreakEvenVsMonthly": 10.1,
+      "isWholeYears": true,
+      "years": 5,
+      "totalIfPaidYearly": 4995,
+      "savingsVsYearly": 0,
+      "savingsPctVsYearly": 0,
+      "zeroSavingsVsYearly": true,
+      "costsMoreThanYearly": false,
+      "summaryText": "5 yearly payments also cost Rs 4,995, so the 5 year upfront plan saves nothing (Rs 0) against paying yearly while locking the customer in upfront."
+    }
+  },
+  "founderQuestions": [
+    {
+      "number": 1,
+      "tiedTo": "Why they leave: Technical Glitches And Performance (5 reviews)",
+      "anchor": "#section-reasons",
+      "question": "Reviewers cite \"Technical Glitches And Performance\" (5 verified excerpts in this sample). What share of monthly cancellations, refund tickets, or support contacts come from this issue, and what product fix is live?"
+    },
+    {
+      "number": 2,
+      "tiedTo": "Price check: 50.5 month break even & Rs 0 savings vs yearly",
+      "anchor": "#section-price",
+      "question": "Your 60 month plan (Rs 4,995) breaks even at 50.5 months of Rs 99/month and saves Rs 0 against paying Rs 999/year. What share of revenue comes from multi year upfront plans versus monthly subscribers renewing at months 3, 6, and 12?"
+    },
+    {
+      "number": 3,
+      "tiedTo": "Odd patterns worth asking about (1 review mentioning rewards/coins near ratings)",
+      "anchor": "#section-patterns",
+      "question": "Store timestamps show 1 review mentioning rewards/coins near ratings. Do hosts, notifications, or in app rewards ever prompt users to post 5 star ratings, and what does organic NPS or 90 day retention look like without rating prompts?"
+    },
+    {
+      "number": 4,
+      "tiedTo": "Why they stay: Supportive Community And Hosts (9 reviews)",
+      "anchor": "#section-reasons",
+      "question": "Happy users highlight \"Supportive Community And Hosts\" (9 verified reviews). What share of paid members actively engage with this core feature every week, and what is your gross margin after variable delivery or content cost?"
+    },
+    {
+      "number": 5,
+      "tiedTo": "Why they leave: Inflated Ratings And Spam (4 reviews)",
+      "anchor": "#section-reasons",
+      "question": "A second friction cluster appears around \"Inflated Ratings And Spam\" (4 verified reviews). Can users cancel auto renewal and delete their account in one tap inside the app without contacting support?"
+    }
+  ]
+}

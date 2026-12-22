@@ -1,0 +1,10 @@
+{
+  "name": "who-stays",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verbatim-verified consumer app review and subscription pricing diligence workbench.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run_tests.mjs"
+  }
+}
